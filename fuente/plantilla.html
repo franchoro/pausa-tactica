@@ -81,6 +81,16 @@
   .pill { position: relative; display: inline-flex; align-items: baseline; gap: 4px; font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); white-space: nowrap; }
   .pill small { font-family: var(--font-body); font-weight: 600; font-size: 0.62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .pill.clock { color: var(--muted); }
+  .elo-btn { font: inherit; font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; color: var(--ink); cursor: pointer; }
+  .elo-btn:hover { border-color: var(--accent); }
+  .elo-capa { position: absolute; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 10px; text-align: center; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(3px); }
+  .elo-capa .tt { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+  .elo-capa p { margin: 0; max-width: 26em; font-size: 0.88rem; line-height: 1.45; }
+  .elo-capa input { width: 5em; text-align: center; font-family: var(--font-mono); font-weight: 700; font-size: 1.5rem; padding: 4px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  .elo-capa input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .elo-capa .elo-rango { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .elo-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .elo-botones .btn { flex: 0 0 auto; padding: 7px 12px; }
   .streak.hot { border-color: var(--gold); }
   .streak.hotter { background: color-mix(in srgb, var(--gold) 22%, var(--panel)); border-color: var(--gold); }
   .streak.fire { background: linear-gradient(135deg, #e0782e, #d6aa34); color: #1d211f; border-color: transparent; }
@@ -249,12 +259,12 @@
 
 <section id="vistaAjedrez">
 <div class="app">
-  <div class="extra"><h1>Pausa Táctica</h1><div class="meta">Puzzles de 800 a 1600</div></div>
+  <div class="extra"><h1>Pausa Táctica</h1><div class="meta" id="rangoMeta">Puzzles de 600 a 1400</div></div>
   <div class="top">
     <div class="turn"><span class="chip w" id="chip"></span><span id="turnText">Blancas</span></div>
     <div class="hud">
       <span class="pill clock" id="clock" title="Tiempo en este puzzle">0:00</span>
-      <span class="pill" title="Tu rating"><b id="myRating">1000</b><span class="delta" id="delta"></span></span>
+      <button class="pill elo-btn" id="ratingBtn" type="button" title="Tu rating. Clic para poner tu Elo y elegir el rango de los puzzles"><b id="myRating">1000</b><span class="delta" id="delta"></span></button>
       <span class="pill streak" id="streakPill" title="Racha de puzzles resueltos sin errores"><small>racha</small><b id="streak">0</b></span>
       <button class="icon" id="soundBtn" type="button" aria-pressed="true" title="Sonido">♪</button>
     </div>
@@ -263,6 +273,17 @@
     <div class="board" id="board" role="grid" aria-label="Tablero de ajedrez"></div>
     <div class="fx" id="fx" aria-hidden="true"></div>
     <div class="banner" id="banner" hidden></div>
+    <div class="elo-capa" id="eloCapa" hidden>
+      <div class="tt" id="eloTit">Tu Elo</div>
+      <p id="eloTxt">Los puzzles van a estar entre tu rating menos 400 y más 400. El rating sube y baja con cada puzzle, y el rango se mueve con él.</p>
+      <input id="eloInput" type="number" min="100" max="3000" step="any" inputmode="numeric" aria-label="Tu Elo">
+      <p class="elo-rango" id="eloRango"></p>
+      <div class="elo-botones">
+        <button class="btn" id="eloCancelar" type="button">Cancelar</button>
+        <button class="btn" id="eloTodos" type="button" title="Todos los puzzles, sin mirar el rating">Sin rango</button>
+        <button class="btn primary" id="eloOk" type="button">Guardar (Enter)</button>
+      </div>
+    </div>
   </div>
   <div class="info">
     <div class="status" id="status" aria-live="polite">Cargando…</div>
@@ -276,7 +297,7 @@
   </div>
   <div class="rest">
     <div class="moves" id="moves">·</div>
-    <p class="note">Arrastra la pieza o tócala y después la casilla. El rival juega primero. Vistos <span id="seen">0</span> de <span id="total">0</span>. Mejor racha <span id="best">0</span>. Puzzles de la <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">base abierta de Lichess</a>.</p>
+    <p class="note">Arrastra la pieza o tócala y después la casilla. El rival juega primero. Vistos <span id="seen">0</span> de <span id="total">0</span> en tu rango (<span id="rangoNota">600 a 1400</span>). Mejor racha <span id="best">0</span>. Puzzles de la <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">base abierta de Lichess</a>.</p>
   </div>
 </div>
 </section>
@@ -341,6 +362,8 @@
 // [id, fen antes de la jugada del rival, jugadas uci, rating, temas]
 const RAW = /*PUZZLES*/[];
 const PUZZLES = RAW.map(([id, fen, moves, rating, themes]) => ({ id, fen, moves: moves.split(' '), rating, themes: themes ? themes.split(' ') : [] }));
+const POR_ID = new Map(PUZZLES.map(p => [p.id, p]));
+const ANCHO = 400;   // los puzzles salen de tu rating menos 400 a más 400
 
 const THEMES = {
   fork: 'Horquilla', pin: 'Clavada', skewer: 'Enfilada', discoveredAttack: 'Ataque a la descubierta',
@@ -377,7 +400,7 @@ const store = {
 const hot = window.claude && window.claude.hot;
 const saved = (hot && hot.data && hot.data.seen) ? hot.data : store.get();
 const state = {
-  seen: saved && Array.isArray(saved.seen) ? saved.seen.filter(id => PUZZLES.some(p => p.id === id)) : [],
+  seen: saved && Array.isArray(saved.seen) ? saved.seen.filter(id => POR_ID.has(id)) : [],
   rating: saved && Number.isFinite(saved.rating) ? saved.rating : 1000,
   streak: saved && saved.streak || 0,
   best: saved && saved.best || 0,
@@ -385,6 +408,7 @@ const state = {
   misses: saved && saved.misses || 0,
   current: saved && saved.current || null,
   sound: saved && saved.sound === false ? false : true,
+  rango: saved && saved.rango === false ? false : true,
 };
 if (hot && hot.snapshot) hot.snapshot(() => state);
 function save() { store.set(state); }
@@ -480,8 +504,11 @@ function render() {
   $('myRating').textContent = Math.round(state.rating);
   $('streak').textContent = state.streak;
   $('streakPill').className = 'pill streak' + (state.streak >= 10 ? ' fire' : state.streak >= 6 ? ' hotter' : state.streak >= 3 ? ' hot' : '');
-  $('seen').textContent = state.seen.length;
-  $('total').textContent = PUZZLES.length;
+  const lista = enRango(), vistos = new Set(state.seen), [ra, rb] = rangoTxt();
+  $('seen').textContent = lista.filter(p => vistos.has(p.id)).length;
+  $('total').textContent = lista.length;
+  $('rangoNota').textContent = state.rango ? ra + ' a ' + rb : 'sin rango';
+  $('rangoMeta').textContent = state.rango ? `Puzzles de ${ra} a ${rb}` : `Todos los puzzles (${PUZZLES.length})`;
   $('best').textContent = state.best;
   $('hintBtn').disabled = done || busy || hintLevel >= 2;
   $('solveBtn').disabled = done || busy;
@@ -591,7 +618,7 @@ function showBanner(text) {
 function rate(win) {
   const exp = 1 / (1 + Math.pow(10, (P.rating - state.rating) / 400));
   const d = 28 * ((win ? 1 : 0) - exp);
-  state.rating = Math.max(400, state.rating + d);
+  state.rating = Math.max(100, state.rating + d);
   return d;
 }
 function markResult(win) {
@@ -607,11 +634,78 @@ function fmtTime(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60
 setInterval(() => { if (t0 && !done) $('clock').textContent = fmtTime(Date.now() - t0); }, 250);
 
 // ---------- Flujo de un puzzle ----------
+// Los puzzles salen de tu rating más y menos 400. Si en ese rango hay muy pocos (un rating muy alto o muy
+// bajo), se usan los 300 más cercanos.
+function rangoDe(r) { r = Math.round(r); return [r - ANCHO, r + ANCHO]; }
+function listaDe(r, conRango) {
+  if (!conRango) return PUZZLES;
+  const [a, b] = rangoDe(r), l = PUZZLES.filter(p => p.rating >= a && p.rating <= b);
+  return l.length >= 60 ? l : [...PUZZLES].sort((x, y) => Math.abs(x.rating - r) - Math.abs(y.rating - r)).slice(0, 300);
+}
+function enRango() { return listaDe(state.rating, state.rango); }
+// El rango que se muestra es el de los puzzles que de verdad salen (Lichess no tiene puzzles bajo 399).
+function rangoTxt(r = state.rating, conRango = state.rango) {
+  const l = listaDe(r, conRango);
+  if (!l.length) return rangoDe(r);
+  let a = Infinity, b = -Infinity;
+  for (const p of l) { if (p.rating < a) a = p.rating; if (p.rating > b) b = p.rating; }
+  return [a, b];
+}
 function pick() {
-  let pool = PUZZLES.filter(p => !state.seen.includes(p.id) && (!P || p.id !== P.id));
-  if (!pool.length) { state.seen = []; pool = PUZZLES.filter(p => !P || p.id !== P.id); }
+  const lista = enRango(), vistos = new Set(state.seen);
+  let pool = lista.filter(p => !vistos.has(p.id) && (!P || p.id !== P.id));
+  if (!pool.length) {
+    const ids = new Set(lista.map(p => p.id));
+    state.seen = state.seen.filter(id => !ids.has(id));
+    pool = lista.filter(p => !P || p.id !== P.id);
+  }
   return pool[Math.floor(Math.random() * pool.length)];
 }
+
+// ---------- Tu Elo: fija el rating y con él el rango de los puzzles ----------
+function abrirElo(primera) {
+  $('eloTit').textContent = primera ? '¿Cuál es tu Elo?' : 'Tu Elo';
+  $('eloTxt').textContent = (primera ? 'Si no lo sabes, deja 1000. ' : '') +
+    'Los puzzles van a estar entre tu rating menos 400 y más 400. El rating sube y baja con cada puzzle, y el rango se mueve con él.';
+  $('eloInput').value = Math.round(state.rating);
+  $('eloCancelar').hidden = !!primera;
+  pintarEloRango();
+  $('eloCapa').hidden = false;
+  setTimeout(() => { $('eloInput').focus(); $('eloInput').select(); }, 30);
+}
+function eloEscrito() {
+  const v = Math.round(Number($('eloInput').value));
+  return Number.isFinite(v) && v >= 100 && v <= 3000 ? v : null;
+}
+function pintarEloRango() {
+  const v = eloEscrito();
+  if (v === null) { $('eloRango').textContent = 'Escribe un número entre 100 y 3000.'; $('eloOk').disabled = true; return; }
+  const [a, b] = rangoTxt(v, true);
+  $('eloRango').textContent = `Puzzles de ${a} a ${b} · ${listaDe(v, true).length.toLocaleString('es')} disponibles`;
+  $('eloOk').disabled = false;
+}
+function cerrarElo(cambio) {
+  $('eloCapa').hidden = true;
+  save();
+  // Si el puzzle en pantalla quedó fuera del rango nuevo, se cambia por uno del rango sin contarlo como fallado.
+  if (cambio && P && !enRango().some(p => p.id === P.id)) load(pick()); else render();
+}
+function guardarElo() {
+  const v = eloEscrito();
+  if (v === null) return;
+  state.rating = v; state.rango = true; $('delta').textContent = '';
+  cerrarElo(true);
+}
+$('ratingBtn').addEventListener('click', () => abrirElo(false));
+$('eloInput').addEventListener('input', pintarEloRango);
+$('eloOk').addEventListener('click', guardarElo);
+$('eloTodos').addEventListener('click', () => { state.rango = false; cerrarElo(true); });
+$('eloCancelar').addEventListener('click', () => cerrarElo(false));
+$('eloCapa').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); guardarElo(); }
+  else if (e.key === 'Escape' && !$('eloCancelar').hidden) { e.preventDefault(); cerrarElo(false); }
+  e.stopPropagation();
+});
 
 function load(p) {
   clearTimeout(autoTimer); autoTimer = null;
@@ -801,13 +895,14 @@ $('hintBtn').addEventListener('click', () => { stopAuto(); hint(); });
 $('solveBtn').addEventListener('click', () => { stopAuto(); showSolution(); });
 $('nextBtn').addEventListener('click', next);
 $('soundBtn').addEventListener('click', () => { state.sound = !state.sound; save(); render(); if (state.sound) sfx('move'); });
-document.addEventListener('keydown', e => { if ($('vistaAjedrez').hidden) return; if (!done) return; if (e.key === ' ') { e.preventDefault(); next(); return; } if ((e.key === 'Enter' || e.key === 'ArrowRight') && !e.target.closest('.sq')) next(); });
+document.addEventListener('keydown', e => { if ($('vistaAjedrez').hidden || !$('eloCapa').hidden || e.target.closest('input')) return; if (!done) return; if (e.key === ' ') { e.preventDefault(); next(); return; } if ((e.key === 'Enter' || e.key === 'ArrowRight') && !e.target.closest('.sq')) next(); });
 
 if (typeof Chess !== 'function') {
   setStatus('No se pudo cargar el motor de reglas (chess.js). Recarga la página.', 'bad');
 } else {
-  const resume = state.current && !state.seen.includes(state.current) && PUZZLES.find(p => p.id === state.current);
+  const resume = state.current && !state.seen.includes(state.current) && POR_ID.get(state.current);
   load(resume || pick());
+  if (!saved) abrirElo(true);
 }
 </script>
 

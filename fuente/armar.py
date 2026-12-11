@@ -4,7 +4,7 @@
 
 Lee:
 - lichess*.json: los puzzles (lichess.json, los 250 del primer lote; lichess_lote2.json, los 2.000
-  del 2026-12-10). Se juntan sin repetir.
+  del 2026-12-10; lichess_lote3.json, los 5.250 de 0 a 2400 del 2026-12-11). Se juntan sin repetir.
 - tecleo/<idioma>_base.json y tecleo/<idioma>_avanzado.json (es y en): palabras, pasajes, palabras
   difíciles y patrones de las lecciones de tecleo. Si falta alguno, la página igual funciona y esas
   lecciones se reemplazan por práctica de palabras.

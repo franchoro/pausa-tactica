@@ -4,8 +4,8 @@ Mod para **Claude Code** contra el doomscrolling. Cuando un turno de Claude pasa
 una ventana flotante con dos pestañas, y cuando el turno termina se oculta. La idea es no tomar el
 teléfono mientras Claude trabaja.
 
-- **Ajedrez:** 2.250 puzzles de Lichess de 800 a 1600 (mates, aperturas, medio juego y finales), con un
-  rating propio que sube y baja.
+- **Ajedrez:** 7.500 puzzles de Lichess de 0 a 2400 (mates, aperturas, medio juego y finales), con un
+  rating propio que sube y baja. Pones tu Elo y los puzzles salen de tu rating más y menos 400.
 - **Tecleo:** un curso de mecanografía al tacto de 685 lecciones, de la fila guía a los niveles
   avanzados, con teclado de colores, manos que muestran qué dedo va en cada tecla y el avance guardado.
   Textos en español o inglés; teclado latinoamericano, de España o estadounidense.
@@ -31,7 +31,8 @@ En Claude Code:
 /plugin install pausa-tactica --marketplace franchoro/pausa-tactica
 ```
 
-Reinicia Claude. La primera vez que abras la pestaña **Tecleo** te pregunta el idioma de los textos y tu
+Reinicia Claude. La primera vez la ventana te pregunta tu Elo (si no lo sabes, deja 1000), y la primera
+vez que abras la pestaña **Tecleo** te pregunta el idioma de los textos y tu
 teclado (y lo comprueba con la tecla que está a la izquierda del 1). Se cambia después en ☰.
 
 ## Cómo se ve y cómo se usa
@@ -51,6 +52,10 @@ teclado (y lo comprueba con la tecla que está a la izquierda del 1). Se cambia 
   vuelve 5 segundos después de que respondas.
 - `/ajedrez` la abre a mano.
 - **Espacio** pasa al siguiente puzzle cuando terminas uno (también Enter o →).
+- **Tu Elo:** clic en tu rating (arriba a la derecha) para escribirlo. Los puzzles salen de tu rating
+  menos 400 a más 400, y como el rating sube y baja con cada puzzle, el rango se mueve con él. Si en el
+  rango hay muy pocos (un Elo muy alto o muy bajo), salen los 300 más cercanos. **Sin rango** vuelve a
+  sacarlos de todos. Los vistos se cuentan por rango: cuando terminas los de tu rango, esos vuelven.
 - Se prende y apaga en `/mods` (`"pausa-tactica": false` en `~/.claude/mods/switches.json`).
   Apagado no abre solo, pero `/ajedrez` sigue funcionando.
 
@@ -98,8 +103,9 @@ de `web/` y la deja encima con la API de Windows (solo `ctypes`, sin paquetes ex
 | `fuente/plantilla.html` | El código de la página: aquí van las mejoras |
 | `fuente/lichess.json` | Los 250 puzzles originales (base abierta de Lichess, CC0, rating 800 a 1600) |
 | `fuente/lichess_lote2.json` | 2.000 más (2026-12-10): 8 tramos de 100 puntos × 250, con mates, aperturas, medio juego y finales |
+| `fuente/lichess_lote3.json` | 5.250 más (2026-12-11): 2.500 de 0 a 800, 2.500 de 1600 a 2400 y 250 de 800 a 1600. Bajo 700 se usa un filtro de calidad más suave, porque con el del lote 2 casi no hay |
 | `fuente/armar.py` | Une la plantilla, todos los `lichess*.json` y los textos de tecleo en `web/` y en `fuente/artefacto.html` |
-| `fuente/bajar_lichess.py`, `bajar_lichess_lote2.py` | Cómo se bajaron los puzzles (Hugging Face, `Lichess/chess-puzzles`) |
+| `fuente/bajar_lichess.py`, `bajar_lichess_lote2.py`, `bajar_lichess_lote3.py` | Cómo se bajaron los puzzles (Hugging Face, `Lichess/chess-puzzles`) |
 | `fuente/tecleo/` | Textos del curso de tecleo, el encargo, `validar.py` y `unir.py` |
 
 **Para mejorar la página:** editar `fuente/plantilla.html` y correr `python fuente/armar.py`, que
