@@ -14,6 +14,8 @@ teléfono mientras Claude trabaja.
 > whenever Claude works for more than 5 seconds, and hides it when the turn ends. Windows only. The
 > interface is in Spanish; the typing lessons can be in English.
 
+Licencia MIT. Los puzzles vienen de la [base abierta de Lichess](https://database.lichess.org/#puzzles) (CC0).
+
 ## Requisitos
 
 - **Windows 10 u 11**, con **Microsoft Edge** (viene con Windows) y **Python 3** en el PATH (`python` o
