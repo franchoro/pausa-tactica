@@ -1,0 +1,935 @@
+{
+ "idioma": "es",
+ "pasajes": {
+  "E": [
+   {
+    "titulo": "La mañana en casa",
+    "texto": "Cada mañana me levanto temprano y abro la ventana de la cocina. El aire entra fresco y huele a pan. Pongo agua a hervir, preparo un café suave y miro la calle mientras se despierta. Después ordeno la mesa, reviso mi lista del día y salgo con calma. Empezar sin prisa me ayuda a pensar mejor."
+   },
+   {
+    "titulo": "El perro del vecino",
+    "texto": "El vecino tiene un perro grande y tranquilo que se llama Bruno. Todas las tardes se sienta junto a la reja y espera a los niños que vuelven del colegio. Cuando los ve, mueve la cola sin parar y ladra una sola vez, como si dijera hola. Luego se echa al sol y cierra los ojos, feliz de tener tantos amigos."
+   },
+   {
+    "titulo": "Sopa de verduras",
+    "texto": "Para una sopa sencilla necesitas zanahoria, papa, cebolla y un poco de apio. Lava todo con cuidado y córtalo en trozos pequeños. Pon una olla con agua y sal al fuego, y agrega las verduras cuando hierva. Deja que se cocinen a fuego bajo hasta que estén blandas. Sirve caliente, con pan y una pizca de pimienta."
+   },
+   {
+    "titulo": "Un día de lluvia",
+    "texto": "Hoy llovió desde temprano y la ciudad cambió de color. Las calles brillaban y la gente caminaba rápido bajo sus paraguas. En la plaza, un niño saltaba en cada charco con botas amarillas. Su madre lo miraba y se reía. Yo me quedé un rato en la ventana, con una taza de té, escuchando el sonido del agua en el techo."
+   },
+   {
+    "titulo": "Las manos en su lugar",
+    "texto": "Antes de escribir, apoya los dedos en la fila guía del teclado. Los índices descansan sobre las teclas que tienen una pequeña marca. Mantén las muñecas sueltas y la espalda recta. No mires las teclas: confía en tus manos y en la memoria que vas formando. Al principio irás lento, pero cada día será un poco más fácil."
+   },
+   {
+    "titulo": "El huerto de Rosa",
+    "texto": "Rosa tiene un huerto pequeño detrás de su casa. Allí cultiva tomates, lechugas, pimientos y algunas hierbas que usa para cocinar. Cada mañana riega las plantas antes de que el sol caliente fuerte. Dice que la tierra enseña paciencia, porque nada crece más rápido por mirarlo mucho. Este año, sus tomates fueron los más dulces del barrio."
+   },
+   {
+    "titulo": "Camino al trabajo",
+    "texto": "Tomo el autobús en la esquina de mi casa. A esa hora va lleno de gente que lee, escucha música o mira por la ventana. Yo prefiero observar la ciudad: las tiendas que abren, los perros que pasean con sus dueños y los árboles que cambian con cada estación. El viaje es corto, pero me alcanza para despertar del todo."
+   },
+   {
+    "titulo": "El partido del sábado",
+    "texto": "El sábado jugamos un partido de fútbol en la cancha del parque. Éramos pocos, así que cada equipo tenía solo cinco jugadores. Corrimos mucho y nos reímos más. Nadie recuerda bien el resultado final, pero todos recuerdan el gol de Tomás, que pateó desde lejos con los ojos cerrados. Al terminar, compartimos agua y fruta bajo un árbol."
+   },
+   {
+    "titulo": "La playa en invierno",
+    "texto": "En invierno la playa queda casi vacía. El viento sopla fuerte y el mar se ve gris y profundo. Me gusta caminar por la orilla en esos días, cuando solo se escuchan las olas y algunas gaviotas. Encuentro conchas, piedras lisas y trozos de madera que el agua trajo de lejos. Vuelvo a casa con las mejillas frías y la mente limpia."
+   },
+   {
+    "titulo": "Una carta a la abuela",
+    "texto": "Querida abuela: te escribo para contarte que ya terminé mis exámenes. Fue una semana difícil, pero estudié cada tarde y creo que me fue bien. Extraño tus comidas y tus historias de cuando eras joven. En las vacaciones quiero visitarte y aprender a hacer tu pan de campo. Te mando un abrazo muy grande. Con cariño, Lucía."
+   },
+   {
+    "titulo": "El gato y la caja",
+    "texto": "Le compramos una cama nueva al gato, suave y con bordes altos. Él la miró, la olió y se fue a dormir dentro de la caja de cartón en que venía. Ahora la cama está en un rincón y la caja ocupa medio salón. Nadie se atreve a sacarla. En esta casa, ya está claro quién toma las decisiones importantes."
+   },
+   {
+    "titulo": "Subir la montaña",
+    "texto": "Salimos al amanecer con mochilas livianas y mucha agua. El sendero empezaba suave entre árboles altos, pero pronto se volvió empinado y lleno de piedras. Paramos varias veces para respirar y mirar el valle. Cuando llegamos a la cima, el cansancio desapareció. Desde arriba, el mundo parecía pequeño y silencioso."
+   },
+   {
+    "titulo": "La biblioteca del barrio",
+    "texto": "La biblioteca del barrio es un lugar tranquilo con ventanas grandes y mesas de madera. Voy allí cuando necesito concentrarme. La bibliotecaria conoce a todos por su nombre y siempre recomienda un libro distinto. Hay un rincón para niños con cojines de colores. Al salir, siento que el tiempo pasó más lento de lo normal."
+   },
+   {
+    "titulo": "Aprender a tocar guitarra",
+    "texto": "Hace un mes empecé a aprender guitarra. Al principio me dolían las puntas de los dedos y los acordes sonaban mal. Practico un poco cada noche, sin apurarme. Ya puedo tocar algunas canciones sencillas y cambiar de acorde sin detenerme tanto. Mi meta no es ser famoso, solo quiero tocar en las reuniones con mis amigos."
+   },
+   {
+    "titulo": "El mercado de frutas",
+    "texto": "El mercado abre muy temprano. Los vendedores acomodan las frutas en montañas de colores: naranjas, manzanas, uvas y plátanos. Se escuchan voces que ofrecen precios y risas entre vecinos. Me gusta elegir con calma, tocar las frutas y preguntar de dónde vienen. Siempre vuelvo con más de lo que pensaba comprar."
+   },
+   {
+    "titulo": "Pausas cortas",
+    "texto": "Si escribes en el teclado durante mucho rato, haz pausas cortas. Levántate, estira los brazos y mueve los hombros en círculos. Mira algo lejano por la ventana para descansar la vista. Toma un vaso de agua. Estas pausas no te quitan tiempo: te ayudan a volver con más energía y a cometer menos errores en lo que sigue."
+   },
+   {
+    "titulo": "La tormenta",
+    "texto": "Por la tarde el cielo se puso oscuro y el viento empezó a mover los árboles. De pronto cayó un rayo a lo lejos y, segundos después, sonó un trueno largo. Cerramos las ventanas y encendimos una vela por si se cortaba la luz. La tormenta duró poco. Al final, el aire quedó limpio y el cielo se llenó de nubes rosadas."
+   },
+   {
+    "titulo": "El panadero",
+    "texto": "Don Julio es panadero desde joven. Se levanta cuando todos duermen y prende el horno antes de que salga el sol. Amasa con fuerza y paciencia, y conoce el punto de la masa con solo tocarla. A las siete, el olor del pan recién hecho llega hasta la esquina. Dice que su trabajo es simple, pero que hacerlo bien le toma toda la vida."
+   },
+   {
+    "titulo": "Un viaje en tren",
+    "texto": "Viajar en tren tiene algo especial. Por la ventana pasan campos, ríos y pueblos pequeños que uno no conocía. El movimiento suave invita a leer o a dormir un rato. En el vagón, una señora tejía una bufanda y un niño contaba las vacas. Cuando llegamos a la estación, casi me dio pena bajar. El viaje había sido lo mejor."
+   },
+   {
+    "titulo": "La planta de la oficina",
+    "texto": "En mi oficina hay una planta que nadie recuerda quién trajo. Está en una esquina, cerca de la ventana, y crece sin pedir nada. A veces alguien la riega, otras veces la olvidamos por días. Aun así, sigue verde y saca hojas nuevas. Creo que es la que mejor entiende cómo sobrevivir a una semana de mucho trabajo."
+   },
+   {
+    "titulo": "Tarde de cine",
+    "texto": "El domingo fuimos al cine a ver una película de aventuras. Compramos palomitas y nos sentamos en la fila del medio. Cuando se apagaron las luces, todos guardaron silencio. Hubo momentos de risa, de susto y hasta de lágrimas. Al salir, discutimos el final durante todo el camino. Nadie estaba de acuerdo, y eso fue lo mejor."
+   },
+   {
+    "titulo": "Ordenar el escritorio",
+    "texto": "Un escritorio ordenado ayuda a pensar con claridad. Empieza por sacar todo lo que no usas cada día. Guarda los papeles en carpetas con nombres claros. Deja cerca solo lo necesario: una libreta, un lápiz y tu computadora. Limpia el polvo una vez por semana. Verás que trabajar en un espacio limpio cansa mucho menos."
+   },
+   {
+    "titulo": "El pescador",
+    "texto": "Martín sale a pescar antes del amanecer en su pequeño bote azul. Conoce el mar como la palma de su mano y sabe leer las nubes y el viento. Algunos días vuelve con la red llena, y otros con casi nada. No se queja. Dice que el mar da lo que quiere y que su trabajo es estar ahí, atento y paciente, todos los días."
+   },
+   {
+    "titulo": "Las abejas",
+    "texto": "Las abejas trabajan sin descanso de flor en flor. Mientras buscan su alimento, llevan polen de una planta a otra y así ayudan a que nazcan frutos y semillas. Viven en colmenas muy ordenadas, donde cada una tiene su tarea. Si ves una abeja cerca, quédate quieto y deja que siga su camino. Ella tiene mucho que hacer."
+   },
+   {
+    "titulo": "Diálogo en la cocina",
+    "texto": "\"¿Qué hay de comer?\", preguntó Pablo al entrar. \"Arroz con verduras\", respondió su hermana sin levantar la vista. \"¿Otra vez?\", dijo él. \"Si no te gusta, cocina tú mañana\", contestó ella con una sonrisa. Pablo lo pensó un momento, tomó un plato y se sirvió el doble. Al final, el arroz estaba muy rico."
+   },
+   {
+    "titulo": "El jardín de noche",
+    "texto": "De noche el jardín se transforma. Las flores cierran sus pétalos y aparecen otros sonidos: grillos, ranas y el viento entre las hojas. Si miras con atención, verás polillas que giran alrededor de la luz del farol. Me gusta sentarme afuera un rato antes de dormir. La oscuridad no da miedo cuando uno aprende a escucharla."
+   },
+   {
+    "titulo": "La primera clase",
+    "texto": "El primer día de clases, Ana llegó temprano y nerviosa. No conocía a nadie y el edificio le parecía enorme. Se sentó al fondo y abrió su cuaderno nuevo. Al rato, una compañera le preguntó si podía sentarse a su lado. Hablaron de todo un poco y descubrieron que vivían cerca. Al final del día, Ana ya tenía una amiga."
+   },
+   {
+    "titulo": "Andar en bicicleta",
+    "texto": "Andar en bicicleta por la ciudad es una forma simple de moverse. No contamina, hace bien al cuerpo y permite ver las calles con otros ojos. Usa siempre casco y luces si sales de noche. Respeta las señales y avisa con la mano antes de doblar. Con el tiempo, descubrirás rutas tranquilas que no conocías."
+   },
+   {
+    "titulo": "El caracol",
+    "texto": "Después de la lluvia, un caracol cruzó el camino del jardín. Iba despacio, con su casa a cuestas, dejando una línea brillante en la piedra. Me agaché a mirarlo y él siguió como si nada. No tenía prisa ni miedo. Pensé que, a su modo, era un gran viajero: lleva todo lo que necesita y nunca se aleja de su hogar."
+   },
+   {
+    "titulo": "Practicar con constancia",
+    "texto": "Escribir rápido en el teclado no depende del talento, sino de la práctica. Es mejor practicar un rato corto todos los días que una tarde entera una vez por semana. Busca un momento fijo, como después del desayuno o antes de dormir, y conviértelo en costumbre. Así tus dedos no olvidan lo aprendido y el avance se nota antes."
+   },
+   {
+    "titulo": "El faro",
+    "texto": "En la punta de la bahía hay un faro blanco y rojo. De día parece un adorno del paisaje, pero de noche su luz gira y alcanza el mar abierto. Durante años guió a los barcos que volvían a puerto. Hoy funciona solo, sin nadie que lo cuide. Aun así, cada noche vuelve a encenderse, fiel a su tarea de siempre."
+   },
+   {
+    "titulo": "Pan casero",
+    "texto": "Hacer pan en casa es más fácil de lo que parece. Mezcla harina, agua tibia, sal y levadura. Amasa hasta que la masa esté suave y elástica. Déjala reposar tapada hasta que doble su tamaño. Dale forma, haz unos cortes encima y llévala al horno caliente. El olor que llenará tu casa valdrá cada minuto de espera."
+   },
+   {
+    "titulo": "El zorro del cerro",
+    "texto": "En el cerro vive un zorro que a veces baja al pueblo. Lo han visto cruzar la plaza de noche, rápido y sin hacer ruido. Los perros ladran, pero él no se detiene. Algunos dicen que busca comida y otros que solo siente curiosidad. Nadie lo ha atrapado nunca. Para los niños del pueblo, es casi una leyenda."
+   },
+   {
+    "titulo": "Domingo en el parque",
+    "texto": "Los domingos el parque se llena de vida. Hay familias que comen sobre mantas, jóvenes que juegan a la pelota y abuelos que conversan en los bancos. Un hombre vende globos de colores cerca de la fuente. Los perros corren detrás de las palomas sin alcanzarlas nunca. Al caer la tarde, todos vuelven a casa más contentos."
+   },
+   {
+    "titulo": "El reloj de la abuela",
+    "texto": "En la casa de mi abuela hay un reloj de pared que suena cada hora. Su péndulo se mueve de un lado a otro sin parar. De niño, me quedaba mirándolo y contando los golpes. Hoy el reloj está en mi casa. Ya no lo escucho como antes, pero cada vez que suena, siento que mi abuela me recuerda que el tiempo vale."
+   },
+   {
+    "titulo": "La nieve",
+    "texto": "Esa mañana despertamos y todo estaba blanco. La nieve había cubierto los techos, los autos y las ramas de los árboles. Salimos con gorros y guantes a hacer un muñeco con una zanahoria como nariz. El silencio era tan grande que se oía caer cada copo. Por la tarde, volvimos adentro a tomar chocolate caliente."
+   },
+   {
+    "titulo": "La carpintera",
+    "texto": "Elena es carpintera y trabaja en un taller lleno de herramientas y olor a madera. Hace mesas, sillas y repisas por encargo. Antes de cortar, mide dos veces, porque un error no tiene vuelta atrás. Le gusta lijar despacio hasta que la superficie queda suave. Dice que cada mueble guarda algo de la paciencia de quien lo hizo."
+   },
+   {
+    "titulo": "Las nubes",
+    "texto": "Me gusta tenderme en el césped a mirar las nubes. Algunas parecen animales, otras barcos o caras con nariz grande. Cambian de forma tan rápido que hay que estar atento. Las nubes blancas y altas suelen anunciar buen tiempo; las oscuras y bajas, lluvia. Es un juego simple que no cuesta nada y que siempre me deja tranquilo."
+   },
+   {
+    "titulo": "Escribir sin mirar",
+    "texto": "Al principio es tentador mirar el teclado para no equivocarse. Pero cada vez que bajas la vista, pierdes el ritmo. Intenta mantener los ojos en la pantalla y confía en tus dedos. Si te equivocas, no pasa nada: corrige y sigue. Poco a poco, tus manos aprenderán el camino y escribirás sin pensar en cada tecla."
+   },
+   {
+    "titulo": "La tortuga del colegio",
+    "texto": "En el patio del colegio vive una tortuga llamada Matilde. Los alumnos la cuidan por turnos y le llevan hojas de lechuga y trozos de fruta. En invierno casi no se mueve y duerme bajo la tierra. Cuando vuelve el calor, sale despacio y busca el sol. Los niños dicen que es la alumna más antigua y la más sabia de todos."
+   },
+   {
+    "titulo": "Panqueques de domingo",
+    "texto": "Para preparar panqueques mezcla 2 tazas de harina, 2 huevos y 1 taza de leche; agrega una pizca de sal y bate hasta que no queden grumos. Deja reposar la masa unos 15 minutos (así queda más suave). Calienta la sartén con un poco de mantequilla, vierte una cucharada y dale la vuelta cuando salgan burbujas."
+   },
+   {
+    "titulo": "El corredor madrugador",
+    "texto": "Diego corre todas las mañanas, aunque llueva; dice que lo difícil no es el kilómetro 10, sino atarse los cordones a las 6:00. Una vez en la calle, el cuerpo entiende y el ritmo llega solo. \"Lo importante es no parar\", repite, y sigue trotando entre charcos, farolas y panaderías que apenas abren."
+   },
+   {
+    "titulo": "El afilador",
+    "texto": "Los jueves pasa por mi calle el afilador, empujando su carrito y soplando una flauta pequeña. Hugo tiene manos firmes: apoya el cuchillo en la piedra, inclina la hoja y deja que las chispas hablen por él. Al terminar, corta una hoja de papel en el aire y sonríe; nunca ha necesitado explicar su oficio."
+   },
+   {
+    "titulo": "El gato del almacén",
+    "texto": "En el almacén de la esquina vive un gato gordo y perezoso llamado Bigotes. Duerme sobre los sacos de arroz, vigila la balanza y solo se levanta cuando oye abrirse una lata de atún. Los clientes lo saludan al entrar; algunos le traen sobras (aunque el dueño lo prohíbe). Nadie sabe quién cuida a quién."
+   },
+   {
+    "titulo": "Semáforo en rojo",
+    "texto": "El semáforo cambió a rojo y la avenida se detuvo de golpe. Un ciclista apoyó el pie en el suelo, una señora ajustó su bolsa de verduras y dos niños contaron los autos azules. Pasó un camión lento, luego un perro con correa y, por fin, llegó la luz verde. Todos avanzaron a la vez, como si la ciudad respirara."
+   },
+   {
+    "titulo": "Las mareas",
+    "texto": "El mar sube y baja dos veces al día, y los pescadores lo saben mejor que los relojes. Con la marea alta, los botes flotan junto al muelle; con la baja, quedan apoyados en la arena, inclinados como juguetes cansados. Camila recoge almejas en esas horas y siempre regresa antes de que el agua vuelva a subir."
+   },
+   {
+    "titulo": "El violín de Inés",
+    "texto": "Inés practica el violín 30 minutos cada tarde. Al principio sonaba como un gato asustado; ahora las notas se reconocen y hasta se parecen a una canción. \"La paciencia también se afina\", le dice su profesor, y ella sonríe, ajusta el arco y repite el pasaje difícil una vez más, despacio y con atención."
+   },
+   {
+    "titulo": "Apuntes ordenados",
+    "texto": "Un buen cuaderno de estudio no es el más bonito, sino el que se entiende después de un mes. Escribe la fecha, subraya las ideas centrales y deja un margen para las dudas; al final de cada página, resume todo en dos líneas. Cuando llegue el examen, agradecerás cada minuto que dedicaste a ordenar tus ideas."
+   },
+   {
+    "titulo": "Sopa de lentejas",
+    "texto": "La sopa de lentejas de Karen huele a hogar. Primero sofríe cebolla, zanahoria y ajo; luego añade las lentejas, un laurel y agua suficiente (sin sal hasta el final). Cocina a fuego lento 40 minutos, revolviendo de vez en cuando. Sirve caliente, con un chorrito de limón y pan tostado: ¡no hace falta nada más!"
+   },
+   {
+    "titulo": "Partido bajo la lluvia",
+    "texto": "Empezó a llover en el segundo tiempo, pero nadie quiso suspender el partido. La pelota patinaba, las camisetas pesaban y el arquero de Luis parecía un pez dentro del arco. Al final ganó el equipo que más se rio; el marcador, 3 a 2, ya no importaba. Todos volvieron empapados, felices y con barro hasta las orejas."
+   },
+   {
+    "titulo": "El panadero de la noche",
+    "texto": "Bruno empieza a trabajar cuando el barrio se duerme. Amasa, corta, deja leudar y enciende el horno antes de las 3:00. A las 5:30 el aroma sale por la puerta y atrae a los primeros vecinos. \"El pan caliente no espera\", dice, mientras llena las bolsas de papel con una pala de madera larga y bien pulida."
+   },
+   {
+    "titulo": "Las gaviotas del puerto",
+    "texto": "Las gaviotas del puerto conocen el horario de los barcos mejor que los marineros. Se alinean sobre los postes, esperan en silencio y, cuando llegan las redes, arman un escándalo de gritos y aleteos. Un pescador les lanza los peces pequeños; ellas los atrapan en el aire. Después vuelven a su fila, como si nada."
+   },
+   {
+    "titulo": "El metro de las 8:15",
+    "texto": "A las 8:15 el metro va lleno, pero ordenado: cada persona sabe dónde apoyarse y cuándo bajar. Unos leen, otros duermen de pie y alguien escucha música con los ojos cerrados. En cada estación entra un poco de aire frío y de ruido. Si te fijas bien, es un pequeño pueblo que viaja bajo la ciudad, siempre con prisa."
+   },
+   {
+    "titulo": "El buzón de la esquina",
+    "texto": "El buzón rojo de la esquina ya casi nadie lo usa, pero sigue ahí, firme y un poco oxidado. Hace años recibía cartas de amor, avisos y tarjetas de cumpleaños; hoy guarda, a veces, un papel doblado por error. Cuando paso a su lado, lo saludo con una palmada: merece respeto quien ha guardado tantos secretos."
+   },
+   {
+    "titulo": "La noche antes del examen",
+    "texto": "La noche antes del examen, Gabriela repasó sus esquemas dos veces y apagó la luz a las 11:00. Sabía que dormir bien rinde más que leer hasta la madrugada. Por la mañana desayunó con calma, revisó que llevaba lápiz, goma y calculadora, y caminó hacia el colegio respirando hondo. \"Ya hice mi parte\", pensó."
+   },
+   {
+    "titulo": "Tres acordes",
+    "texto": "Con solo tres acordes (do, fa y sol) se pueden tocar decenas de canciones sencillas. La clave es cambiar de uno a otro sin detener el ritmo, aunque al principio duelan las yemas de los dedos. Practica despacio con el metrónomo; si te equivocas, no pares: sigue. La música se aprende escuchando tanto como tocando."
+   },
+   {
+    "titulo": "El guardián del faro",
+    "texto": "En lo alto del acantilado, el faro gira su luz cada noche, aunque casi no pasen barcos. Jorge, el guardián, sube los 87 escalones con una linterna y revisa la lámpara, el cristal y el reloj. \"Un faro apagado es una promesa rota\", dice. Después se sienta junto a la ventana, con un té caliente, a escuchar el mar."
+   },
+   {
+    "titulo": "Ensalada fresca",
+    "texto": "Una buena ensalada necesita contraste: lo crujiente (lechuga, pepino), lo dulce (tomate maduro), lo ácido (limón) y algo que sorprenda, como nueces o queso. Lava todo muy bien, corta en trozos parejos y mezcla justo antes de servir. Si la aliñas con anticipación, las hojas se ponen tristes y blandas."
+   },
+   {
+    "titulo": "La tejedora",
+    "texto": "Doña Lucía teje bufandas en el banco de la plaza, con lanas de todos los colores. Sus agujas suenan como un reloj pequeño: clic, clic, clic. Cuando alguien se detiene a mirar, le explica el punto y ofrece una madeja. \"Aprender cuesta tres tardes; después, ya no se olvida\", asegura, y vuelve a su labor."
+   },
+   {
+    "titulo": "Un perro guardián",
+    "texto": "Rex, el perro de la bodega, ladra solo cuando hace falta. Reconoce los pasos del dueño, el motor de la camioneta y hasta el silbido del repartidor; en cambio, se pone alerta con cualquier ruido extraño en la reja. Por las noches duerme con una oreja levantada, atento. Su trabajo no se ve, pero se agradece mucho."
+   },
+   {
+    "titulo": "Nadar con calma",
+    "texto": "Al nadar, respirar bien importa más que ir rápido. Saca la cara hacia un lado, toma aire por la boca y suéltalo despacio dentro del agua; así evitas el cansancio. Estira los brazos y deja que el cuerpo se deslice. Con 10 minutos diarios, en unas semanas notarás que la piscina ya no parece tan larga ni tan fría."
+   },
+   {
+    "titulo": "El mercado del sábado",
+    "texto": "Cada sábado, el mercado se llena de voces: \"¡Lleve los aguacates, vecina!\", \"¡A mil el kilo de duraznos!\". Los puestos de frutas brillan como joyas y huele a cilantro, a pan amasado y a flores recién cortadas. Alicia compra siempre lo mismo y, aun así, termina con las bolsas llenas y una sonrisa enorme."
+   },
+   {
+    "titulo": "Carta a un amigo",
+    "texto": "Querido Felipe: te escribo desde la ciudad nueva; aquí todo es más grande, más ruidoso y, a veces, más solitario. Aun así, ya conozco una librería que me gusta y una plaza donde descansar. Cuéntame cómo va tu huerto (¿salieron los tomates?). Un abrazo fuerte, y escríbeme pronto. Tu amiga, Laura."
+   },
+   {
+    "titulo": "El pescador paciente",
+    "texto": "Antes de que salga el sol, Hugo empuja su bote al agua y rema hasta el lugar de siempre. Lanza la red, espera, escucha el murmullo de las olas y vuelve a esperar. Algunos días regresa con el bote lleno; otros, con las manos vacías y una sonrisa. \"El mar no debe nada\", dice, \"pero siempre enseña\"."
+   },
+   {
+    "titulo": "Concierto en la plaza",
+    "texto": "El sábado habrá un concierto en la plaza, a las 19:30, con entrada libre. Tocará una banda de vientos y una orquesta juvenil; los niños podrán probar los instrumentos al final. Trae una manta, algo de abrigo y paciencia para encontrar buen lugar. Si llueve, el concierto pasa al salón del colegio."
+   },
+   {
+    "titulo": "Estudiar en grupo",
+    "texto": "Estudiar en grupo funciona si cada uno prepara algo antes de reunirse. Elisa trae los resúmenes, Bruno las preguntas y Camila los ejemplos; así nadie llega con las manos vacías. Se turnan para explicar un tema en voz alta: lo que uno no logra decir con claridad, probablemente no lo ha entendido del todo."
+   },
+   {
+    "titulo": "El taller mecánico",
+    "texto": "En el taller de Ignacio siempre suena una radio vieja y huele a aceite. Él escucha el motor con la cabeza ladeada, como un médico; después levanta el capó y encuentra el problema en minutos. \"Los autos hablan\", dice, \"solo hay que saber oírlos\". Cobra lo justo y guarda las piezas viejas en una caja."
+   },
+   {
+    "titulo": "Un set de tenis",
+    "texto": "En el último juego, Fabián sacó con las manos temblorosas. El primer saque salió largo; el segundo, apenas dentro. Su rival devolvió con fuerza, pero la pelota rozó la red y cayó al otro lado. Hubo un silencio corto y luego aplausos. Se abrazaron en la red, sudados y felices: ninguno había perdido del todo."
+   },
+   {
+    "titulo": "El puente viejo",
+    "texto": "El puente de piedra cruza el río desde hace muchísimo tiempo y todavía soporta carretas, bicicletas y turistas con mochilas. Sus arcos parecen ojos tranquilos que miran el agua pasar. Debajo, los patos buscan sombra; arriba, un vendedor de helados toca una campanita. Es una obra sencilla que todos usan."
+   },
+   {
+    "titulo": "Una abeja trabajadora",
+    "texto": "Una abeja puede visitar cientos de flores en un solo día, y en cada una recoge un poquito de néctar. Cuando vuelve a la colmena, baila para indicar a sus compañeras dónde están las mejores flores. Es un lenguaje de movimientos, preciso y silencioso. Sin ellas, nuestros campos serían mucho más pobres."
+   },
+   {
+    "titulo": "Tarta de manzana",
+    "texto": "Pela 4 manzanas, córtalas en láminas finas y mézclalas con azúcar, canela y unas gotas de limón. Extiende la masa en un molde engrasado, coloca las láminas en círculo y hornea a fuego medio unos 40 minutos, hasta que los bordes se doren. Deja enfriar antes de cortar (cuesta, pero vale la pena)."
+   },
+   {
+    "titulo": "La ciclovía",
+    "texto": "Los domingos cierran la avenida para los ciclistas, y la ciudad cambia de cara. Aparecen familias con cascos de colores, parejas en tándem y niños con ruedas de apoyo. Nadie toca la bocina, nadie tiene prisa. Lucas pedalea despacio, saluda a los desconocidos y descubre calles que, en auto, jamás habría mirado."
+   },
+   {
+    "titulo": "El metrónomo",
+    "texto": "Al principio, el metrónomo parece un enemigo: marca el pulso sin piedad y delata cada error. Pero con el tiempo se vuelve un buen compañero. Empieza lento, a 60 golpes por minuto; cuando toques sin fallar, sube un poco. Esa disciplina, repetida cada día, hace más por tu ritmo que mil horas desordenadas."
+   },
+   {
+    "titulo": "Delfines en la bahía",
+    "texto": "Una mañana de calma, un grupo de delfines entró en la bahía. Saltaban, giraban y levantaban espuma junto a los botes. Los turistas gritaban de alegría; los pescadores, en cambio, miraban en silencio, como quien saluda a viejos vecinos. Después de media hora, los animales se alejaron y el agua quedó lisa."
+   },
+   {
+    "titulo": "El barista",
+    "texto": "Joaquín prepara el café con una atención casi ceremonial: pesa los granos, mide el agua, controla el tiempo. \"Un minuto de más y se amarga\", explica. Sirve la taza con cuidado y espera la reacción del cliente. Cuando alguien sonríe después del primer sorbo, siente que su trabajo vale la pena."
+   },
+   {
+    "titulo": "La plaza de noche",
+    "texto": "De noche, la plaza cambia: las farolas dibujan círculos de luz amarilla y los bancos se llenan de conversaciones bajas. Un anciano da de comer a las palomas que quedan; una pareja comparte un helado; un joven ensaya su guitarra en voz baja. Todos parecen saber que ese rincón es de todos."
+   },
+   {
+    "titulo": "El diccionario",
+    "texto": "Mi abuelo tenía un diccionario enorme, con tapas gastadas y hojas finas como pétalos. Cuando discutíamos una palabra, lo abría con ceremonia y leía en voz alta. Hoy busco en la pantalla, pero extraño ese ritual. Lo bueno de un diccionario de papel es que, buscando una palabra, encuentras otras tres."
+   },
+   {
+    "titulo": "El árbitro",
+    "texto": "Ser árbitro es un oficio ingrato: si todo sale bien, nadie lo nota; si algo falla, todos lo recuerdan. Jorge lleva 15 años pitando partidos de barrio, siempre con calma y el silbato listo. \"La clave es hablar poco y mirar mucho\", dice. Al final, estrecha la mano de ambos equipos y vuelve a casa."
+   },
+   {
+    "titulo": "Un nido en el balcón",
+    "texto": "Esta primavera, una pareja de gorriones hizo su nido en mi balcón, entre dos macetas. Traían ramitas, hilos y hasta un trozo de lana azul. Dejé de regar esa esquina para no molestarlos. Una mañana escuché un pío muy suave: habían nacido tres pichones. Desde entonces, miro por la ventana en puntillas."
+   },
+   {
+    "titulo": "El electricista",
+    "texto": "El electricista llegó con una caja de herramientas y una linterna en la frente. Revisó el tablero, probó los enchufes uno por uno y encontró un cable suelto detrás de la pared. \"Esto era un susto esperando su turno\", comentó. Antes de irse, dejó etiquetados los interruptores y explicó cómo evitar sobrecargas."
+   },
+   {
+    "titulo": "La feria del libro usado",
+    "texto": "Cada mes, en el parque instalan la feria del libro usado, con mesas largas y toldos blancos. Entre cajas de novelas, mapas y revistas viejas, Gabriela busca siempre lo mismo: un libro con dedicatoria. \"Para Ana, en su cumpleaños número 12\", leyó hoy en una página amarilla. Lo compró por unas monedas y se preguntó dónde estará esa Ana ahora."
+   },
+   {
+    "titulo": "Pescado al horno",
+    "texto": "Para hornear un pescado entero, límpialo bien y haz tres cortes en cada lado; rellénalo con rodajas de limón, ajo y ramitas de eneldo. Úntalo con aceite, sal y pimienta, y envuélvelo en papel de aluminio (sin apretar demasiado). Hornea a fuego medio unos 30 minutos y comprueba que la carne se separe fácilmente con el tenedor. Sirve con papas cocidas y ensalada."
+   },
+   {
+    "titulo": "El entrenador paciente",
+    "texto": "Hugo entrena a niños de 8 y 9 años que le tienen miedo al agua. No les grita ni les promete nada; los deja sentarse en el borde y mojar los pies. Después de unas clases, uno de ellos se atreve a flotar de espaldas. \"¡Mira, estoy flotando!\", grita, y todos aplauden. Para Hugo, ese instante vale más que cualquier medalla del mundo."
+   },
+   {
+    "titulo": "Un barco en la niebla",
+    "texto": "La niebla cubrió el puerto de repente, y el barco de Ismael tuvo que avanzar a ciegas, con la bocina sonando cada minuto. Nadie hablaba en cubierta; solo se oía el motor y el agua golpeando el casco. De pronto apareció el destello del faro, tenue pero firme. \"Rumbo a babor\", ordenó el capitán, y todos respiraron aliviados."
+   },
+   {
+    "titulo": "La orquesta afina",
+    "texto": "Antes del concierto, la orquesta afina sus instrumentos y parece un caos: violines, trompetas y flautas suenan al mismo tiempo, cada uno por su lado. Pero entonces el oboe da una nota larga, y poco a poco los demás se acomodan a ella. Es una pequeña lección: para tocar juntos, primero hay que escuchar al compañero y buscar un punto de acuerdo."
+   },
+   {
+    "titulo": "Mapa de la ciudad",
+    "texto": "Los mapas de papel tienen algo que las aplicaciones no logran: te muestran el contexto. Con una sola mirada ves el río, el parque, la avenida principal y los barrios vecinos. Karen marcó con lápiz rojo el camino al museo y, sin querer, descubrió una calle angosta llena de talleres. Gracias a ese desvío, terminó almorzando en un lugar que ninguna guía mencionaba."
+   },
+   {
+    "titulo": "Método de estudio",
+    "texto": "Un método sencillo para estudiar mejor consiste en dividir el tiempo: 25 minutos de trabajo intenso y 5 de descanso, y repetir el ciclo cuatro veces. Durante el bloque, guarda el teléfono lejos y anota las distracciones en un papel para atenderlas después. Al terminar, escribe en tres líneas lo que aprendiste; si no puedes, vuelve a leer ese tema mañana."
+   },
+   {
+    "titulo": "El cartero de montaña",
+    "texto": "Luis reparte cartas en un valle donde las casas están a una hora de distancia. Sale temprano, con la mochila cargada y un bastón de madera, y conoce cada sendero de memoria. Los vecinos lo reciben con té caliente y noticias frescas. \"No solo llevo papeles\", dice sonriendo, \"también llevo compañía\". Y es cierto: sin él, el valle sería mucho más silencioso."
+   },
+   {
+    "titulo": "Pizza casera",
+    "texto": "La masa de pizza solo necesita harina, agua, levadura y sal, pero también tiempo. Amasa 10 minutos hasta que quede lisa y elástica, cúbrela con un paño y déjala reposar una hora. Estírala con las manos, no con rodillo, para conservar las burbujas. Agrega salsa de tomate, queso y orégano, y hornea lo más caliente que tu horno permita: el resultado te sorprenderá."
+   },
+   {
+    "titulo": "El loro de la pensión",
+    "texto": "En la pensión de doña Berta vive un loro verde que repite todo lo que oye. Dice \"buenos días\" con la voz del dueño, imita el timbre del teléfono y, a veces, ríe como la cocinera. Los huéspedes nuevos se asustan; los antiguos ya lo consideran parte de la familia. Lo único que no ha aprendido es a quedarse callado después de las diez de la noche."
+   },
+   {
+    "titulo": "Bicicleta nueva",
+    "texto": "Después de ahorrar durante meses, Daniel compró una bicicleta usada. Era azul, con un timbre abollado y un asiento muy duro, pero a él le pareció perfecta. La limpió, engrasó la cadena e infló los neumáticos. El primer paseo fue hasta el río, ida y vuelta, sin detenerse. Volvió con las piernas temblando y la sensación de haber conquistado el mundo."
+   },
+   {
+    "titulo": "El arte del arroz",
+    "texto": "Un buen arroz suelto depende de tres cosas: lavarlo hasta que el agua salga clara, medir bien el agua (dos tazas por cada taza de arroz) y no destapar la olla mientras cocina. Sofríe primero un diente de ajo con aceite, agrega el arroz, revuelve un minuto y vierte el agua caliente. Cuando se evapore, apaga el fuego y deja reposar tapado unos 10 minutos."
+   },
+   {
+    "titulo": "El portero del edificio",
+    "texto": "Don Isidro es el portero del edificio desde hace años y conoce la vida de cada vecino, aunque nunca la cuente. Sabe quién llega tarde, quién espera un paquete y quién necesita ayuda con las bolsas. Por las mañanas riega las plantas del vestíbulo y ordena el correo en casilleros. Si falta un día, todos lo notan: el edificio parece más frío sin su saludo."
+   },
+   {
+    "titulo": "Remo al amanecer",
+    "texto": "El equipo de remo sale del club a las 6:00, cuando el lago está liso como un espejo. Los ocho remeros se mueven al mismo ritmo, y el timonel marca el compás con voz firme: \"¡Uno, dos; uno, dos!\". Los remos entran al agua sin salpicar y el bote avanza ligero. En esos minutos nadie piensa en tareas ni en cansancio; solo en llegar juntos."
+   },
+   {
+    "titulo": "La lonja de pescado",
+    "texto": "En la lonja, los pescadores descargan sus cajas cuando todavía es de noche. Los compradores revisan los ojos, las agallas y el brillo de cada pez; saben que un buen producto se reconoce a simple vista. Se regatea con humor y se cierran los tratos con un apretón de manos. A las 8:00 todo está vendido, y el suelo húmedo queda lleno de escamas plateadas."
+   },
+   {
+    "titulo": "Ensayo general",
+    "texto": "La víspera del estreno, la banda hizo un ensayo general sin público. Salieron errores: un micrófono sin sonido, un solo de batería larguísimo y una canción que nadie recordaba cómo terminaba. Elena anotó todo en una libreta. \"Mejor fallar hoy que mañana\", dijo. Al día siguiente, el concierto salió casi perfecto, y el único fallo (una cuerda rota) lo resolvieron con humor."
+   },
+   {
+    "titulo": "El cuaderno de dudas",
+    "texto": "Una costumbre útil para aprender es llevar un cuaderno de dudas. Cada vez que algo no te quede claro, anótalo con la fecha y la fuente; no importa si parece tonto. Al cabo de una semana, revisa la lista: verás que muchas preguntas se resolvieron solas, y las que quedan son las mejores para llevar a tu profesor. Una duda bien escrita ya es medio camino hacia la respuesta."
+   },
+   {
+    "titulo": "Tortugas marinas",
+    "texto": "Las tortugas marinas regresan, años después, a la misma playa donde nacieron para dejar sus huevos. Avanzan por la arena con esfuerzo, cavan un nido profundo y vuelven al agua sin mirar atrás. Los voluntarios de la costa marcan cada lugar con estacas y cuidan que nadie lo pise. Es un viaje enorme que nadie ha logrado explicar del todo, y por eso impresiona."
+   },
+   {
+    "titulo": "Calle de los artesanos",
+    "texto": "En la calle de los artesanos, cada puerta guarda un oficio distinto. Una familia sopla vidrio, otra talla madera y una anciana repara sombreros con agujas finísimas. Los visitantes entran, miran y compran poco, pero se van con la sensación de haber visto algo auténtico. \"Lo que se hace con las manos tiene memoria\", dice Hugo, el herrero, mientras golpea el hierro rojo."
+   },
+   {
+    "titulo": "Chocolate caliente",
+    "texto": "El chocolate caliente de Isabel no se hace con polvo, sino con barras: derrite 100 gramos en leche tibia, a fuego muy bajo, y revuelve con una cuchara de madera. Añade una pizca de canela y, si quieres, un poco de azúcar (casi nunca hace falta). Sírvelo en tazas gruesas, cuando afuera haga frío, y acompáñalo con galletas o pan tostado. La tarde, después, sabe mejor."
+   },
+   {
+    "titulo": "Tormenta en alta mar",
+    "texto": "Cuando se acercó la tormenta, el capitán ordenó recoger las velas y asegurar la carga. Las olas crecían, el viento silbaba entre los cabos y la lluvia golpeaba como piedras pequeñas. Dos marineros se amarraron a la cubierta y sostuvieron el timón por turnos. Tras seis horas largas, el cielo se abrió y apareció una franja de luz. Nadie celebró; solo respiraron hondo y siguieron navegando."
+   },
+   {
+    "titulo": "La lista de compras",
+    "texto": "Hacer la compra con una lista ahorra dinero y paseos inútiles. Anota lo que falta en casa, agrupa los productos por secciones (verduras, lácteos, limpieza) y calcula un presupuesto aproximado, por ejemplo $25 por semana en frutas. Si algo no está en la lista, piénsalo un minuto antes de ponerlo en el carro. Las ofertas son tentadoras, pero no siempre son necesarias."
+   },
+   {
+    "titulo": "El limonero del patio",
+    "texto": "En el patio de mi abuela hay un limonero que, según ella, es más viejo que la casa. Cada invierno se llena de frutos amarillos y perfuma el aire. Mi abuela los regala a los vecinos, los usa para el té y guarda los más lindos en una canasta. \"Un árbol que da tanto merece cariño\", dice, y le pone un poco de abono cada primavera."
+   },
+   {
+    "titulo": "Fútbol en la calle",
+    "texto": "Los niños del pasaje juegan al fútbol en la calle hasta que cae el sol. Los arcos son dos mochilas; la pelota, una vieja y remendada. Cuando pasa un auto, gritan \"¡auto!\" y se apartan sin discutir. Las reglas cambian cada día: hoy los goles de cabeza valen doble, y mañana nadie sabe. Lo único fijo es la risa y el hambre con que vuelven a casa."
+   },
+   {
+    "titulo": "El albañil y la pared",
+    "texto": "Ismael levanta una pared con la misma calma con que otros escriben una carta. Pone una capa de mezcla, asienta el ladrillo, golpea suave con el mango de la cuchara y revisa el nivel. \"Una pared torcida no se arregla después\", repite a su ayudante. Al final de la jornada, mira el muro, limpia la herramienta y se va, sabiendo que ahí queda algo duradero."
+   },
+   {
+    "titulo": "Un domingo de lluvia",
+    "texto": "El domingo amaneció gris, y la lluvia golpeaba el vidrio con insistencia. En vez de salir, Julia preparó chocolate caliente, buscó un viejo juego de mesa y llamó a sus primos. Jugaron cuatro partidas, discutieron reglas inventadas y se rieron de las trampas más obvias. Cuando por fin escampó, nadie quiso salir: la casa estaba tibia y llena de risas."
+   },
+   {
+    "titulo": "Aprender un instrumento",
+    "texto": "Aprender un instrumento es una carrera de fondo, no una carrera de velocidad. Al comienzo se avanza rápido; luego llega una meseta en que parece que no mejoras, y es normal. Lo mejor es practicar a diario, aunque sean 15 minutos, y grabarte de vez en cuando para notar el progreso. Un día, sin darte cuenta, tocarás sin pensar en los dedos y la música simplemente saldrá."
+   },
+   {
+    "titulo": "Calentar antes de correr",
+    "texto": "Antes de correr, dedica 10 minutos a calentar: camina a paso rápido, mueve las articulaciones y haz unas sentadillas suaves. Después, trota despacio un par de minutos antes de acelerar. Así evitas lesiones y sientes mejor el ritmo. Al terminar, no te detengas de golpe: camina otros 5 minutos y estira con calma las piernas, la espalda y los hombros."
+   },
+   {
+    "titulo": "El taxi de madrugada",
+    "texto": "Gerardo maneja un taxi de madrugada, cuando la ciudad es otra: sin tráfico, con calles vacías y panaderías abiertas. Lleva a enfermeras que terminan el turno, a viajeros apurados y a gente que no puede dormir. Escucha más de lo que habla. \"Cada pasajero trae una historia\", dice, \"y a veces me la regala entre semáforo y semáforo\"."
+   },
+   {
+    "titulo": "El coro del colegio",
+    "texto": "El coro del colegio ensaya los martes y jueves a las 15:30, en el salón de música. Karen dirige con las manos, sin hablar casi, y las voces responden a cada gesto: más suave, más largo, más claro. Cuando por fin suenan juntas, a todos se les eriza la piel. \"Cantar en coro\", explica, \"es aprender a ser una voz entre muchas, sin desaparecer\"."
+   },
+   {
+    "titulo": "El huerto en el techo",
+    "texto": "Sobre el techo del edificio, los vecinos armaron un huerto con cajones de madera. Plantaron lechugas, albahaca, tomates y fresas; cada semana, un grupo distinto se encarga del riego. Al principio nadie creía que fuera a funcionar, pero la primera cosecha llenó dos canastos. Ahora se juntan los sábados entre surcos, con las manos manchadas de tierra y las caras al sol."
+   },
+   {
+    "titulo": "La estación de tren",
+    "texto": "En la estación de tren hay un reloj grande que nunca marca la hora exacta, pero nadie se queja. Bajo él, la gente se despide con abrazos largos o se reencuentra con gritos de alegría. Un vendedor ofrece empanadas calientes, y un guardia silba cuando el andén se llena. Todo parece desordenado, pero cada tren sale a su hora, o casi."
+   },
+   {
+    "titulo": "Saltar la cuerda",
+    "texto": "Saltar la cuerda es un ejercicio completo y barato: trabaja piernas, brazos y coordinación en pocos minutos. Empieza con series de 30 segundos y descansa otro tanto; poco a poco, aumenta el tiempo. Mantén los codos pegados al cuerpo y salta bajo, apenas un dedo sobre el suelo. Si te cansas, no te frustres: incluso los boxeadores empezaron tropezando con la cuerda."
+   },
+   {
+    "titulo": "La relojera",
+    "texto": "Beatriz repara relojes en un taller pequeño, entre lupas, pinzas y cajas con engranajes. Trabaja con una paciencia casi quirúrgica, y a veces pasa horas buscando un diminuto tornillo caído. \"Un reloj no es solo una máquina\", dice, \"es un recuerdo que sigue latiendo\". Cuando devuelve uno a su dueño, lo escucha un momento con el oído cerca, y sonríe."
+   },
+   {
+    "titulo": "Tarde de lectura",
+    "texto": "Hay tardes en que lo mejor que puedes hacer es abrir un libro y olvidarte del reloj. Busca un sillón cómodo, apaga las notificaciones y prepara algo caliente para beber. Después de unas páginas, el mundo se vuelve silencioso y las palabras se convierten en paisajes. Cuando alzas la vista, ya oscureció; sin embargo, te sientes más descansado que después de dormir."
+   },
+   {
+    "titulo": "El acuario",
+    "texto": "El acuario de la ciudad tiene un túnel de cristal por el que los visitantes caminan rodeados de peces. Tiburones pequeños, rayas, medusas y cardúmenes de plata pasan sobre sus cabezas, indiferentes. Los niños pegan la nariz al vidrio y gritan nombres inventados. Al salir, Lucía decidió que quería estudiar biología marina, y esa misma tarde buscó libros en la biblioteca."
+   },
+   {
+    "titulo": "Armar un mueble",
+    "texto": "Antes de armar un mueble, vacía la caja y revisa que estén todas las piezas; compara la lista del manual con lo que tienes. Ordena los tornillos en pequeños grupos y lee las instrucciones completas, no solo la primera página. Apriétalos a mano al comienzo y ajusta del todo al final. Si algo no encaja, no fuerces: probablemente sea cuestión de girar una pieza."
+   },
+   {
+    "titulo": "La lavandería",
+    "texto": "En la lavandería del barrio, las máquinas giran con un rumor constante, como un océano pequeño. Jorge espera leyendo el periódico mientras una señora dobla sábanas con precisión. Al fondo, un niño pega la nariz al vidrio de una secadora, hipnotizado por los colores que dan vueltas. El aroma a jabón limpio le recuerda su infancia: tardes interminables y la voz de su madre."
+   },
+   {
+    "titulo": "Partida de dominó",
+    "texto": "Todos los viernes, cuatro vecinos juegan dominó en la mesa de la terraza. Hablan de todo menos de política, y se burlan sin piedad de cada error. Cuando alguien coloca la última ficha, golpea la mesa con fuerza y exclama: \"¡Dominó!\". Los demás protestan, ríen y reparten otra vez. Nadie recuerda quién va ganando, y a nadie le importa."
+   },
+   {
+    "titulo": "Aprender un idioma",
+    "texto": "Aprender un idioma nuevo exige constancia más que talento. Dedica 20 minutos diarios a escuchar, leer y repetir en voz alta; no te preocupes por los errores, porque son parte del camino. Anota las palabras que más se repiten y úsalas en frases propias. Con el tiempo, notarás que empiezas a pensar en ese idioma sin darte cuenta, y que el esfuerzo valió cada tarde."
+   },
+   {
+    "titulo": "El pastelero y la clienta",
+    "texto": "\"¿Para cuántas personas es la torta?\", preguntó Alberto. \"Para doce\", respondió la clienta, \"pero vendrán más, seguro\". El pastelero sonrió y anotó: 16 porciones, bizcocho de vainilla, crema de limón y fresas. \"¿Escribo algo en la cubierta?\". Ella pensó un momento. \"Solo 'Gracias'\", dijo. Y Alberto, que había escrito miles de mensajes en azúcar, nunca olvidó ese encargo."
+   },
+   {
+    "titulo": "El viejo lobo de mar",
+    "texto": "Don Fermín, que fue marinero durante cuarenta años, cuenta historias en el muelle a quien quiera escucharlo. Habla de tormentas, de puertos lejanos y de un pez enorme que se le escapó (\"del tamaño de un bote\", jura). Nadie sabe cuánto hay de verdad; sin embargo, todos regresan al día siguiente. Una historia bien contada, parece, vale más que una verdad aburrida."
+   },
+   {
+    "titulo": "Maratón de estudio",
+    "texto": "En épocas de exámenes, es fácil caer en la trampa de estudiar muchas horas sin descanso. Pero el cerebro necesita pausas para fijar lo aprendido: dormir bien, comer algo ligero y caminar un rato ayudan más de lo que parece. Elena lo comprobó: con 6 horas bien aprovechadas, sacó mejor nota que el semestre anterior, cuando se quedaba despierta hasta las 3:00 repasando sin concentrarse."
+   },
+   {
+    "titulo": "Carta de agradecimiento",
+    "texto": "Estimada profesora Lidia: Quería agradecerle por su paciencia durante este año. Gracias a sus explicaciones, las matemáticas dejaron de ser un misterio y se convirtieron en un juego. Todavía recuerdo la tarde en que resolví mi primera ecuación difícil (usted sonrió, y yo casi me puse a llorar de alegría). Le deseo unas vacaciones tranquilas. Con cariño, Fabián."
+   },
+   {
+    "titulo": "El director de orquesta",
+    "texto": "Cuando el director levanta la batuta, el teatro entero contiene el aliento. Un gesto mínimo, casi imperceptible, basta para que ochenta músicos comiencen a tocar al mismo tiempo. Durante la obra, sus manos dibujan la intensidad: suaves como una caricia en los violines, firmes como un golpe en los timbales. Al final, se vuelve hacia el público y agradece, pero el verdadero mérito es de todos."
+   },
+   {
+    "titulo": "El bote de remos",
+    "texto": "Mi tío Bruno tiene un bote de remos pintado de verde, que guarda bajo un toldo junto a la caleta. Cada verano me lleva a pescar cuando aún no amanece. Me pasa un remo, me enseña a entrar al agua sin hacer ruido y me dice: \"Primero escucha el mar; después, si quieres, hablas\". Aprendí más en esas mañanas que en muchas clases."
+   },
+   {
+    "titulo": "La biblioteca de sonidos",
+    "texto": "Gabriel graba sonidos de la ciudad: el motor del primer bus, el chisporroteo del aceite, las campanas de la iglesia, la risa de un niño en un balcón. Los guarda ordenados en carpetas con fecha y lugar. \"Dentro de veinte años\", piensa, \"estos ruidos ya no existirán, y alguien querrá escucharlos\". Por eso sale cada semana con su grabadora y los oídos bien abiertos."
+   },
+   {
+    "titulo": "Un mensaje bien escrito",
+    "texto": "Escribir un correo claro es una habilidad que se nota enseguida. Empieza con un saludo breve y ve al punto: qué necesitas, para cuándo y por qué. Evita los párrafos enormes y usa frases cortas; si hay varias peticiones, enuméralas (1, 2, 3). Relee antes de enviar y corrige los errores. Quien recibe un mensaje ordenado suele responder más rápido y con mejor ánimo."
+   },
+   {
+    "titulo": "Nadar a los 40",
+    "texto": "A los 40 años, Daniela decidió aprender a nadar. Se inscribió en un curso de principiantes, entre niños de seis años que flotaban mejor que ella. Al principio sintió vergüenza; luego descubrió que nadie la miraba. Aprendió a respirar, a patalear y a confiar en el agua. Un sábado cruzó la piscina completa, de borde a borde, y salió riendo con los ojos rojos de cloro."
+   },
+   {
+    "titulo": "La ciudad desde arriba",
+    "texto": "Desde la azotea del último piso, la ciudad parece una maqueta: autos diminutos, techos rojos, parques como alfombras verdes. Se distingue el río, brillando entre los edificios, y a lo lejos la línea azul de los cerros. Karen sube allí cuando necesita pensar. Desde esa altura, los problemas se ven más pequeños, o al menos más ordenados, y respirar se vuelve un poco más fácil."
+   },
+   {
+    "titulo": "El maestro herrero",
+    "texto": "En la fragua del maestro Hilario se escucha un martilleo rítmico, casi musical. Calienta el hierro hasta que se pone rojo, lo golpea sobre el yunque, lo sumerge en agua con un silbido y vuelve a empezar. Cada herradura, cada cuchillo, cada reja lleva su marca, una pequeña H. \"No firmo por orgullo\", aclara, \"sino para responder por lo que hice\"."
+   },
+   {
+    "titulo": "El perro perdido",
+    "texto": "Apareció un perro flaco en la puerta del colegio, con un collar azul y la mirada triste. Los niños le llevaron agua, pan y una manta vieja. La directora llamó al número grabado en la chapa: contestó un señor mayor que lo buscaba desde hacía dos días. Cuando llegó, el perro saltó de alegría y todos aplaudieron. Esa tarde, el colegio entero habló de lo mismo."
+   },
+   {
+    "titulo": "Las galletas de la abuela",
+    "texto": "La receta de las galletas de la abuela Inés está escrita a mano, en una hoja manchada de mantequilla: 250 g de harina, 100 g de azúcar, 125 g de mantequilla y una yema. \"Amasar poco, hornear rápido\", dice al final, subrayado dos veces. Nadie ha logrado copiar su sabor exacto, aunque todos lo intentan cada Navidad; quizá el ingrediente secreto sea el recuerdo."
+   },
+   {
+    "titulo": "Diario de un velerista",
+    "texto": "Lunes, 7:00. Viento suave del oeste, mar casi plano. Largamos amarras y pusimos rumbo a la isla. Martes, 13:30. El viento cambió y tuvimos que reducir velas; Jorge se encargó del timón mientras yo preparaba el almuerzo (sopa instantánea, nada elegante). Miércoles, 19:00. Fondeamos en una cala tranquila y vimos el atardecer. Nadie dijo una palabra: no hacía falta."
+   },
+   {
+    "titulo": "La profesora de música",
+    "texto": "Lidia enseña música a niños de primaria y jamás levanta la voz. Les muestra un ritmo con las palmas, les pide que lo repitan y, poco a poco, lo complica: un silencio aquí, un golpe fuerte allá. Los niños se concentran como si jugaran. \"El ritmo se siente en el cuerpo antes que en la cabeza\", explica. Al terminar la clase, todos salen marcando el compás con los pies."
+   },
+   {
+    "titulo": "Una vuelta a la manzana",
+    "texto": "Cuando el trabajo se enreda, Carmen da una vuelta a la manzana. Camina sin auriculares, mira los balcones, saluda al kiosquero y cuenta los gatos que toman sol en las ventanas. A los 10 minutos, las ideas se acomodan solas, como ropa doblada en un cajón. Vuelve a su escritorio con la cabeza despejada y la sensación de haber viajado lejos."
+   },
+   {
+    "titulo": "Maletas en el andén",
+    "texto": "Nicolás llegó al andén 3 con dos maletas y una mochila; el tren, sin embargo, salía del andén 5. \"¡Corre, Nico!\", gritó su hermana. Subieron por la escalera, cruzaron el puente metálico y alcanzaron el último vagón justo cuando sonaba el silbato. Se sentaron jadeando, y él dijo: \"Si hubiera leído el cartel con calma, nos habríamos ahorrado la carrera; pero no habría tanta risa\"."
+   },
+   {
+    "titulo": "El helecho del pasillo",
+    "texto": "Un helecho necesita luz suave, humedad y paciencia; si lo pones al sol directo, sus hojas se queman y se vuelven color paja. Rocíalo con agua cada 2 o 3 días (mejor por la mañana), y no dejes el plato lleno, porque las raíces se pudren con facilidad. Cuando aparezcan frondas nuevas, enrolladas como pequeños caracoles verdes, sabrás que el helecho está feliz."
+   },
+   {
+    "titulo": "Viento del sur",
+    "texto": "Desde la madrugada soplaba viento del sur, frío y seco, de esos que levantan polvo y mueven las tejas. Pía Ramírez aseguró las ventanas, recogió la ropa del tendedero y guardó las sillas del patio. \"Mañana amanecerá despejado\", predijo su abuelo, mirando las nubes altas. Tenía razón: al otro día el cielo estaba limpio, y el aire olía a tierra lavada."
+   },
+   {
+    "titulo": "Cercos y portones",
+    "texto": "En el campo, cada portón tiene su truco: uno se levanta un poco antes de abrirlo, otro se cierra con una cuerda y un nudo que nadie más sabe hacer. Rodrigo, que llegó de la ciudad, tardó una semana en aprender los tres. \"No es fuerza, es maña\", le dijo don Sergio, sonriendo bajo el sombrero. Desde entonces, Rodrigo anota cada truco en una libreta azul."
+   },
+   {
+    "titulo": "Cumbre a las 6:30",
+    "texto": "La alarma sonó a las 4:45, y Tomás se vistió a oscuras para no despertar a nadie. Caminaron 3 horas por un sendero de piedras sueltas, con linternas, hasta ver cómo el cielo se encendía de naranja. En la cumbre hacía frío; compartieron té caliente (con mucho azúcar) y no dijeron nada. A veces el silencio es el mejor comentario sobre un paisaje."
+   },
+   {
+    "titulo": "Contraseña nueva",
+    "texto": "Cambiar una contraseña es un pequeño ritual moderno: la antigua ya no sirve, la nueva debe ser larga y el nombre que querías siempre está ocupado. Úrsula escribió \"Girasol_77!\" y el sistema respondió que era demasiado parecida a la anterior. Suspiró, respiró hondo y probó con una frase de cuatro palabras sin relación alguna. ¡Aceptada a la primera!"
+   },
+   {
+    "titulo": "El proyector del cine",
+    "texto": "Antes de cada función, el señor Valdés revisaba el proyector con una linterna pequeña, limpiaba el lente y probaba el sonido con una cinta vieja. \"El público no ve mi trabajo\", decía, \"y eso significa que salió bien\". Cuando las luces se apagaban, se quedaba un momento detrás del vidrio, escuchando cómo la sala entera contenía el aliento. Ese instante valía toda la jornada."
+   },
+   {
+    "titulo": "Lunes sin prisa",
+    "texto": "Un lunes bien armado empieza el domingo por la noche: ropa lista, mochila cerca de la puerta y tres tareas escritas en un papel (no diez). Por la mañana, el desayuno se toma sentado, sin pantalla. Parece poca cosa, pero esa calma inicial evita la sensación de ir siempre un paso atrás. Quien domina la primera hora, domina bastante del día."
+   },
+   {
+    "titulo": "Teclear con ritmo",
+    "texto": "Al teclear, el ritmo importa más que la velocidad: es mejor pulsar cada tecla con un compás parejo que hacer ráfagas y frenar. Imagina un metrónomo suave; cada letra cae en su tiempo, y los errores se reducen solos. Cuando el compás se vuelve natural, la velocidad llega sin esfuerzo, como el fruto de un árbol bien regado."
+   },
+   {
+    "titulo": "La estación de servicio",
+    "texto": "Pasada la medianoche, Ofelia atiende en la estación de servicio de la carretera. Conoce a los camioneros por el ruido del motor y les prepara el café antes de que bajen. \"Aquí nadie viene por gusto\", comenta, \"pero muchos se van con ánimo\". Cuelga en la pared un mapa viejo, lleno de chinches rojas, que marcan los pueblos que sus clientes le cuentan."
+   },
+   {
+    "titulo": "Tomates en macetas",
+    "texto": "Cultivar tomates en macetas es posible si la maceta tiene al menos 30 cm de profundidad y buen drenaje. Necesitan sol de la mañana, riego constante (sin encharcar) y una estaca para guiar el tallo. Cuando salen las primeras flores amarillas, conviene sacudir suavemente la planta para ayudar a la polinización. En un par de meses, la cosecha huele a verano y sabe mejor que cualquier otra."
+   },
+   {
+    "titulo": "Escena bajo la lluvia",
+    "texto": "En la película, la escena más recordada es la más sencilla: una mujer espera bajo un paraguas amarillo, mientras la lluvia dibuja círculos en los charcos. No hay música ni diálogo; solo el golpeteo del agua y una mirada hacia la esquina. Cuando por fin aparece el hombre, corriendo y empapado, la sala suspira al mismo tiempo. El cine, a veces, es pura paciencia."
+   },
+   {
+    "titulo": "Mapa sin señal",
+    "texto": "Rubén descubrió en la montaña que su teléfono no tenía señal; la aplicación del mapa, sin conexión, mostraba solo un punto azul parpadeando en un fondo gris. Sacó entonces el mapa de papel, que llevaba por costumbre, y buscó la quebrada con el dedo. \"La tecnología ayuda\", pensó, \"pero un respaldo en la mochila ayuda más\". Llegó al refugio antes del atardecer."
+   },
+   {
+    "titulo": "Niebla en el valle",
+    "texto": "Cada otoño, la niebla llena el valle como si alguien hubiera vertido leche sobre las casas. Desde la ladera se ven solo los techos de las iglesias y las copas de los álamos, flotando sobre una bruma blanca. Los pastores bajan despacio, guiados por el sonido de las campanillas de las ovejas. A media mañana el sol rompe la capa, y el valle reaparece, mojado y brillante."
+   },
+   {
+    "titulo": "La regla 20-20-20",
+    "texto": "Si pasas horas frente a la pantalla, aplica la regla 20-20-20: cada 20 minutos, mira algo a unos 6 metros de distancia durante 20 segundos. Parece un truco menor, pero relaja los ojos y evita dolores de cabeza. Programa un recordatorio suave, estírate un poco y bebe agua. El cuerpo agradece las pausas, y el teclado, también."
+   },
+   {
+    "titulo": "Una postal del sur",
+    "texto": "Querido Martín: te escribo desde un pueblo blanco junto al mar, donde las calles son tan angostas que dos burros no podrían cruzarse. Ayer probé un pescado frito (¡delicioso!) y hoy me perdí tres veces buscando la plaza. Creo que me quedaré una semana más. Dile a mamá que no se preocupe; mañana te mando otra carta con fotos. Un abrazo grande, Paula."
+   },
+   {
+    "titulo": "El cartero del cerro",
+    "texto": "Todos los jueves, Wenceslao sube al cerro con una bolsa de cuero y una gorra desteñida. Entrega cartas, boletas y de vez en cuando una encomienda envuelta en papel de diario. Conoce a cada perro por su nombre y a cada familia por su ventana. \"Lo que más pesa\", dice, \"no son las cartas, sino las noticias que llevan dentro\". Se despide con un silbido, y las montañas le contestan."
+   },
+   {
+    "titulo": "Rutina de estiramiento",
+    "texto": "Después de una hora sentado, el cuerpo pide movimiento: levanta los brazos, entrelaza los dedos y estira hacia arriba; baja luego los hombros y gira el cuello despacio, a la izquierda y a la derecha. Repite 5 veces, sin dolor. Camina hasta la ventana, respira hondo y regresa al teclado con la espalda recta. Son 2 minutos, y se nota el resto del día."
+   },
+   {
+    "titulo": "El almacén de Ximena",
+    "texto": "El almacén de Ximena huele a pan, a jabón y a cuaderno nuevo. Tiene una balanza antigua, un mostrador de madera con marcas de monedas y un gato dormido sobre los sacos de harina. \"Aquí se fía, pero se anota\", advierte un cartel escrito a mano. Los niños entran por caramelos, los vecinos por conversación, y todos salen con algo más de lo que buscaban."
+   },
+   {
+    "titulo": "Nubes de tormenta",
+    "texto": "Cuando una nube crece hacia arriba, oscura y con la base plana, conviene refugiarse: probablemente trae tormenta. Antes llega un viento frío, el aire se vuelve pesado y los pájaros callan de pronto. Cuenta los segundos entre el relámpago y el trueno; cuanto más corto sea el intervalo, más cerca está la tormenta. Lo mejor es esperar bajo techo y mirar desde la ventana."
+   },
+   {
+    "titulo": "Autobús nocturno",
+    "texto": "El autobús nocturno avanzaba entre cerros oscuros, con las cortinas medio cerradas y un murmullo de ronquidos. Quintín apoyó la frente en el vidrio frío y vio pasar luces lejanas, como estrellas caídas en los campos. Pensó en la casa a la que iba, en el olor del pan recién hecho. Cuando por fin se durmió, el chofer encendió la radio, bajito, y tarareó una melodía vieja."
+   },
+   {
+    "titulo": "El olivo del patio",
+    "texto": "El olivo del patio tiene más años que la casa; su tronco, retorcido como una cuerda, guarda las marcas de heladas y sequías. Sus hojas, verdes por arriba y plateadas por debajo, brillan cuando sopla la brisa. Cada otoño, la familia extiende redes en el suelo y recoge las aceitunas con paciencia. \"Un árbol así no se planta para uno\", repite la abuela, \"sino para los nietos\"."
+   },
+   {
+    "titulo": "Errores útiles",
+    "texto": "Equivocarse al teclear no es un fracaso, sino información: cada error señala una tecla que aún te cuesta o un dedo que se adelanta. Anota en un papel las 3 letras que más fallas y practícalas durante 5 minutos al día. En una semana notarás que la lista cambia. Aprender es, en buena parte, acostumbrarse a corregir sin enojo y a seguir adelante."
+   },
+   {
+    "titulo": "Fotografía de paisaje",
+    "texto": "Para fotografiar un paisaje, llega temprano y deja que la luz haga el trabajo: el sol bajo alarga las sombras y tiñe las rocas de oro. Coloca el horizonte en el tercio superior o inferior, nunca en el centro, y busca un primer plano (una piedra, una flor) que dé profundidad. Respira, dispara con calma y revisa después. A menudo, la mejor toma es la tercera."
+   },
+   {
+    "titulo": "El telescopio de Octavio",
+    "texto": "En la azotea, Octavio armó un telescopio con piezas heredadas y una lupa que encontró en un cajón. La primera noche apuntó a la luna y se quedó mudo: los cráteres parecían al alcance de la mano. \"Nunca imaginé tantas sombras\", susurró. Su hija, envuelta en una manta, le preguntó si también se veían los vecinos. Los dos rieron, y el cielo siguió allí, enorme y tranquilo."
+   },
+   {
+    "titulo": "Cargador perdido",
+    "texto": "Hay un misterio doméstico sin resolver: ¿adónde van los cargadores? Silvia buscó en el cajón, bajo el sofá, dentro de tres mochilas y en el bolsillo de un abrigo viejo. Finalmente, lo halló enchufado detrás de la cortina, funcionando desde hacía semanas. \"Estuvo todo el tiempo a la vista\", comentó, \"pero yo miraba donde no era\". Lección útil: busca primero en el lugar más obvio."
+   },
+   {
+    "titulo": "Aguacero de verano",
+    "texto": "El aguacero de verano llega sin avisar: primero cae una gota gruesa, luego diez, y de repente el patio entero resuena como un tambor. Los niños salen descalzos a saltar en los charcos; los adultos recogen toldos y cierran puertas. A los 15 minutos, casi tan rápido como vino, el agua se va y deja un olor a tierra tibia. Las hojas gotean, y el aire se siente recién estrenado."
+   },
+   {
+    "titulo": "Cuaderno de ruta",
+    "texto": "Un cuaderno de ruta sirve para anotar lo que la memoria suele olvidar: el nombre de la fonda, el precio del pan, la hora exacta del atardecer. Teodoro lleva el suyo en un bolsillo del pantalón, con un lápiz atado a un cordel. Al volver a casa lo relee y descubre detalles que no recordaba haber visto. \"Viajar dos veces\", dice, \"es tener buenos apuntes\"."
+   },
+   {
+    "titulo": "La ventana del tren",
+    "texto": "Al mirar por la ventana de un tren, el paisaje parece una película larga y sin guion: campos dorados, un caballo solitario, una casa con humo en la chimenea. Valentina, con el mentón sobre las manos, intentaba contar los postes, pero perdía la cuenta una y otra vez. Al final desistió y se limitó a mirar. Fue, quizá, la mejor manera de viajar: sin objetivo y sin prisa."
+   },
+   {
+    "titulo": "Atajos de teclado",
+    "texto": "Aprender atajos de teclado ahorra horas al año: Ctrl+C copia, Ctrl+V pega, Ctrl+Z deshace y Ctrl+F busca una palabra en la página. Empieza con dos o tres, repítelos hasta que salgan solos y luego suma otro. Evita memorizar todo de una vez; el cerebro prefiere hábitos pequeños. Con el tiempo, tus manos casi no soltarán el teclado, y el ratón descansará más."
+   },
+   {
+    "titulo": "Heladas tempranas",
+    "texto": "Las heladas tempranas son enemigas de las flores: una noche despejada, sin viento, basta para ennegrecer los pétalos. Por eso Zoila cubre sus rosales con sacos viejos al atardecer y los destapa al amanecer, cuando el sol ya calienta. \"Cuesta un poco de trabajo\", reconoce, \"pero en primavera me lo agradecen\". Y, en efecto, sus rosas florecen más grandes que las del vecindario."
+   },
+   {
+    "titulo": "Una linterna y un termo",
+    "texto": "En el equipaje de montaña, una linterna y un termo valen más que un adorno. La linterna guía los pasos cuando oscurece antes de lo previsto, y el termo mantiene el té caliente durante horas. Agrega unas galletas, un gorro de lana y un silbato; pesan poco y resuelven mucho. Quien se prepara bien camina más tranquilo, y regresa con ganas de volver."
+   },
+   {
+    "titulo": "Videollamada dominical",
+    "texto": "Cada domingo, Zacarías hace una videollamada con su abuela, que sostiene el teléfono tan cerca que solo se le ve la nariz. \"¿Me ves, mijito?\", pregunta, moviendo la cámara hacia el techo. Él se ríe, le explica por décima vez dónde tocar, y al final consiguen verse completos. Hablan de la huerta, del gato y de la sopa del día. Para él, esa pantalla pequeña es una ventana enorme."
+   },
+   {
+    "titulo": "Cierre de la tarde",
+    "texto": "Al caer la tarde, el pueblo se ordena solo: los niños regresan de la plaza, las bicicletas se apoyan en las paredes y las ventanas se encienden una por una. En la panadería quedan dos panes y una conversación pendiente. Soledad cierra con llave, mira el cielo (rosado, sin una nube) y camina despacio hacia su casa. Hay días que no necesitan más que eso para ser buenos."
+   },
+   {
+    "titulo": "El tren de las siete y media",
+    "texto": "Nadie en el andén parecía tener prisa, salvo Mauro, que llegó corriendo con una bufanda mal enrollada y un termo bajo el brazo. El tren, puntual como siempre, abrió sus puertas con un suspiro metálico. Se sentó junto a la ventana, destapó el termo y miró cómo la ciudad se deshacía en potreros, canales y casas dispersas. \"Viajar temprano\", pensó, \"es la única forma de ver al mundo antes de que se ponga serio\". Cuando amaneció del todo, ya estaba dormido."
+   },
+   {
+    "titulo": "Cómo cuidar una orquídea",
+    "texto": "Las orquídeas tienen fama de delicadas, pero solo piden dos cosas: luz abundante sin sol directo y raíces que respiren. Riégala una vez por semana, sumergiendo la maceta en agua durante 10 minutos, y deja que escurra por completo. Nunca dejes agua en el plato; la humedad estancada es su peor enemiga. Si ves raíces plateadas, necesita agua; si están verdes y firmes, déjala tranquila. Con paciencia, florecerá una o dos veces al año, y cada flor durará semanas."
+   },
+   {
+    "titulo": "El pueblo bajo la nieve",
+    "texto": "Después de la nevada, el pueblo quedó mudo. Las techumbres, cubiertas de blanco, parecían pasteles gigantes, y el humo de las chimeneas subía recto hacia un cielo de un azul casi doloroso. Natalia salió con botas de goma y una pala, abrió un camino hasta el portón y se detuvo a escuchar: ni autos, ni radios, ni pájaros. Solo el crujido de la nieve bajo sus pasos. Pensó que ese silencio costaba caro y que, por eso mismo, convenía cuidarlo."
+   },
+   {
+    "titulo": "Un consejo para las manos",
+    "texto": "Muchas personas teclean con los hombros tensos, como si cada letra pesara un kilo. Prueba lo contrario: deja caer los brazos, apoya las muñecas sin forzarlas y mantén los dedos curvados, listos para pulsar sin golpear. Si sientes cansancio en los antebrazos, para un minuto y sacude las manos como si las secaras. La velocidad no nace de la fuerza, sino de la soltura; y quien teclea relajado puede hacerlo durante horas, sin dolor ni prisas."
+   },
+   {
+    "titulo": "La tormenta en el refugio",
+    "texto": "Eran las 3 de la tarde cuando el cielo se cerró sobre el cerro. Primero cayó granizo, duro como lentejas; después, un aguacero que convirtió el sendero en un arroyo. Los cuatro excursionistas llegaron al refugio empapados y riendo, se quitaron las botas y colgaron la ropa junto a la estufa. Rodolfo preparó una sopa con lo que quedaba: fideos, un trozo de queso y mucha pimienta. Afuera retumbaban los truenos, pero dentro, entre vapor y risas, nadie quería irse."
+   },
+   {
+    "titulo": "Diálogo en la estación",
+    "texto": "\"¿Este tren va a la costa?\", preguntó la mujer del abrigo verde. \"Va hasta Valparaíso\", respondió el empleado, \"pero sale por el andén 2, no por el 4\". \"¡Gracias a Dios que pregunté!\", dijo ella, y recogió su equipaje. \"Es lo más sensato que se puede hacer en una estación\", contestó él, sonriendo. \"Aquí, el cartel nunca tiene la razón, pero uno siempre tiene derecho a preguntar\". Ella corrió hacia el andén contrario."
+   },
+   {
+    "titulo": "Un rincón aromático",
+    "texto": "Un rincón de plantas aromáticas puede caber en una caja de madera: albahaca para la salsa, menta para el té, romero para las papas, orégano para las pizzas. Cada una pide un poco de sol y mucho cariño; la menta, eso sí, invade todo y conviene plantarla sola en su maceta. Cuando las hojas están nuevas, su perfume llena la cocina entera. Cortar una ramita y olerla antes del almuerzo es un placer sencillo, barato y casi inmediato."
+   },
+   {
+    "titulo": "Lluvia en la ciudad",
+    "texto": "La lluvia cambia la ciudad: los colores se oscurecen, los autos levantan cortinas de agua y las veredas brillan como espejos. Los paraguas se abren como flores negras, rojas y amarillas, y los transeúntes caminan con pasos cortos, esquivando charcos. En las ventanas de las cafeterías se empaña el vidrio, y alguien dibuja una carita con el dedo. Pase lo que pase, la lluvia obliga a ir más despacio, y eso, en una ciudad apurada, no es poca cosa."
+   },
+   {
+    "titulo": "Notas de un viaje largo",
+    "texto": "Día 4. Llevamos nueve horas de carretera y todavía no vemos el mar; la radio perdió señal hace rato y mi hermano canta, desafinado, para llenar el silencio. Paramos en un pueblo con una sola calle y comimos empanadas de queso, calientes y enormes. Pagué $2.500 por dos y una bebida, un precio justo. Cuando volvimos a la ruta, el sol caía sobre los cerros pelados. Pensé que viajar es, en buena parte, aprender a esperar sin aburrirse."
+   },
+   {
+    "titulo": "Una receta de pan amasado",
+    "texto": "Mezcla 500 g de harina con una cucharadita de sal, otra de azúcar y una de levadura disuelta en agua tibia. Amasa durante 10 minutos, hasta que la masa quede suave y no se pegue; después, cúbrela con un paño y déjala reposar una hora. Forma pequeños discos, pincha cada uno con un tenedor y hornéalos a fuego fuerte durante 20 minutos. El olor, mientras se doran, bastará para reunir a toda la familia en la cocina, sin necesidad de llamarla."
+   },
+   {
+    "titulo": "La pantalla se congeló",
+    "texto": "Fue un martes cualquiera: Pablo escribía un informe de 12 páginas cuando la pantalla se congeló. Movió el ratón, pulsó teclas, esperó; nada. Después de un minuto eterno, el equipo se reinició solo, y el documento apareció sin los últimos párrafos. Pablo guardó la calma, respiró hondo y recordó que existe una copia automática. La encontró, recuperó casi todo y, desde ese día, activó el guardado cada 5 minutos. Más vale tarde que nunca, pero mejor aún, antes."
+   },
+   {
+    "titulo": "El viejo molino",
+    "texto": "Al final del camino de tierra, entre álamos altos, se alza un molino abandonado. Sus aspas, rotas por el viento, cuelgan como brazos cansados; la puerta, de madera gruesa, aún conserva una cerradura enorme. Dentro huele a harina vieja y a humedad, y la luz entra por rendijas en rayos polvorientos. Los niños del lugar aseguran que, en las noches de luna llena, la rueda gira sola. Nadie lo ha comprobado, pero tampoco nadie se queda allí para averiguarlo."
+   },
+   {
+    "titulo": "Preparar el equipaje",
+    "texto": "Un equipaje bien hecho empieza con una lista: ropa para tres días (aunque viajes cinco), un abrigo liviano, zapatos cómodos y un cargador por cada aparato. Enrolla las prendas en vez de doblarlas; ocupan menos espacio y se arrugan poco. Guarda los documentos en un bolsillo accesible y deja un duplicado en la nube, por si acaso. Y, sobre todo, deja un hueco libre: siempre se vuelve con algo que no estaba en los planes."
+   },
+   {
+    "titulo": "Una noche de estrellas",
+    "texto": "Lejos de la ciudad, el cielo se vuelve otro: las estrellas son tantas que cuesta encontrar las conocidas. Valeria se acostó sobre una manta, con las manos bajo la nuca, mientras su primo señalaba constelaciones con una ramita. \"Esa es la cruz\", decía, \"y aquella, la que parece un barco\". Pasó un satélite, lento y silencioso, y los dos callaron. Después, sin ponerse de acuerdo, apagaron las linternas para mirar mejor lo que quedaba del universo."
+   },
+   {
+    "titulo": "Instrucciones para un té",
+    "texto": "Hierve el agua hasta que burbujee, pero no la dejes sonar demasiado; si hierve de más, pierde el aire y el té sabe plano. Calienta la taza con un poco de agua y vacíala. Pon una cucharadita de hojas (o una bolsita), vierte el agua y espera 3 minutos, sin impaciencia. Retira las hojas, endulza si quieres y siéntate a beberlo sin pantalla. El té perfecto no existe del todo, pero esta es la manera más honesta de acercarse."
+   },
+   {
+    "titulo": "El mensaje que no se envió",
+    "texto": "Teresa escribió el mensaje tres veces. La primera salió demasiado seca; la segunda, demasiado larga; la tercera, ni sí ni no. Con el pulgar flotando sobre el botón de enviar, pensó en lo que realmente quería decir: \"Te extraño, y creo que tenías razón\". Lo borró todo y escribió solo eso. Esta vez no dudó. El teléfono vibró a los pocos segundos, y la respuesta fue un simple \"Yo también\". A veces, lo corto es lo más valiente."
+   },
+   {
+    "titulo": "Una cueva en la montaña",
+    "texto": "La entrada de la cueva era estrecha, tan baja que hubo que agacharse para pasar. Dentro, el aire olía a piedra mojada, y las linternas dibujaban sombras enormes en las paredes. Ricardo contó 47 pasos antes de llegar a una sala amplia, con goteras que sonaban como un reloj lento. \"No toquen nada\", pidió la guía; \"estas formaciones tardan siglos en crecer, y un roce las puede dañar\". Todos asintieron, impresionados por tanta paciencia de la naturaleza."
+   },
+   {
+    "titulo": "La planta que sobrevivió",
+    "texto": "Sofía no tiene buena mano para las plantas, y lo sabe. Aun así, hace un año recibió un cactus pequeño, regalo de una compañera, y lo dejó en el alféizar sin mayores esperanzas. Lo regó dos veces al mes, casi por olvido, y el cactus, terco, creció. Hoy tiene un brote nuevo, con una flor roja que parece pintada. \"No hice nada especial\", admite ella, \"solo no estorbé\". Quizá esa sea la mejor regla para cuidar casi todo."
+   },
+   {
+    "titulo": "El cine del pueblo",
+    "texto": "El cine del pueblo tiene 80 butacas, un telón con parches y un proyector que se atasca a mitad de película. Nadie protesta: cuando la imagen se detiene, el público aplaude, el proyeccionista golpea la máquina y la historia sigue. Las entradas cuestan poco, las palomitas son caseras y siempre se comparte la bolsa con el vecino de al lado. Salir de allí, a medianoche, con la calle vacía y el corazón lleno de aventuras, es uno de los pequeños lujos de vivir lejos de todo."
+   },
+   {
+    "titulo": "El orden del escritorio",
+    "texto": "Un escritorio ordenado no es un escritorio vacío, sino uno donde cada cosa tiene su lugar y su razón. Deja a la mano solo lo que usas a diario: el teclado, una libreta, un lápiz y una taza. Lo demás va en cajones o estantes. Cada viernes, dedica 5 minutos a recoger papeles y borrar archivos duplicados. Parece un gesto menor, pero la mente trabaja mejor cuando el entorno no le grita; y las manos, sin estorbos, avanzan solas."
+   },
+   {
+    "titulo": "Una mañana de mercado",
+    "texto": "Los sábados, Úrsula recorre el mercado con una bolsa de tela y una lista que nunca respeta. Compra tomates (los más feos, que son los más dulces), un manojo de cilantro y un queso fresco que le envuelven en papel de diario. Regatea con cariño, saluda a cada puesto y termina siempre en el rincón del café, donde un hombre mayor le sirve sin preguntar. \"Lo de siempre, ¿verdad?\", dice. Ella asiente, feliz de ser reconocida en un mundo tan grande."
+   },
+   {
+    "titulo": "Aprender a nadar",
+    "texto": "Marcelo aprendió a nadar a los 30 años, y lo recuerda como una de las cosas más difíciles y más felices de su vida. El primer día no se atrevió a soltar el borde; el segundo, flotó medio minuto; el décimo, cruzó la piscina con brazadas torpes y un resoplido enorme. \"El agua no se vence\", le dijo el profesor, \"se negocia\". Hoy nada cada mañana, antes del trabajo, y asegura que lo mejor es esa primera zambullida, cuando todo el cuerpo despierta de golpe."
+   },
+   {
+    "titulo": "El perro que esperaba el bus",
+    "texto": "Cada tarde, a las 6 en punto, un perro de pelo gris se sienta frente a la parada del bus y espera. Nadie sabe de quién es; los vecinos le dejan agua y, de vez en cuando, un trozo de pan. Cuando el bus se detiene y bajan los pasajeros, el perro los mira uno por uno, mueve la cola y vuelve a su lugar. Hay quien dice que espera a su dueño; otros, que simplemente le gusta ver gente llegar a casa. Por eso, cuando el último bus se va, el perro se levanta, se sacude y desaparece calle abajo, hasta la tarde siguiente."
+   },
+   {
+    "titulo": "Conversación sobre el clima",
+    "texto": "\"Dicen que mañana lloverá\", comentó Nelson. \"Siempre dicen lo mismo\", respondió Úrsula, \"y luego sale el sol\". \"Esta vez es distinto: hay viento del oeste, y el cielo tiene un color raro\". Ella miró hacia el horizonte, donde unas nubes grises se amontonaban sin prisa. \"Bueno\", admitió, \"quizá tengas razón. Pero si no llueve, me debes un café\". \"¡Trato hecho!\", dijo él. Al día siguiente, a las 4 de la tarde, empezó a llover; Úrsula pagó el café, de todos modos, por la compañía."
+   },
+   {
+    "titulo": "Para un compañero nuevo",
+    "texto": "Hola, Mateo: bienvenido al equipo. Te dejo tres consejos para la primera semana. Uno: pregunta todo, aunque parezca obvio; nadie sabe más de lo que cree. Dos: anota los nombres y las funciones de cada persona, porque la memoria falla. Tres: almuerza con alguien distinto cada día. Lo demás vendrá solo. Si necesitas algo, escríbeme a mateo@ejemplo.cl o pasa por mi escritorio, junto a la ventana. Un abrazo, y mucho ánimo en este comienzo."
+   },
+   {
+    "titulo": "La carretera del desierto",
+    "texto": "La carretera atraviesa el desierto como una línea trazada con regla. A los lados, solo arena, matorrales secos y, de vez en cuando, un cartel descolorido que anuncia un pueblo inexistente. Pedro conduce con las ventanas abiertas, sintiendo el calor en el rostro y escuchando el zumbido constante del motor. A las 2 de la tarde, el horizonte tiembla, y el asfalto parece mojado. \"Espejismos\", murmura. Siempre le han gustado, porque prometen agua sin exigir ninguna sed."
+   },
+   {
+    "titulo": "El invierno de los pájaros",
+    "texto": "En invierno, los pájaros del parque se acercan más a las casas. Buscan migas, semillas y un poco de calor. Rosario pone cada mañana un plato con granos sobre el alféizar y se queda quieta detrás del vidrio, observando. Llegan gorriones, un par de tordos y, a veces, un zorzal tímido que picotea y se va de inmediato. Ella no sabe si la reconocen, pero dice que no importa: le basta con sentir que el invierno, para alguien, es menos largo."
+   },
+   {
+    "titulo": "Leer un mapa de senderos",
+    "texto": "Un mapa de senderos tiene tres secretos: las curvas de nivel, la escala y los símbolos. Las curvas muy juntas indican una pendiente fuerte; las separadas, un tramo suave. La escala te dice cuánto mide cada centímetro del papel, y con ella puedes calcular el tiempo: cuenta unos 4 km por hora en terreno plano y menos en subida. Los símbolos señalan fuentes, refugios y miradores. Aprender esto lleva una tarde, y puede salvarte un día entero."
+   },
+   {
+    "titulo": "La vecina que regaba",
+    "texto": "Doña Rebeca regaba su jardín de noche, cuando el calor cedía y las plantas respiraban. Con una manguera vieja y una linterna prendida entre los dientes, iba de maceta en maceta, murmurando nombres: \"Dalia, Jazmín, Rosa Chica\". Los vecinos se asomaban por las cortinas, divertidos, sin atreverse a interrumpirla. Una noche, alguien le dejó un letrero en la reja: \"Su jardín es el más bonito de la cuadra\". Ella lo leyó, sonrió y siguió regando, igual que siempre."
+   },
+   {
+    "titulo": "Un truco para memorizar",
+    "texto": "Para memorizar una lista larga, inventa una historia absurda que una cada elemento con el siguiente. Si debes recordar leche, llave, tren y zapato, imagina una vaca que abre una puerta con una llave gigante, sube a un tren y pierde un zapato en la estación. Cuanto más extraña sea la escena, mejor se graba. Repítela mentalmente dos veces y, a la hora de la verdad, las palabras saldrán en orden, casi sin esfuerzo, como una canción vieja."
+   },
+   {
+    "titulo": "Un día sin electricidad",
+    "texto": "A las 5 de la tarde se cortó la luz, y la casa cambió de golpe. Sin pantallas ni zumbidos, se oyó el reloj de la cocina, la lluvia en el techo y la risa de los niños en el pasillo. Tomás buscó velas en un cajón, y la familia entera se sentó a jugar naipes sobre la mesa, con sombras bailando en las paredes. Cuando volvió la electricidad, a las 8, nadie quiso encender nada; pidieron cinco minutos más de penumbra, antes de regresar al mundo."
+   },
+   {
+    "titulo": "La flor del cerro",
+    "texto": "Entre las rocas del cerro, a casi 3.000 metros de altura, crece una flor diminuta que casi nadie ve. Sus pétalos, de un violeta intenso, resisten el viento helado y las noches de escarcha. Quien llega hasta ella suele dar un paso atrás, por miedo a pisarla. Vicente, que es botánico, se arrodilla y la fotografía sin tocarla. \"Resistir no siempre es ser fuerte\", dice, \"a veces es ser pequeño, y estar en el lugar exacto\"."
+   },
+   {
+    "titulo": "Un error de ortografía",
+    "texto": "En la carta de presentación de Reinaldo apareció, justo en la primera línea, un error de ortografía: \"haber\" en lugar de \"a ver\". Lo notó cuando ya la había enviado, y sintió que el estómago se le caía. Pasó la tarde dándole vueltas, hasta que, al día siguiente, lo llamaron para una entrevista. \"Su carta me gustó\", dijo la gerente, \"y el error me pareció humano\". Reinaldo aprendió dos cosas: a releer dos veces antes de enviar, y a no desesperarse tan rápido."
+   },
+   {
+    "titulo": "Una receta de verano",
+    "texto": "En una fuente grande, mezcla tomates picados, pepino en cubos, cebolla morada en tiras finas y un puñado de aceitunas. Aliña con aceite, jugo de limón, sal y un poco de orégano; revuelve con suavidad y deja reposar unos 15 minutos en el refrigerador. Sirve fría, con pan tostado al lado. Es una ensalada tan simple que parece no necesitar receta, pero la clave está en el reposo, porque ahí los sabores se conocen y se ponen de acuerdo."
+   },
+   {
+    "titulo": "La sombra de las montañas",
+    "texto": "Al atardecer, la sombra de las montañas avanza sobre el valle como una marea lenta. Primero cubre los viñedos, luego los techos de las casas y, por último, el río, que brilla un instante antes de apagarse. Los campesinos, sin mirar el reloj, saben que es hora de guardar las herramientas. Desde la ventana de su cocina, Yolanda ve cómo el día se retira por etapas, y cada vez le parece un espectáculo nuevo, aunque lo haya visto miles de veces."
+   },
+   {
+    "titulo": "Cómo empezar un diario",
+    "texto": "Empezar un diario es más fácil de lo que parece: basta con un cuaderno y cinco minutos antes de dormir. Escribe la fecha, tres cosas que pasaron y una que quieras recordar. No busques frases bonitas ni te preocupes por la letra; el diario es para ti, no para un lector. Con el tiempo, las páginas se llenan de pequeños detalles que la memoria habría perdido. Dentro de unos años, releerlas será como encontrarse con un viejo amigo."
+   },
+   {
+    "titulo": "La noche del estreno",
+    "texto": "Esa noche, el teatro estaba lleno hasta los pasillos. Detrás del telón, Violeta sentía las manos heladas y el corazón golpeando las costillas. \"Respira\", susurró una compañera. Se escuchó la señal, las luces bajaron y el telón empezó a subir con un roce de terciopelo. Violeta dio un paso al frente, abrió la boca y la primera frase salió limpia, clara, casi ajena. Todo lo demás fue un torrente. Al final, mientras el público aplaudía de pie, comprendió que el miedo no se va: solo se convierte en energía."
+   },
+   {
+    "titulo": "El mercado de pulgas",
+    "texto": "Cada primer domingo, la plaza se llena de mesas con relojes parados, discos rayados, tazas sin pareja y cámaras que ya nadie sabe usar. Martina recorre los pasillos sin prisa, tocando todo con el dedo índice, y regatea con una sonrisa que nunca falla. Hoy encontró una lámpara de bronce por $8.000; el vendedor juró que era del abuelo de su abuelo. \"Seguramente miente\", pensó ella, \"pero la historia vale el precio\"."
+   },
+   {
+    "titulo": "La biblioteca en silencio",
+    "texto": "En la sala de lectura nadie habla, pero hay un ruido sutil de páginas, lápices y respiraciones. Norberto escoge siempre la mesa junto a la ventana, saca su cuaderno y abre un libro grueso que nunca termina. De vez en cuando levanta la vista y observa a los demás: una estudiante subraya con regla, un anciano duerme con un diario sobre el pecho. Le gusta pensar que todos, juntos, construyen un silencio colectivo, tan frágil como valioso."
+   },
+   {
+    "titulo": "Ruta por el sur",
+    "texto": "Pasada la frontera de la región, el paisaje se vuelve verde y húmedo: bosques de coníferas, ríos que cruzan la ruta bajo puentes de madera y lagos que aparecen entre los árboles como espejos. Sebastián detuvo el auto en un mirador y bajó a estirar las piernas. El aire olía a leña y a lluvia reciente. Pensó que, si el mundo tuviera un lugar de descanso, sería parecido a este, con un cielo bajo y un silencio que se escucha."
+   },
+   {
+    "titulo": "El faro de la isla",
+    "texto": "Desde hace 40 años, Romualdo vive al pie del faro de la isla, y asegura que jamás se ha sentido solo. Sube cada atardecer los 112 escalones, limpia el cristal, enciende la lámpara y se queda un rato mirando el mar, que cambia de color según la hora. \"El océano conversa\", dice, \"pero solo con quien sabe callarse\". Abajo, su perra lo espera con la cola inquieta; sabe que, tras la luz, viene la cena y un cuento antes de dormir."
+   },
+   {
+    "titulo": "Una carta de agradecimiento",
+    "texto": "Estimada profesora Pérez: le escribo para agradecerle su paciencia durante este año. Cuando llegué a su clase, escribía despacio, con miedo a equivocarme, y hoy lo hago con soltura (y con muchos menos errores). Su frase favorita, \"equivocarse es practicar\", se me quedó grabada. Espero poder visitarla pronto y contarle cómo me va. Reciba un saludo cordial, junto con mi más sincero reconocimiento. Atentamente, Matías Soto."
+   },
+   {
+    "titulo": "El invernadero de Sara",
+    "texto": "En el fondo del patio, Sara construyó un invernadero con ventanas recicladas y un techo de plástico grueso. Allí dentro, el aire es tibio y húmedo, y todo huele a tierra viva. Crecen lechugas en bandejas, pimientos en macetas y una parra que trepa por los marcos. Una pequeña estufa, que enciende solo en las noches de helada, mantiene a raya el invierno. \"Es mi propio verano\", dice, \"y lo comparto con quien llegue con un buen cuento\"."
+   },
+   {
+    "titulo": "Cómo ganar velocidad",
+    "texto": "La velocidad en el teclado no se consigue apurándose, sino repitiendo con atención. Elige un texto corto, escríbelo despacio, sin errores, y repítelo cinco veces; en cada vuelta, sube un poco el ritmo, pero solo mientras mantengas la precisión por encima del 95%. Si fallas mucho, retrocede un paso. Descansa cada 20 minutos, estira los dedos y bebe agua. En un par de semanas, notarás que tus manos se adelantan al pensamiento, y que escribir se parece más a hablar."
+   },
+   {
+    "titulo": "Tarde en el pueblo vecino",
+    "texto": "Para llegar al pueblo vecino había que cruzar un puente de madera que crujía con cada paso. Tras él, una plaza pequeña, un almacén y una iglesia con campanas desafinadas. Raimundo pidió un café y un trozo de torta de manzana, y se sentó en la vereda, a mirar. Pasó un tractor, dos niños en bicicleta y un perro con prisa. A las 5 sonaron las campanas, todas mal, y a él le pareció la música más sincera que había escuchado en años."
+   },
+   {
+    "titulo": "Se cayó el internet",
+    "texto": "Un sábado por la tarde, el internet se cayó en toda la casa. Primero hubo gritos, luego silencio y, finalmente, curiosidad. Tadeo sacó un viejo tablero de ajedrez, Rita preparó palomitas, y la abuela, que no entendía el alboroto, comenzó a contar historias de su infancia. Pasaron tres horas sin que nadie mirara una pantalla. Cuando la conexión volvió, nadie se dio cuenta; el teléfono vibró solo, como un animal olvidado, y quedó sobre la mesa sin que nadie lo tocara."
+   },
+   {
+    "titulo": "El rastro en la nieve",
+    "texto": "Las huellas comenzaban en el borde del bosque y se perdían entre las rocas: cuatro patas, garras marcadas, un paso largo y seguro. Ulises se agachó, midió con la mano y frunció el ceño. \"Zorro\", dijo, \"y pasó hace poco; la nieve de los bordes aún está firme\". Siguieron el rastro en silencio, con cuidado de no pisarlo, hasta llegar a una madriguera semioculta bajo un pino. No se acercaron; solo anotaron el lugar y regresaron, satisfechos de haber leído una historia sin palabras."
+   },
+   {
+    "titulo": "Reglas de un buen viaje",
+    "texto": "Un buen viaje se apoya en cinco reglas sencillas. Primera: lleva menos de lo que crees necesitar. Segunda: reserva la primera noche, y deja las demás abiertas. Tercera: conversa con los locales, que saben más que cualquier guía. Cuarta: prueba la comida del lugar, aunque no sepas qué es. Quinta: guarda un rato cada día para no hacer nada, mirando desde un banco. Con esas reglas, hasta un viaje corto puede parecer largo, en el mejor sentido de la palabra."
+   },
+   {
+    "titulo": "La heladería de la esquina",
+    "texto": "Todas las tardes de verano, frente a la heladería de la esquina se forma una fila larga y alegre. Vanesa, la dueña, conoce los gustos de cada cliente: chocolate para el señor del bastón, frutilla para los gemelos, limón para la doctora. Sirve con una paleta de madera y una sonrisa cansada pero cierta. A las 9 de la noche baja la cortina, cuenta las monedas y se sienta un momento en la acera, con un cono de vainilla que nadie le ha regalado, pero que se ha ganado."
+   },
+   {
+    "titulo": "Un cuento sobre la paciencia",
+    "texto": "Había una vez un jardinero que plantó una semilla de roble y se sentó a esperar. Pasaron días, semanas, meses; nada brotó, y los vecinos se burlaban. \"¡Te sobra tiempo!\", le decían. Él regaba cada mañana y sonreía. Al segundo año apareció un tallo diminuto, y al décimo, un árbol joven y firme. Cuando el jardinero envejeció, los niños jugaban a su sombra. \"La paciencia\", murmuraba, \"es la semilla que nadie ve, pero que sostiene el árbol entero\"."
+   },
+   {
+    "titulo": "El ruido del campo",
+    "texto": "Quien piensa que el campo es silencioso nunca ha dormido en él. Al anochecer comienzan los grillos, luego las ranas, después un búho lejano y, a veces, el ladrido de algún perro inquieto. Antes del alba, los gallos se turnan con una puntualidad casi militar, y las vacas responden desde el establo. Todo ese concierto, sin director ni ensayo, tiene algo de sagrado. Rufino, que vivió siempre en la ciudad, confiesa que ahora no podría dormir sin él."
+   },
+   {
+    "titulo": "Una escalada a medias",
+    "texto": "A los 2.800 metros, el viento arreciaba y las nubes cubrían la cima. Walter miró a su compañera, que asintió con la cabeza: era momento de volver. No hubo reproches ni suspiros; ambos sabían que la montaña no se negocia. Descendieron con cuidado, repasando cada paso, y llegaron al refugio al caer la tarde. \"La cumbre seguirá allí\", dijo ella, sirviendo té. Él se quedó mirando por la ventana, convencido de que saber retroceder es también una forma de llegar."
+   },
+   {
+    "titulo": "Pequeñas manías",
+    "texto": "Todos tenemos manías pequeñas: Nora ordena los lápices por tamaño, Simón da siempre tres vueltas a la llave y yo, lo confieso, no soporto un cuadro torcido. Son rituales discretos que nos hacen sentir en control, y casi nunca molestan a nadie. Un día, sin embargo, un amigo movió mi cuadro un par de centímetros, a propósito, para ver mi reacción. Me reí, pero esa noche volví a enderezarlo. Algunas costumbres, aunque absurdas, son parte de uno mismo."
+   },
+   {
+    "titulo": "La noche más larga",
+    "texto": "El solsticio de invierno trae la noche más larga del año, y en el sur los pueblos la celebran con fogatas y sopa caliente. Se reúnen frente a las casas, con mantas y termos, a conversar bajo un cielo helado. Los niños corren alrededor del fuego, y los mayores cuentan historias que ya todos conocen, pero que siempre gustan. A partir de esa noche, los días empiezan a alargarse, apenas un minuto por día; y eso, para el que ha pasado frío, es motivo suficiente de fiesta."
+   },
+   {
+    "titulo": "Un menú sin pretensiones",
+    "texto": "La fonda no tenía carta: la dueña, doña Marta, salía a la mesa y recitaba lo del día. \"Hay cazuela, pescado frito y, de postre, sopaipillas con chancaca\". Nadie preguntaba el precio, porque siempre era el mismo: lo justo. Los comensales comían despacio, repartiendo pan y comentarios sobre el clima. A las 3 de la tarde, cuando se vaciaba el comedor, ella se sentaba a la ventana con un plato propio, y cerraba los ojos al probar el primer bocado, como quien reza."
+   },
+   {
+    "titulo": "Cómo revisar un texto",
+    "texto": "Para revisar un texto, déjalo descansar al menos una hora; al volver, lo verás con ojos más frescos. Léelo en voz alta, porque el oído detecta lo que la vista pasa por alto. Tacha las frases que repiten una idea, corrige las tildes y comprueba los signos (¿ ? ¡ !) uno por uno. Si una oración es demasiado larga, divídela. Y, sobre todo, pregunta: \"¿Se entiende a la primera?\" Si la respuesta es sí, estás listo para enviarlo."
+   },
+   {
+    "titulo": "El zorzal del balcón",
+    "texto": "Un zorzal llegó una mañana al balcón de Pascual, se posó en la baranda y cantó dos frases limpias antes de irse. Al día siguiente volvió, a la misma hora, y repitió la rutina. Pascual empezó a dejarle migas de pan y un platito con agua. Al cabo de una semana, el pájaro ya picoteaba a medio metro de su silla. \"No es mi mascota\", aclaraba él, \"es un visitante con horario fijo\". Y, a decir verdad, ninguna visita le había hecho tanta compañía."
+   },
+   {
+    "titulo": "La película de las tres",
+    "texto": "La función de las 3 era la favorita de Ximena: sala casi vacía, butacas amplias y una luz tenue que invitaba a olvidar el mundo. Aquella tarde proyectaban un viejo clásico en blanco y negro, de esos que se miran con la boca entreabierta. Las imágenes temblaban un poco, el sonido tenía un leve silbido, pero nada importaba. Cuando aparecieron los créditos, ella se quedó sentada hasta que se encendieron las luces, para no romper el hechizo demasiado pronto."
+   },
+   {
+    "titulo": "Cómo cuidar tus datos",
+    "texto": "Cuidar tus datos empieza por hábitos simples: usa contraseñas largas y distintas para cada servicio, activa la verificación en dos pasos y desconfía de los mensajes que prometen premios o piden claves con urgencia. Revisa el remitente (por ejemplo, soporte@banco.cl no es lo mismo que soporte@banc0.cl) y no abras archivos sospechosos. Haz copias de seguridad cada semana. La seguridad no es un producto que se compra, sino una costumbre que se cultiva con atención."
+   },
+   {
+    "titulo": "Un domingo de otoño",
+    "texto": "Aquel domingo de otoño, la ciudad olía a hojas húmedas y a pan caliente. Zenón salió a caminar sin rumbo, con las manos en los bolsillos y una bufanda a rayas. Cruzó la plaza, rodeó el parque y se detuvo ante un puesto de castañas asadas; compró un cartucho por $1.500 y lo fue comiendo despacio, mientras las hojas amarillas caían a su alrededor. No tenía nada que hacer, y eso, por una vez, le pareció una forma excelente de aprovechar el día."
+   },
+   {
+    "titulo": "Ritmo de fin de jornada",
+    "texto": "A las 6 de la tarde, la oficina se vacía de a poco: se apagan las pantallas, se cierran los cajones y alguien riega la planta del pasillo. Orlando repasa su lista, tacha lo hecho y anota tres tareas para mañana, en letra clara. Luego ordena el teclado, deja el escritorio limpio y se despide con un gesto. Cree que terminar bien es la mitad de empezar bien, y que un buen cierre, aunque dure cinco minutos, hace más liviano el trayecto de regreso a casa."
+   },
+   {
+    "titulo": "Cierre del curso",
+    "texto": "¡Lo lograste! Has recorrido todo el curso, desde la fila guía hasta los textos más largos, con comillas, paréntesis, números y símbolos de todo tipo. Cada pasaje que terminaste fue una pequeña victoria, y juntos suman miles de pulsaciones que ahora viven en tus dedos. Ya no necesitas mirar el teclado para encontrar una letra; tus manos conocen el camino. Sigue practicando un poco cada día, escribe con gusto y recuerda que la maestría es una costumbre. ¡Felicitaciones, y a seguir tecleando!"
+   }
+  ]
+ }
+}

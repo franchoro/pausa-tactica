@@ -1,0 +1,14 @@
+{
+  "name": "pausa-tactica",
+  "owner": {
+    "name": "franchoro"
+  },
+  "plugins": [
+    {
+      "name": "pausa-tactica",
+      "source": "./",
+      "description": "Contra el doomscrolling: si Claude lleva más de 5 segundos trabajando abre una ventana flotante con 2.250 puzzles de ajedrez de Lichess y un curso de mecanografía al tacto, y la oculta apenas termina. /ajedrez la abre a mano. Solo Windows.",
+      "version": "0.2.0"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# copia para el artefacto de claude.ai, se genera con armar.py
+fuente/artefacto.html
+# borradores de los agentes que escribieron los textos (ya unidos en fuente/tecleo/*.json)
+fuente/tecleo/partes/

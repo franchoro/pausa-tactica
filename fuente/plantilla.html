@@ -1,0 +1,1743 @@
+<title>Pausa Táctica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&text=%E2%99%9A%E2%99%9B%E2%99%9C%E2%99%9D%E2%99%9E%E2%99%9F&display=block">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<style>
+  /* Layout: siempre una pantalla, sin scroll. Ventana angosta o cuadrada: barra arriba, tablero y
+     botones abajo. Ventana ancha: tablero a la izquierda y columna a la derecha. El tablero se
+     calcula con el alto de la ventana, así que los botones nunca quedan fuera. */
+  :root {
+    --bg: #eef1ec;
+    --panel: #f8faf6;
+    --ink: #1c2420;
+    --muted: #5d6a63;
+    --line: #cfd6cf;
+    --sq-light: #dde4d6;
+    --sq-dark: #6e8f7b;
+    --accent: #2f6b55;
+    --accent-ink: #f4f8f5;
+    --good: #2f8a4c;
+    --bad: #c2453a;
+    --gold: #d6aa34;
+    --mark: rgba(214, 170, 52, 0.55);
+    --dot: rgba(28, 36, 32, 0.28);
+    --piece-white: #fbfbf7;
+    --piece-black: #1d211f;
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    --font-piece: "Noto Sans Symbols 2", "Segoe UI Symbol", "DejaVu Sans", serif;
+    --b: min(560px, calc(100vw - 32px), calc(100dvh - 198px));
+    --hand: #e3cdb3;
+    --hand-line: #7d6b56;
+    --f-lp: #a77be0; --f-lr: #4f93e6; --f-lm: #35b386; --f-li: #e0a92f;
+    --f-ri: #ea8443; --f-rm: #e0609f; --f-rr: #2fb0c8; --f-rp: #86b83a; --f-th: #8f9d95;
+  }
+  @media (min-aspect-ratio: 5/4) and (min-width: 620px) {
+    :root { --b: min(580px, calc(100dvh - 72px), calc(100vw - 300px)); }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131916; --panel: #1b221e; --ink: #e3ebe5; --muted: #95a59b; --line: #2e3933;
+      --sq-light: #b9c6b4; --sq-dark: #4f705d; --accent: #7cc4a2; --accent-ink: #0f1713;
+      --good: #6fcf8c; --bad: #ef8579; --gold: #e6be46; --mark: rgba(230, 190, 70, 0.5); --dot: rgba(20, 26, 23, 0.35);
+      --hand: #d8c2a6; --hand-line: #f1e6d8;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131916; --panel: #1b221e; --ink: #e3ebe5; --muted: #95a59b; --line: #2e3933;
+    --sq-light: #b9c6b4; --sq-dark: #4f705d; --accent: #7cc4a2; --accent-ink: #0f1713;
+    --good: #6fcf8c; --bad: #ef8579; --gold: #e6be46; --mark: rgba(230, 190, 70, 0.5); --dot: rgba(20, 26, 23, 0.35);
+    --hand: #d8c2a6; --hand-line: #f1e6d8;
+    color-scheme: dark;
+  }
+  [hidden] { display: none !important; }
+  body {
+    box-sizing: border-box; min-height: 100%; margin: 0; overflow-x: hidden;
+    background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.4;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 14px;
+  }
+
+  .app { display: grid; justify-content: center; gap: 8px 20px; grid-template-columns: var(--b); grid-template-areas: "top" "board" "info" "actions"; }
+  .extra { display: none; }
+  @media (min-aspect-ratio: 5/4) and (min-width: 620px) {
+    .app { grid-template-columns: var(--b) 240px; grid-template-areas: "board extra" "board top" "board info" "board actions" "board rest"; grid-template-rows: auto auto auto auto minmax(0, 1fr); height: var(--b); align-content: start; gap: 12px 22px; }
+    .rest { overflow: hidden; min-height: 0; }
+    .extra { display: block; grid-area: extra; }
+  }
+
+  /* Barra de arriba: turno a la izquierda, reloj, rating, racha y sonido a la derecha */
+  .top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; min-height: 28px; }
+  .turn { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; }
+  .chip { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); flex: none; }
+  .chip.w { background: #fbfbf7; }
+  .chip.b { background: #1d211f; }
+  .hud { display: flex; align-items: center; gap: 6px; }
+  .pill { position: relative; display: inline-flex; align-items: baseline; gap: 4px; font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; font-variant-numeric: tabular-nums; padding: 2px 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); white-space: nowrap; }
+  .pill small { font-family: var(--font-body); font-weight: 600; font-size: 0.62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pill.clock { color: var(--muted); }
+  .streak.hot { border-color: var(--gold); }
+  .streak.hotter { background: color-mix(in srgb, var(--gold) 22%, var(--panel)); border-color: var(--gold); }
+  .streak.fire { background: linear-gradient(135deg, #e0782e, #d6aa34); color: #1d211f; border-color: transparent; }
+  .streak.fire small { color: #1d211f; }
+  .delta { position: absolute; right: 2px; top: -2px; font-size: .78rem; font-weight: 700; pointer-events: none; opacity: 0; }
+  .icon { font: inherit; font-size: 0.95rem; width: 30px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .icon[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+  .icon:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* Tablero */
+  .boardbox { grid-area: board; position: relative; width: var(--b); height: var(--b); }
+  .board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 100%; height: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 14px 34px -20px rgba(0,0,0,.55); user-select: none; -webkit-user-select: none; touch-action: none; }
+  .sq { position: relative; min-width: 0; min-height: 0; border: 0; padding: 0; margin: 0; display: grid; place-items: center; cursor: pointer; font: inherit; color: inherit; background: var(--sq-light); }
+  .sq.dark { background: var(--sq-dark); }
+  .sq:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 3; }
+  .sq.last::after, .sq.sel::after, .sq.wrong::after, .sq.right::after { content: ""; position: absolute; inset: 0; background: var(--mark); }
+  .sq.sel::after { background: rgba(47, 107, 85, .4); }
+  .sq.wrong::after { background: color-mix(in srgb, var(--bad) 60%, transparent); }
+  .sq.right::after { background: color-mix(in srgb, var(--good) 50%, transparent); }
+  .sq.check { background-image: radial-gradient(circle, color-mix(in srgb, var(--bad) 90%, transparent) 0%, transparent 72%); }
+  .sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--accent); z-index: 2; animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .sq .dot { position: absolute; width: 28%; height: 28%; border-radius: 50%; background: var(--dot); z-index: 1; pointer-events: none; }
+  .sq .ring { position: absolute; inset: 6%; border-radius: 50%; border: 4px solid var(--dot); z-index: 1; pointer-events: none; }
+  .piece { position: relative; z-index: 2; font-family: var(--font-piece); font-size: calc(var(--b) / 8 * 0.8); line-height: 1; pointer-events: none; will-change: transform; }
+  .piece.w { color: var(--piece-white); -webkit-text-stroke: 1.2px #1d211f; paint-order: stroke fill; text-shadow: 0 2px 2px rgba(0,0,0,.28); }
+  .piece.b { color: var(--piece-black); -webkit-text-stroke: 0.6px rgba(250,250,245,.35); text-shadow: 0 2px 2px rgba(0,0,0,.25); }
+  .sq.lifted .piece { opacity: .25; }
+  .sq.moving { z-index: 4; }
+  .drag { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -55%) scale(1.15); filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+  .coord { position: absolute; font-family: var(--font-mono); font-size: 9px; font-weight: 700; z-index: 1; pointer-events: none; opacity: .8; }
+  .coord.file { right: 3px; bottom: 0; }
+  .coord.rank { left: 2px; top: 0; }
+  .sq.dark .coord { color: var(--sq-light); }
+  .sq:not(.dark) .coord { color: var(--sq-dark); }
+  .fx { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+  .fx i { position: absolute; display: block; border-radius: 2px; }
+  .banner { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 11; pointer-events: none; font-family: var(--font-display); font-weight: 800; font-size: calc(var(--b) / 11); letter-spacing: -0.01em; color: #1d211f; background: linear-gradient(135deg, #f2c94c, #e0782e); padding: .15em .6em; border-radius: 14px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); white-space: nowrap; }
+
+  /* Debajo del tablero */
+  .info { grid-area: info; display: flex; flex-direction: column; gap: 4px; min-height: 2.6em; }
+  .status { font-size: 0.95rem; font-weight: 500; }
+  .status.good { color: var(--good); font-weight: 700; }
+  .status.bad { color: var(--bad); font-weight: 700; }
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.8rem; color: var(--muted); }
+  .theme-tag { color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; font-weight: 600; }
+  .after a { color: var(--accent); }
+  .autobar { height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .autobar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .actions { grid-area: actions; display: flex; gap: 6px; }
+  .btn { flex: 1; font: inherit; font-weight: 600; font-size: 0.86rem; padding: 8px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; transition: transform .08s; }
+  .btn:active { transform: scale(.97); }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary.ready { animation: nudge 1.2s ease-in-out infinite; }
+  @keyframes nudge { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 30%, transparent); } }
+  .btn[disabled] { opacity: .45; cursor: default; }
+
+  .extra h1 { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin: 0 0 2px; letter-spacing: -0.015em; }
+  .extra .meta { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+  .rest { grid-area: rest; display: none; }
+  @media (min-aspect-ratio: 5/4) and (min-width: 620px) { .rest { display: flex; flex-direction: column; gap: 8px; } }
+  .moves { font-family: var(--font-mono); font-size: 0.84rem; min-height: 1.3em; word-break: break-word; }
+  .note { font-size: 0.74rem; color: var(--muted); margin: 0; }
+  .note a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .sq.hint::before, .btn.primary.ready { animation: none; } }
+
+  /* ---------- Selector de modo: ajedrez o tecleo ---------- */
+  .modos { display: flex; justify-content: center; gap: 4px; margin: 0 auto 10px; padding: 3px; width: max-content; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); }
+  .modos button { font: inherit; font-weight: 600; font-size: 0.82rem; padding: 4px 14px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+  .modos button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+  .modos .g { font-family: var(--font-piece), "Segoe UI Symbol", sans-serif; }
+
+  /* ---------- Tecleo ---------- */
+  .tecleo { display: flex; flex-direction: column; gap: 8px; max-width: 760px; margin: 0 auto; }
+  .t-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; }
+  .t-tit { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .t-num { flex: none; font-family: var(--font-mono); font-weight: 700; font-size: 0.78rem; padding: 2px 7px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  .t-tit b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-tit small { display: block; font-size: 0.7rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-acc { display: flex; align-items: center; gap: 6px; flex: none; }
+  .t-estrellas { font-size: 0.95rem; letter-spacing: 1px; color: var(--line); white-space: nowrap; }
+  .t-estrellas .on, .t-fin-est .on, .t-fila .st .on { color: var(--gold); }
+  .t-cuerpo { position: relative; display: flex; flex-direction: column; gap: 8px; }
+  .t-texto { box-sizing: content-box; font-family: var(--font-mono); font-weight: 500; font-size: clamp(16px, 4.3vw, 24px); line-height: 1.6; height: 4.8em; overflow: hidden; white-space: pre-wrap; overflow-wrap: break-word; padding: 8px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); user-select: none; }
+  .t-texto span { border-radius: 3px; }
+  .t-texto .ok { color: var(--ink); }
+  .t-texto .cor { color: var(--bad); }
+  .t-texto .cur { color: var(--ink); background: color-mix(in srgb, var(--accent) 24%, transparent); box-shadow: inset 0 -3px 0 var(--accent); }
+  .t-texto .cur.mal { background: color-mix(in srgb, var(--bad) 42%, transparent); box-shadow: inset 0 -3px 0 var(--bad); }
+  .t-texto .tab { color: var(--accent); }
+  .t-stats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
+  .t-stats .pill { font-size: 0.8rem; }
+  .t-stats .pill.alerta { color: var(--bad); border-color: var(--bad); }
+  .t-barra { flex: 1 1 60px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .t-barra i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s; }
+  .teclado { position: relative; width: 100%; aspect-ratio: 15 / 5.05; container-type: inline-size; user-select: none; }
+  .k { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 1cqw; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-family: var(--font-body); font-weight: 600; line-height: 1; transition: transform .08s, background-color .12s; }
+  .k .b { font-size: 2.5cqw; }
+  .k .s { font-size: 1.75cqw; color: var(--muted); margin-bottom: .3cqw; }
+  .k.esp .b { font-size: 1.7cqw; color: var(--muted); font-weight: 500; }
+  .k.letra .b { font-size: 2.75cqw; }
+  .k.guia::after { content: ""; position: absolute; bottom: 14%; left: 38%; right: 38%; height: 2px; border-radius: 2px; background: currentColor; opacity: .55; }
+  .k[data-f] { background: color-mix(in srgb, var(--fc) 16%, var(--panel)); border-color: color-mix(in srgb, var(--fc) 40%, var(--line)); }
+  .k.sig { background: var(--fc); border-color: var(--fc); color: #15191a; transform: translateY(-1px); box-shadow: 0 0 0 2px color-mix(in srgb, var(--fc) 45%, transparent), 0 4px 10px -4px rgba(0,0,0,.45); }
+  .k.sig .s { color: #15191a; opacity: .75; }
+  .k.mod { background: color-mix(in srgb, var(--fc) 55%, var(--panel)); border: 2px dashed var(--fc); }
+  .k.pres { transform: scale(.93); }
+  .k.pmal { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .t-tablero { position: relative; padding-bottom: 10.4%; }
+  .manos { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 15 / 6.6; pointer-events: none; overflow: visible; }
+  .manos line { stroke-linecap: round; fill: none; }
+  .manos .mano { opacity: .5; }
+  .manos .borde { stroke: var(--hand-line); }
+  .manos .relleno { stroke: var(--hand); }
+  .manos .palma { fill: var(--hand); stroke: var(--hand-line); stroke-width: .09; }
+  .manos .activos { opacity: .85; }
+  .manos .activo .relleno { stroke: var(--fc); }
+  .manos .activo .borde { stroke: color-mix(in srgb, var(--fc) 55%, #000); }
+  .t-dedo { text-align: center; font-size: 0.78rem; color: var(--muted); min-height: 1.2em; }
+  .sin-manos .manos { display: none; }
+  .sin-manos .t-tablero { padding-bottom: 0; }
+  @media (max-height: 520px) { .manos { display: none; } .t-tablero { padding-bottom: 0; } }
+  .t-capa { position: absolute; inset: -2px; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding: 18px 14px; border-radius: 12px; text-align: center; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(2px); }
+  .t-capa p { margin: 0; max-width: 34em; font-size: 0.92rem; line-height: 1.5; }
+  .t-capa .tt { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; }
+  .t-capa .btn { flex: 0 0 auto; padding: 8px 16px; }
+  .t-foco { cursor: pointer; justify-content: center; }
+  .t-config { justify-content: center; gap: 8px; overflow-y: auto; }
+  .t-config .tt small, .t-config p small { color: var(--muted); font-weight: 500; }
+  .t-config p { margin: 4px 0 0; font-weight: 600; }
+  .t-opciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .t-opciones .btn { flex: 0 0 auto; padding: 7px 12px; }
+  .t-opciones .btn.sel { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .t-config .t-cfg-nota { font-weight: 400; font-size: 0.82rem; color: var(--muted); max-width: 30em; }
+  .t-foco .tt { font-size: 1.05rem; }
+  .t-fin-est { font-size: 1.9rem; letter-spacing: 3px; color: var(--line); }
+  .t-fin-num { font-family: var(--font-mono); font-size: 0.95rem; }
+  .t-fin-num b { font-size: 1.15rem; }
+  .t-fin-meta { font-size: 0.78rem; color: var(--muted); }
+  .t-fin-bot { display: flex; gap: 8px; }
+  .t-panel { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: var(--bg); padding: 12px 14px; gap: 10px; }
+  .t-panel-cab { display: flex; align-items: center; gap: 10px; }
+  .t-panel-cab b { font-family: var(--font-display); font-size: 1.2rem; }
+  .t-panel-cab span { flex: 1; font-size: 0.78rem; color: var(--muted); }
+  .t-ajustes { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.82rem; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
+  .t-ajustes select { font: inherit; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .t-ajustes label { display: inline-flex; align-items: center; gap: 5px; }
+  .t-ajustes .nota { flex-basis: 100%; font-size: 0.72rem; color: var(--muted); }
+  .t-lista { flex: 1; overflow-y: auto; padding-right: 4px; }
+  .t-sec { margin-bottom: 10px; }
+  .t-sec-tit { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 2px; background: var(--bg); font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; }
+  .t-sec-tit small { font-family: var(--font-body); font-weight: 500; font-size: 0.72rem; color: var(--muted); }
+  .t-fila { display: grid; grid-template-columns: 3.2em 1fr auto; align-items: center; gap: 6px; width: 100%; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; font-size: 0.84rem; text-align: left; cursor: pointer; }
+  .t-fila:hover { background: var(--panel); }
+  .t-fila .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+  .t-fila .st { font-size: 0.78rem; color: var(--line); letter-spacing: 1px; }
+  .t-fila.actual { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+  .t-oculto { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; pointer-events: none; }
+</style>
+
+<nav class="modos" role="tablist" aria-label="Modo">
+  <button type="button" role="tab" id="tabAjedrez" aria-selected="true"><span class="g">♞︎</span> Ajedrez</button>
+  <button type="button" role="tab" id="tabTecleo" aria-selected="false">⌨ Tecleo</button>
+</nav>
+
+<section id="vistaAjedrez">
+<div class="app">
+  <div class="extra"><h1>Pausa Táctica</h1><div class="meta">Puzzles de 800 a 1600</div></div>
+  <div class="top">
+    <div class="turn"><span class="chip w" id="chip"></span><span id="turnText">Blancas</span></div>
+    <div class="hud">
+      <span class="pill clock" id="clock" title="Tiempo en este puzzle">0:00</span>
+      <span class="pill" title="Tu rating"><b id="myRating">1000</b><span class="delta" id="delta"></span></span>
+      <span class="pill streak" id="streakPill" title="Racha de puzzles resueltos sin errores"><small>racha</small><b id="streak">0</b></span>
+      <button class="icon" id="soundBtn" type="button" aria-pressed="true" title="Sonido">♪</button>
+    </div>
+  </div>
+  <div class="boardbox" id="boardbox">
+    <div class="board" id="board" role="grid" aria-label="Tablero de ajedrez"></div>
+    <div class="fx" id="fx" aria-hidden="true"></div>
+    <div class="banner" id="banner" hidden></div>
+  </div>
+  <div class="info">
+    <div class="status" id="status" aria-live="polite">Cargando…</div>
+    <div class="after" id="after" hidden><span class="theme-tag" id="themeTag"></span><span id="ratingTag"></span><a id="lichessLink" href="https://lichess.org/training" target="_blank" rel="noopener">Lichess</a></div>
+    <div class="autobar" id="autobar" hidden><i id="autofill"></i></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="hintBtn" type="button">Pista</button>
+    <button class="btn" id="solveBtn" type="button">Solución</button>
+    <button class="btn primary" id="nextBtn" type="button">Siguiente</button>
+  </div>
+  <div class="rest">
+    <div class="moves" id="moves">·</div>
+    <p class="note">Arrastra la pieza o tócala y después la casilla. El rival juega primero. Vistos <span id="seen">0</span> de <span id="total">0</span>. Mejor racha <span id="best">0</span>. Puzzles de la <a href="https://database.lichess.org/#puzzles" target="_blank" rel="noopener">base abierta de Lichess</a>.</p>
+  </div>
+</div>
+</section>
+
+<section id="vistaTecleo" class="tecleo" hidden>
+  <header class="t-cab">
+    <div class="t-tit"><span class="t-num" id="tNum">1</span><div><b id="tTitulo">Cargando…</b><small id="tSeccion"></small></div></div>
+    <div class="t-acc">
+      <span class="t-estrellas" id="tEstrellas" title="Tu mejor resultado en esta lección"></span>
+      <button class="icon" id="tMenuBtn" type="button" title="Lecciones y ajustes">☰</button>
+    </div>
+  </header>
+  <div class="t-cuerpo" id="tCuerpo">
+    <div class="t-texto" id="tTexto"></div>
+    <div class="t-stats">
+      <span class="pill" title="Palabras por minuto"><b id="tPpm">0</b><small>ppm</small></span>
+      <span class="pill" title="Precisión"><b id="tPrec">100</b><small>%</small></span>
+      <span class="pill clock" id="tReloj" title="Tiempo escribiendo">0:00</span>
+      <span class="t-barra"><i id="tBarra"></i></span>
+      <span title="Meta de esta sección para tres estrellas">meta <b id="tMeta">0</b> ppm</span>
+    </div>
+    <div class="t-tablero">
+      <div class="teclado" id="tTeclado" aria-hidden="true"></div>
+      <svg class="manos" id="tManos" viewBox="0 0 15 6.6" aria-hidden="true"></svg>
+    </div>
+    <div class="t-dedo" id="tDedo"></div>
+    <div class="t-capa" id="tInfo" hidden><div class="tt" id="tInfoTit"></div><p id="tInfoTxt"></p><button class="btn primary" id="tInfoBtn" type="button">Empezar (Espacio)</button></div>
+    <div class="t-capa" id="tFin" hidden>
+      <div class="tt" id="tFinTit">¡Lección completa!</div>
+      <div class="t-fin-est" id="tFinEst"></div>
+      <div class="t-fin-num" id="tFinNum"></div>
+      <div class="t-fin-meta" id="tFinMeta"></div>
+      <div class="t-fin-bot"><button class="btn" id="tRepetir" type="button">Repetir (R)</button><button class="btn primary" id="tSiguiente" type="button">Siguiente (Espacio)</button></div>
+    </div>
+    <div class="t-capa t-config" id="tConfig" hidden>
+      <div class="tt">Antes de empezar <small>· Before you start</small></div>
+      <p>Idioma de los textos <small>· Text language</small></p>
+      <div class="t-opciones" id="tCfgIdioma"><button class="btn" type="button" data-v="es">Español</button><button class="btn" type="button" data-v="en">English</button></div>
+      <p>Tu teclado <small>· Your keyboard</small></p>
+      <div class="t-opciones" id="tCfgDist"><button class="btn" type="button" data-v="la">Latinoamericano</button><button class="btn" type="button" data-v="es">España</button><button class="btn" type="button" data-v="us">Estados Unidos (US)</button></div>
+      <p class="t-cfg-nota" id="tCfgNota"></p>
+      <button class="btn primary" id="tCfgOk" type="button">Empezar (Espacio)</button>
+    </div>
+    <div class="t-capa t-foco" id="tFoco" hidden><div class="tt" id="tFocoTit">Presiona Espacio para seguir</div><p id="tFocoTxt"></p></div>
+  </div>
+  <input class="t-oculto" id="tEntrada" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Entrada de tecleo">
+  <div class="t-panel" id="tPanel" hidden>
+    <div class="t-panel-cab"><b>Lecciones</b><span id="tResumen"></span><button class="icon" id="tCerrar" type="button" title="Cerrar (Esc)">✕</button></div>
+    <div class="t-ajustes">
+      <label>Teclado <select id="tDist"><option value="la">Latinoamericano</option><option value="es">España</option><option value="us">Estados Unidos (US)</option></select></label>
+      <label>Textos <select id="tIdioma"><option value="es">Español</option><option value="en">English</option></select></label>
+      <label><input type="checkbox" id="tTildes"> Tildes</label>
+      <label><input type="checkbox" id="tManosChk"> Manos</label>
+      <label><input type="checkbox" id="tSonido"> Sonido</label>
+      <span class="nota" id="tNota"></span>
+    </div>
+    <div class="t-lista" id="tLista"></div>
+  </div>
+</section>
+
+<script>
+// [id, fen antes de la jugada del rival, jugadas uci, rating, temas]
+const RAW = /*PUZZLES*/[];
+const PUZZLES = RAW.map(([id, fen, moves, rating, themes]) => ({ id, fen, moves: moves.split(' '), rating, themes: themes ? themes.split(' ') : [] }));
+
+const THEMES = {
+  fork: 'Horquilla', pin: 'Clavada', skewer: 'Enfilada', discoveredAttack: 'Ataque a la descubierta',
+  discoveredCheck: 'Jaque a la descubierta', doubleCheck: 'Jaque doble', sacrifice: 'Sacrificio', deflection: 'Desviación',
+  attraction: 'Atracción', hangingPiece: 'Pieza colgada', trappedPiece: 'Pieza atrapada', backRankMate: 'Mate del pasillo',
+  smotheredMate: 'Mate de la coz', advancedPawn: 'Peón avanzado', promotion: 'Coronación', underPromotion: 'Subpromoción',
+  exposedKing: 'Rey expuesto', defensiveMove: 'Jugada defensiva', quietMove: 'Jugada tranquila', intermezzo: 'Jugada intermedia',
+  clearance: 'Despeje', interference: 'Interferencia', xRayAttack: 'Rayos X', capturingDefender: 'Eliminar al defensor',
+  attackingF2F7: 'Ataque a f2/f7', zugzwang: 'Zugzwang', enPassant: 'Captura al paso', castling: 'Enroque',
+  pillsburysMate: 'Mate de Pillsbury', blindSwineMate: 'Mate de los cerdos ciegos', bodenMate: 'Mate de Boden',
+  anastasiaMate: 'Mate de Anastasia', arabianMate: 'Mate árabe', dovetailMate: 'Mate de la cola de golondrina',
+  hookMate: 'Mate del gancho', doubleBishopMate: 'Mate de los dos alfiles', killBoxMate: 'Mate de la caja',
+  vukovicMate: 'Mate de Vuković', cornerMate: 'Mate en la esquina', morphysMate: 'Mate de Morphy', operaMate: 'Mate de la ópera',
+  epauletteMate: 'Mate de las charreteras', balestraMate: 'Mate de Balestra', triangleMate: 'Mate del triángulo',
+  mateIn1: 'Mate en 1', mateIn2: 'Mate en 2', mateIn3: 'Mate en 3', mateIn4: 'Mate en 4', mateIn5: 'Mate en 5', mate: 'Jaque mate',
+  rookEndgame: 'Final de torres', pawnEndgame: 'Final de peones', queenEndgame: 'Final de damas', bishopEndgame: 'Final de alfiles',
+  knightEndgame: 'Final de caballos', queenRookEndgame: 'Final de dama y torre',
+};
+function themeOf(p) { for (const k of Object.keys(THEMES)) if (p.themes.includes(k)) return THEMES[k]; return 'Táctica'; }
+
+const NAMES = { k: 'rey', q: 'dama', r: 'torre', b: 'alfil', n: 'caballo', p: 'peón' };
+const GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+const ES = { K: 'R', Q: 'D', R: 'T', B: 'A', N: 'C' };
+const FILES = 'abcdefgh';
+const $ = id => document.getElementById(id);
+const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MILESTONES = [3, 5, 10, 15, 20, 25, 30, 40, 50];
+
+const KEY = 'pausa-tactica-v3';
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY) || localStorage.getItem('pausa-tactica-v2') || 'null'); } catch (e) { return null; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* sin almacenamiento: igual funciona */ } },
+};
+const hot = window.claude && window.claude.hot;
+const saved = (hot && hot.data && hot.data.seen) ? hot.data : store.get();
+const state = {
+  seen: saved && Array.isArray(saved.seen) ? saved.seen.filter(id => PUZZLES.some(p => p.id === id)) : [],
+  rating: saved && Number.isFinite(saved.rating) ? saved.rating : 1000,
+  streak: saved && saved.streak || 0,
+  best: saved && saved.best || 0,
+  solved: saved && saved.solved || 0,
+  misses: saved && saved.misses || 0,
+  current: saved && saved.current || null,
+  sound: saved && saved.sound === false ? false : true,
+};
+if (hot && hot.snapshot) hot.snapshot(() => state);
+function save() { store.set(state); }
+
+let P, game, step = 0, selected = null, done = false, failed = false, hintLevel = 0, flash = {}, last = null, busy = true;
+let sans = [], userColor = 'w', t0 = 0, tEnd = 0, autoTimer = null, drag = null;
+
+// ---------- Sonido, sintetizado: no baja archivos ----------
+let actx = null;
+function sfx(kind) {
+  if (!state.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime;
+    const note = (f, start, dur, type = 'sine', vol = 0.12) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t + start);
+      g.gain.setValueAtTime(0.0001, t + start);
+      g.gain.exponentialRampToValueAtTime(vol, t + start + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + start + dur);
+      o.connect(g).connect(actx.destination); o.start(t + start); o.stop(t + start + dur + 0.03);
+    };
+    if (kind === 'move') { note(380, 0, 0.06, 'triangle', 0.12); note(190, 0, 0.05, 'sine', 0.08); }
+    if (kind === 'capture') { note(260, 0, 0.08, 'square', 0.05); note(130, 0, 0.12, 'triangle', 0.14); }
+    if (kind === 'check') { note(520, 0, 0.07, 'triangle', 0.11); note(780, 0.05, 0.1, 'triangle', 0.08); }
+    if (kind === 'good') { note(660, 0.06, 0.09, 'sine', 0.09); note(990, 0.13, 0.12, 'sine', 0.08); }
+    if (kind === 'wrong') { note(190, 0, 0.16, 'sawtooth', 0.05); note(140, 0.06, 0.2, 'sawtooth', 0.045); }
+    if (kind === 'solve') [523, 659, 784, 1047].forEach((f, i) => note(f, 0.05 + i * 0.07, 0.18, 'sine', 0.11));
+    if (kind === 'streak') [784, 988, 1175, 1568].forEach((f, i) => note(f, 0.35 + i * 0.06, 0.16, 'triangle', 0.08));
+  } catch (e) { /* sin audio */ }
+}
+
+// ---------- Utilidades del tablero ----------
+function san(s) { return s.replace(/[KQRBN]/g, c => ES[c]); }
+function sqName(f, r) { return FILES[f] + (r + 1); }
+function grid(name) {
+  const f = FILES.indexOf(name[0]), r = +name[1] - 1;
+  return userColor === 'w' ? { col: f, row: 7 - r } : { col: 7 - f, row: r };
+}
+function sqEl(name) { return document.querySelector(`.sq[data-sq="${name}"]`); }
+function cell() { return $('board').clientWidth / 8; }
+function setStatus(text, kind) { const s = $('status'); s.textContent = text; s.className = 'status' + (kind ? ' ' + kind : ''); }
+function legal(from, to) { return game.moves({ square: from, verbose: true }).some(m => m.to === to); }
+
+function kingInCheck() {
+  if (!game.in_check()) return null;
+  for (let f = 0; f < 8; f++) for (let r = 0; r < 8; r++) {
+    const pc = game.get(sqName(f, r));
+    if (pc && pc.type === 'k' && pc.color === game.turn()) return sqName(f, r);
+  }
+  return null;
+}
+
+function render() {
+  const board = $('board');
+  const targets = new Set(selected ? game.moves({ square: selected, verbose: true }).map(m => m.to) : []);
+  const checkSq = kingInCheck();
+  const hintSq = hintLevel >= 2 && !done && step < P.moves.length ? P.moves[step].slice(0, 2) : null;
+  board.innerHTML = '';
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      const f = userColor === 'w' ? col : 7 - col;
+      const r = userColor === 'w' ? 7 - row : row;
+      const name = sqName(f, r);
+      const pc = game.get(name);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sq' + ((f + r) % 2 === 0 ? ' dark' : '');
+      if (last && (last.from === name || last.to === name)) b.classList.add('last');
+      if (selected === name) b.classList.add('sel');
+      if (flash[name]) b.classList.add(flash[name]);
+      if (checkSq === name) b.classList.add('check');
+      if (hintSq === name) b.classList.add('hint');
+      if (drag && drag.moved && drag.from === name) b.classList.add('lifted');
+      b.dataset.sq = name;
+      b.setAttribute('aria-label', name + (pc ? ', ' + NAMES[pc.type] + (pc.color === 'w' ? ' blanco' : ' negro') : ''));
+      if (pc) {
+        const s = document.createElement('span');
+        s.className = 'piece ' + pc.color;
+        s.textContent = GLYPH[pc.type] + '︎';
+        b.appendChild(s);
+      }
+      if (targets.has(name)) { const d = document.createElement('span'); d.className = pc ? 'ring' : 'dot'; b.appendChild(d); }
+      if (col === 0) { const c = document.createElement('span'); c.className = 'coord rank'; c.textContent = r + 1; b.appendChild(c); }
+      if (row === 7) { const c = document.createElement('span'); c.className = 'coord file'; c.textContent = FILES[f]; b.appendChild(c); }
+      board.appendChild(b);
+    }
+  }
+  $('chip').className = 'chip ' + userColor;
+  $('turnText').textContent = done ? (failed ? 'Visto' : 'Resuelto') : (userColor === 'w' ? 'Blancas' : 'Negras');
+  $('moves').textContent = sans.length ? sans.join('  ') : '·';
+  $('myRating').textContent = Math.round(state.rating);
+  $('streak').textContent = state.streak;
+  $('streakPill').className = 'pill streak' + (state.streak >= 10 ? ' fire' : state.streak >= 6 ? ' hotter' : state.streak >= 3 ? ' hot' : '');
+  $('seen').textContent = state.seen.length;
+  $('total').textContent = PUZZLES.length;
+  $('best').textContent = state.best;
+  $('hintBtn').disabled = done || busy || hintLevel >= 2;
+  $('solveBtn').disabled = done || busy;
+  $('nextBtn').classList.toggle('ready', done && !autoTimer);
+  $('soundBtn').setAttribute('aria-pressed', String(state.sound));
+}
+
+// ---------- Movimiento y efectos ----------
+function slide(from, to, ms = 190) {
+  if (reduced) return;
+  const el = sqEl(to) && sqEl(to).querySelector('.piece');
+  if (!el) return;
+  const a = grid(from), b = grid(to), s = cell();
+  const host = sqEl(to); host.classList.add('moving');
+  el.animate([{ transform: `translate(${(a.col - b.col) * s}px, ${(a.row - b.row) * s}px)` }, { transform: 'translate(0, 0)' }],
+    { duration: ms, easing: 'cubic-bezier(.2,.75,.25,1)' }).finished.then(() => host.classList.remove('moving')).catch(() => {});
+}
+
+function ghost(name, color, type) {
+  if (reduced) return;
+  const host = sqEl(name); if (!host) return;
+  const s = document.createElement('span');
+  s.className = 'piece ' + color; s.textContent = GLYPH[type] + '︎';
+  s.style.position = 'absolute'; s.style.zIndex = 1;
+  host.appendChild(s);
+  s.animate([{ opacity: 1, transform: 'scale(1) rotate(0)' }, { opacity: 0, transform: 'scale(.4) rotate(-25deg)' }], { duration: 260, easing: 'ease-in' }).finished.then(() => s.remove()).catch(() => s.remove());
+}
+
+function show(mv, animate = true) {
+  render();
+  if (!mv) return;
+  if (animate) {
+    slide(mv.from, mv.to);
+    if (mv.flags.includes('k')) slide('h' + mv.from[1], 'f' + mv.from[1]);
+    if (mv.flags.includes('q')) slide('a' + mv.from[1], 'd' + mv.from[1]);
+  }
+  if (mv.captured) ghost(mv.flags.includes('e') ? mv.to[0] + mv.from[1] : mv.to, mv.color === 'w' ? 'b' : 'w', mv.captured);
+  sfx(game.in_check() ? 'check' : mv.captured ? 'capture' : 'move');
+}
+
+function doMove(u) {
+  const mv = game.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || 'q' });
+  if (mv) last = { from: mv.from, to: mv.to };
+  return mv;
+}
+
+function burst(name, color) {
+  if (reduced) return;
+  const fx = $('fx'), g = grid(name), s = cell();
+  const cx = (g.col + 0.5) * s, cy = (g.row + 0.5) * s;
+  for (let i = 0; i < 10; i++) {
+    const d = document.createElement('i');
+    const size = 4 + Math.random() * 4;
+    Object.assign(d.style, { left: cx + 'px', top: cy + 'px', width: size + 'px', height: size + 'px', borderRadius: '50%', background: color });
+    fx.appendChild(d);
+    const ang = (i / 10) * Math.PI * 2 + Math.random() * 0.4, dist = s * (0.55 + Math.random() * 0.35);
+    d.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) scale(.3)`, opacity: 0 }],
+      { duration: 420 + Math.random() * 120, easing: 'cubic-bezier(.15,.7,.3,1)' }).finished.then(() => d.remove()).catch(() => d.remove());
+  }
+}
+
+function confetti() {
+  if (reduced) return;
+  const fx = $('fx'), w = $('board').clientWidth;
+  const css = getComputedStyle(document.documentElement);
+  const colors = ['--gold', '--accent', '--good', '--sq-dark', '--piece-white'].map(v => css.getPropertyValue(v).trim()).concat(['#e0782e']);
+  for (let i = 0; i < 46; i++) {
+    const d = document.createElement('i');
+    const wd = 5 + Math.random() * 6;
+    Object.assign(d.style, { left: w / 2 + 'px', top: w * 0.55 + 'px', width: wd + 'px', height: wd * (0.4 + Math.random() * 0.8) + 'px', background: colors[i % colors.length] });
+    fx.appendChild(d);
+    const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2, v = w * (0.35 + Math.random() * 0.45);
+    const dx = Math.cos(ang) * v, dy = Math.sin(ang) * v;
+    d.animate([
+      { transform: 'translate(-50%,-50%) rotate(0deg)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + w * 0.45}px)) rotate(${Math.random() * 900}deg)`, opacity: 0 },
+    ], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.6,.4,1)' }).finished.then(() => d.remove()).catch(() => d.remove());
+  }
+}
+
+function shake() {
+  if (reduced) return;
+  $('boardbox').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(-4px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 330 });
+}
+
+function showDelta(d) {
+  const el = $('delta');
+  const v = Math.round(d);
+  if (!v) return;
+  el.textContent = (v > 0 ? '+' : '') + v;
+  el.style.color = v > 0 ? 'var(--good)' : 'var(--bad)';
+  if (reduced) { el.style.opacity = 1; setTimeout(() => (el.style.opacity = 0), 1200); return; }
+  el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(-14px)', offset: 0.25 }, { opacity: 0, transform: 'translateY(-26px)' }], { duration: 1300, easing: 'ease-out' });
+  $('myRating').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300 });
+}
+
+function showBanner(text) {
+  const el = $('banner');
+  el.textContent = text; el.hidden = false;
+  if (reduced) { setTimeout(() => (el.hidden = true), 1200); return; }
+  el.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.08)', offset: 0.25 }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', offset: 0.7 }, { opacity: 0, transform: 'translate(-50%,-60%) scale(1)' }],
+    { duration: 1400, easing: 'ease-out' }).finished.then(() => (el.hidden = true)).catch(() => (el.hidden = true));
+}
+
+// ---------- Rating y resultado ----------
+function rate(win) {
+  const exp = 1 / (1 + Math.pow(10, (P.rating - state.rating) / 400));
+  const d = 28 * ((win ? 1 : 0) - exp);
+  state.rating = Math.max(400, state.rating + d);
+  return d;
+}
+function markResult(win) {
+  if (!state.seen.includes(P.id)) state.seen.push(P.id);
+  const d = rate(win);
+  if (win) { state.solved++; state.streak++; state.best = Math.max(state.best, state.streak); } else { state.misses++; state.streak = 0; }
+  save(); showDelta(d);
+  return d;
+}
+
+// ---------- Reloj ----------
+function fmtTime(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+setInterval(() => { if (t0 && !done) $('clock').textContent = fmtTime(Date.now() - t0); }, 250);
+
+// ---------- Flujo de un puzzle ----------
+function pick() {
+  let pool = PUZZLES.filter(p => !state.seen.includes(p.id) && (!P || p.id !== P.id));
+  if (!pool.length) { state.seen = []; pool = PUZZLES.filter(p => !P || p.id !== P.id); }
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function load(p) {
+  clearTimeout(autoTimer); autoTimer = null;
+  P = p; state.current = p.id; save();
+  game = new Chess(p.fen);
+  userColor = game.turn() === 'w' ? 'b' : 'w';
+  step = 0; selected = null; done = false; failed = false; hintLevel = 0; flash = {}; last = null; sans = []; busy = true; t0 = 0; drag = null;
+  $('after').hidden = true; $('autobar').hidden = true;
+  $('themeTag').textContent = themeOf(p);
+  $('ratingTag').textContent = 'Rating ' + p.rating;
+  $('lichessLink').href = 'https://lichess.org/training/' + encodeURIComponent(p.id);
+  $('clock').textContent = '0:00';
+  setStatus('Mira la jugada del rival…', '');
+  render();
+  setTimeout(() => {
+    const mv = doMove(p.moves[0]);
+    sans.push(san(mv.san)); step = 1; busy = false; t0 = Date.now();
+    setStatus('Te toca: encuentra la mejor jugada.', '');
+    show(mv, true);
+  }, 520);
+}
+
+function tryMove(from, to, animate) {
+  const expected = P.moves[step];
+  const promo = expected.slice(0, 4) === from + to ? (expected[4] || 'q') : 'q';
+  selected = null;
+  const mv = game.move({ from, to, promotion: promo });
+  if (!mv) { render(); return; }
+  last = { from, to };
+  const ok = from + to + (mv.promotion || '') === expected || from + to === expected || game.in_checkmate();
+  if (!ok) {
+    flash = { [to]: 'wrong' }; busy = true;
+    show(mv, animate); shake(); sfx('wrong');
+    if (!failed && hintLevel === 0) markResult(false);
+    failed = true;
+    setStatus('Esa no. Busca jaques, capturas y amenazas.', 'bad');
+    setTimeout(() => {
+      game.undo(); flash = {}; last = null; busy = false;
+      render(); slide(to, from, 160);
+    }, 650);
+    return;
+  }
+  sans.push(san(mv.san)); flash = { [to]: 'right' }; step++;
+  const final = game.in_checkmate() || step >= P.moves.length;
+  if (final) { done = true; tEnd = Date.now(); }
+  show(mv, animate);
+  burst(to, getComputedStyle(document.documentElement).getPropertyValue('--good').trim());
+  if (final) { finish(); return; }
+  sfx('good');
+  busy = true;
+  setStatus('¡Bien! Responde el rival…', 'good');
+  setTimeout(() => {
+    const r = doMove(P.moves[step]);
+    sans.push(san(r.san)); flash = {}; step++; busy = false;
+    if (hintLevel > 1) hintLevel = 1;
+    setStatus('Sigue, falta rematar.', '');
+    show(r, true);
+  }, 520);
+}
+
+function finish() {
+  done = true; busy = false;
+  const secs = Math.max(1, Math.round(((tEnd || Date.now()) - t0) / 1000));
+  if (!failed && hintLevel === 0) {
+    markResult(true);
+    sfx('solve'); confetti();
+    const mate = game.in_checkmate();
+    setStatus((mate ? '¡Jaque mate! ' : '¡Resuelto! ') + 'En ' + secs + ' s.', 'good');
+    if (MILESTONES.includes(state.streak)) { showBanner('Racha de ' + state.streak); sfx('streak'); }
+    else if (secs <= 8 && !reduced) showBanner(mate ? '¡Mate rápido!' : '¡Rapidísimo!');
+    startAuto();
+  } else {
+    setStatus(failed ? 'Resuelto, después de un error.' : 'Resuelto con pista.', '');
+  }
+  $('after').hidden = false;
+  render();
+}
+
+// Tras un puzzle limpio pasa solo al siguiente, como un feed. Tocar el tablero lo detiene.
+function startAuto() {
+  const ms = 1800;
+  $('autobar').hidden = false;
+  const fill = $('autofill');
+  fill.getAnimations().forEach(a => a.cancel());
+  fill.animate([{ width: '0%' }, { width: '100%' }], { duration: ms, easing: 'linear', fill: 'forwards' });
+  autoTimer = setTimeout(() => { autoTimer = null; next(); }, ms);
+}
+function stopAuto() {
+  if (!autoTimer) return;
+  clearTimeout(autoTimer); autoTimer = null;
+  $('autofill').getAnimations().forEach(a => a.cancel());
+  $('autobar').hidden = true;
+  render();
+}
+
+function showSolution() {
+  if (done || busy) return;
+  if (!failed && hintLevel === 0) markResult(false);
+  failed = true; busy = true; selected = null;
+  const playNext = () => {
+    if (step >= P.moves.length) { done = true; busy = false; $('after').hidden = false; setStatus('Esa era la idea. Vamos con otro.', ''); render(); return; }
+    const r = doMove(P.moves[step]);
+    sans.push(san(r.san)); step++;
+    show(r, true);
+    setTimeout(playNext, 700);
+  };
+  playNext();
+}
+
+function hint() {
+  if (done || busy) return;
+  if (hintLevel === 0 && !failed) markResult(false);
+  hintLevel = Math.min(2, hintLevel + 1);
+  if (hintLevel === 1) setStatus('Pista: ' + themeOf(P) + '.', '');
+  if (hintLevel === 2) setStatus('Pista: mueve la pieza que parpadea.', '');
+  render();
+}
+
+function next() {
+  clearTimeout(autoTimer); autoTimer = null;
+  if (!done && step > 0 && !failed && hintLevel === 0) markResult(false);
+  if (P && !state.seen.includes(P.id)) { state.seen.push(P.id); save(); }
+  const box = $('boardbox');
+  if (reduced) { load(pick()); return; }
+  box.animate([{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: 'translateX(-28px)' }], { duration: 150, easing: 'ease-in' }).finished.then(() => {
+    load(pick());
+    box.animate([{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'translateX(0)' }], { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' });
+  }).catch(() => load(pick()));
+}
+
+// ---------- Entrada: arrastrar o tocar ----------
+function clickSquare(name) {
+  if (done || busy) return;
+  const pc = game.get(name);
+  if (selected && legal(selected, name)) { tryMove(selected, name, true); return; }
+  selected = pc && pc.color === game.turn() ? (selected === name ? null : name) : null;
+  render();
+}
+
+const boardEl = $('board');
+boardEl.addEventListener('pointerdown', e => {
+  stopAuto();
+  const t = e.target.closest('.sq');
+  if (!t || done || busy || e.button > 0) return;
+  const name = t.dataset.sq, pc = game.get(name);
+  if (pc && pc.color === game.turn()) {
+    drag = { from: name, x: e.clientX, y: e.clientY, moved: false, ghost: null, wasSelected: selected === name, id: e.pointerId };
+    selected = name; render();
+    try { boardEl.setPointerCapture(e.pointerId); } catch (err) { /* sin captura */ }
+    e.preventDefault();
+  } else drag = null;
+});
+boardEl.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
+    drag.moved = true;
+    const pc = game.get(drag.from);
+    const g = document.createElement('span');
+    g.className = 'piece drag ' + pc.color; g.textContent = GLYPH[pc.type] + '︎';
+    document.body.appendChild(g); drag.ghost = g;
+    render();
+  }
+  if (drag.moved) { drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px'; }
+});
+function endDrag(e, cancel) {
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  const t = under && under.closest('.sq');
+  const name = t && t.dataset.sq;
+  if (drag && drag.moved) {
+    const from = drag.from;
+    drag.ghost.remove(); drag = null;
+    if (!cancel && name && name !== from && legal(from, name)) tryMove(from, name, false);
+    else render();
+    return;
+  }
+  if (drag) { const wasSel = drag.wasSelected; drag = null; if (wasSel) { selected = null; render(); } return; }
+  if (cancel || !name || done || busy) return;
+  if (selected && legal(selected, name)) tryMove(selected, name, true);
+  else if (selected) { selected = null; render(); }
+}
+boardEl.addEventListener('pointerup', e => endDrag(e, false));
+boardEl.addEventListener('pointercancel', e => endDrag(e, true));
+// Teclado: un clic sin puntero (detail 0) viene de Enter o Espacio sobre una casilla.
+boardEl.addEventListener('click', e => { if (e.detail !== 0) return; const t = e.target.closest('.sq'); if (t) clickSquare(t.dataset.sq); });
+
+$('hintBtn').addEventListener('click', () => { stopAuto(); hint(); });
+$('solveBtn').addEventListener('click', () => { stopAuto(); showSolution(); });
+$('nextBtn').addEventListener('click', next);
+$('soundBtn').addEventListener('click', () => { state.sound = !state.sound; save(); render(); if (state.sound) sfx('move'); });
+document.addEventListener('keydown', e => { if ($('vistaAjedrez').hidden) return; if (!done) return; if (e.key === ' ') { e.preventDefault(); next(); return; } if ((e.key === 'Enter' || e.key === 'ArrowRight') && !e.target.closest('.sq')) next(); });
+
+if (typeof Chess !== 'function') {
+  setStatus('No se pudo cargar el motor de reglas (chess.js). Recarga la página.', 'bad');
+} else {
+  const resume = state.current && !state.seen.includes(state.current) && PUZZLES.find(p => p.id === state.current);
+  load(resume || pick());
+}
+</script>
+
+<script>
+// ======================================================================================
+// Tecleo: curso de mecanografía al tacto. Sigue el orden de secciones del curso de
+// TypingClub/EdClub (fila guía, superior, inferior, mayúsculas, números, símbolos y niveles de
+// velocidad, 685 lecciones), con ejercicios generados aquí y textos propios (fuente/tecleo/).
+// El progreso vive en localStorage del perfil de la ventana: lección actual, posición dentro de
+// ella, estrellas y récords de cada lección, y aciertos por tecla para la práctica dinámica.
+// ======================================================================================
+(() => {
+const DATA = /*TECLEO*/{};
+const $ = id => document.getElementById(id);
+const KEY = 'pausa-tactica-tecleo-v1';
+const KEY_MODO = 'pausa-tactica-modo';
+let ST = {};
+try { ST = JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { ST = {}; }
+ST.ajustes = Object.assign({ distribucion: null, idioma: null, tildes: true, manos: true, sonido: true }, ST.ajustes || {});
+ST.lecciones = ST.lecciones || {};
+ST.teclas = ST.teclas || {};
+ST.historial = ST.historial || [];
+function guardar() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { /* sin almacenamiento: igual funciona */ } }
+
+// ---------- Distribuciones de teclado: [normal, con Shift, con AltGr] por tecla física ----------
+const DIST = {
+  us: { iso: false, altgr: 'Alt', teclas: {
+    Backquote: ['`', '~'], Digit1: ['1', '!'], Digit2: ['2', '@'], Digit3: ['3', '#'], Digit4: ['4', '$'], Digit5: ['5', '%'],
+    Digit6: ['6', '^'], Digit7: ['7', '&'], Digit8: ['8', '*'], Digit9: ['9', '('], Digit0: ['0', ')'], Minus: ['-', '_'], Equal: ['=', '+'],
+    BracketLeft: ['[', '{'], BracketRight: [']', '}'], Backslash: ['\\', '|'], Semicolon: [';', ':'], Quote: ["'", '"'],
+    Comma: [',', '<'], Period: ['.', '>'], Slash: ['/', '?'] } },
+  la: { iso: true, altgr: 'AltGr', muertas: ['´', '¨', '^', '`', '~'], teclas: {
+    Backquote: ['|', '°', '¬'], Digit1: ['1', '!'], Digit2: ['2', '"'], Digit3: ['3', '#'], Digit4: ['4', '$'], Digit5: ['5', '%'],
+    Digit6: ['6', '&'], Digit7: ['7', '/'], Digit8: ['8', '('], Digit9: ['9', ')'], Digit0: ['0', '='], Minus: ["'", '?', '\\'], Equal: ['¿', '¡'],
+    KeyQ: ['q', 'Q', '@'], BracketLeft: ['´', '¨'], BracketRight: ['+', '*', '~'], Semicolon: ['ñ', 'Ñ'], Quote: ['{', '[', '^'],
+    Backslash: ['}', ']', '`'], IntlBackslash: ['<', '>'], Comma: [',', ';'], Period: ['.', ':'], Slash: ['-', '_'] } },
+  es: { iso: true, altgr: 'AltGr', muertas: ['´', '¨', '`', '^', '~'], teclas: {
+    Backquote: ['º', 'ª', '\\'], Digit1: ['1', '!', '|'], Digit2: ['2', '"', '@'], Digit3: ['3', '·', '#'], Digit4: ['4', '$', '~'], Digit5: ['5', '%', '€'],
+    Digit6: ['6', '&', '¬'], Digit7: ['7', '/'], Digit8: ['8', '('], Digit9: ['9', ')'], Digit0: ['0', '='], Minus: ["'", '?'], Equal: ['¡', '¿'],
+    BracketLeft: ['`', '^', '['], BracketRight: ['+', '*', ']'], Semicolon: ['ñ', 'Ñ'], Quote: ['´', '¨', '{'],
+    Backslash: ['ç', 'Ç', '}'], IntlBackslash: ['<', '>'], Comma: [',', ';'], Period: ['.', ':'], Slash: ['-', '_'] } },
+};
+const NOMBRE_DIST = { la: 'Latinoamericano', es: 'España', us: 'Estados Unidos (US)' };
+const hispano = d => d === 'la' || d === 'es';
+for (const d of Object.values(DIST)) for (const c of 'abcdefghijklmnopqrstuvwxyz') {
+  const code = 'Key' + c.toUpperCase();
+  if (!d.teclas[code]) d.teclas[code] = [c, c.toUpperCase()];
+}
+
+// Qué teclas hay que apretar para cada carácter (las tildes son dos pasos en el latinoamericano).
+function mapa(dist) {
+  const m = {};
+  for (const [code, [b, s, a]] of Object.entries(dist.teclas)) {
+    if (b && !(b in m)) m[b] = [{ code }];
+    if (s && !(s in m)) m[s] = [{ code, shift: true }];
+    if (a && !(a in m)) m[a] = [{ code, altgr: true }];
+  }
+  m[' '] = [{ code: 'Space' }];
+  m['\t'] = [{ code: 'Tab' }];
+  if (dist.muertas) {
+    // Una tecla muerta sola se escribe con la tecla y después la barra; la tilde es la muerta ´ más la vocal.
+    const aguda = m['´'][0], dier = m['¨'][0];
+    for (const c of dist.muertas) if (m[c]) m[c] = [...m[c], { code: 'Space' }];
+    for (const v of 'aeiou') {
+      const t = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' }[v];
+      m[t] = [aguda, ...m[v]];
+      m[t.toUpperCase()] = [aguda, ...m[v.toUpperCase()]];
+    }
+    m['ü'] = [dier, ...m.u];
+    m['Ü'] = [dier, ...m.U];
+  }
+  return m;
+}
+
+// Dedo de cada tecla física.
+const DEDO = {};
+[['lp', 'Backquote Digit1 Tab KeyQ CapsLock KeyA ShiftLeft IntlBackslash KeyZ ControlLeft'],
+ ['lr', 'Digit2 KeyW KeyS KeyX'], ['lm', 'Digit3 KeyE KeyD KeyC'], ['li', 'Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB'],
+ ['ri', 'Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM'], ['rm', 'Digit8 KeyI KeyK Comma'], ['rr', 'Digit9 KeyO KeyL Period'],
+ ['rp', 'Digit0 Minus Equal Backspace KeyP BracketLeft BracketRight Backslash Semicolon Quote Enter Slash ShiftRight ControlRight'],
+ ['th', 'Space AltLeft AltRight MetaLeft MetaRight ContextMenu']].forEach(([d, codes]) => codes.split(' ').forEach(c => (DEDO[c] = d)));
+const NOMBRE_DEDO = { lp: 'meñique izquierdo', lr: 'anular izquierdo', lm: 'medio izquierdo', li: 'índice izquierdo', lt: 'pulgar izquierdo',
+  ri: 'índice derecho', rm: 'medio derecho', rr: 'anular derecho', rp: 'meñique derecho', rt: 'pulgar derecho' };
+const ESPECIAL = { Backspace: '⌫', Tab: 'Tab', CapsLock: 'Bloq', Enter: '↵', ShiftLeft: '⇧', ShiftRight: '⇧', ControlLeft: 'Ctrl',
+  ControlRight: 'Ctrl', MetaLeft: '', MetaRight: '', AltLeft: 'Alt', AltRight: 'Alt', ContextMenu: '', Space: '' };
+
+function filas(iso) {
+  const F = [];
+  const fila = (y, items) => { let x = 0; for (const [code, w = 1] of items) { F.push({ code, x, y, w }); x += w; } };
+  const k = s => s.split('').map(c => ['Key' + c]);
+  fila(0, [['Backquote'], ...'1234567890'.split('').map(d => ['Digit' + d]), ['Minus'], ['Equal'], ['Backspace', 2]]);
+  fila(1, [['Tab', 1.5], ...k('QWERTYUIOP'), ['BracketLeft'], ['BracketRight'], iso ? ['Enter', 1.5] : ['Backslash', 1.5]]);
+  fila(2, [['CapsLock', 1.75], ...k('ASDFGHJKL'), ['Semicolon'], ['Quote'], ...(iso ? [['Backslash'], ['Enter', 1.25]] : [['Enter', 2.25]])]);
+  fila(3, [['ShiftLeft', iso ? 1.25 : 2.25], ...(iso ? [['IntlBackslash']] : []), ...k('ZXCVBNM'), ['Comma'], ['Period'], ['Slash'], ['ShiftRight', 2.75]]);
+  fila(4, [['ControlLeft', 1.25], ['MetaLeft', 1.25], ['AltLeft', 1.25], ['Space', 6.25], ['AltRight', 1.25], ['MetaRight', 1.25], ['ContextMenu', 1.25], ['ControlRight', 1.25]]);
+  return F;
+}
+
+const INFO = {
+  intro: ['Bienvenido', 'Pon los dedos en la fila guía: los índices sobre F y J, que tienen un relieve para encontrarlas sin mirar, y los demás dedos en las teclas de al lado. Los pulgares descansan en la barra espaciadora. Cada tecla tiene su dedo: el color del teclado y la mano de abajo te dicen cuál.'],
+  hogar: ['Hogar, dulce hogar', 'Después de cada tecla, el dedo vuelve a su lugar en la fila guía. Ese ir y volver es lo que más adelante te deja escribir sin mirar el teclado.'],
+  postura: ['Espalda recta', 'Siéntate derecho, con los pies en el suelo y los antebrazos más o menos paralelos a la mesa. Las muñecas no se apoyan mientras escribes: flotan apenas sobre el teclado.'],
+  ideas: ['Piensa en palabras, no en dedos', 'Con la práctica dejas de pensar letra por letra y empiezas a escribir sílabas y palabras completas. No te apures: la velocidad llega sola cuando la precisión ya está.'],
+  qwerty: ['Por qué QWERTY', 'El orden QWERTY viene de las máquinas de escribir y se quedó por costumbre. Casi todos los teclados lo usan, así que lo que practicas aquí te sirve en cualquier computador.'],
+  pausa: ['Pausa activa', 'Cada cierto rato suelta las manos, abre y cierra los dedos y mira algo lejano unos segundos. Estas lecciones cortas son justamente eso: una pausa mientras Claude trabaja.'],
+  tab: ['La tecla Tab', 'Tab salta al siguiente campo o columna. Se aprieta con el meñique izquierdo, sin sacar la mano de la fila guía. En el texto se ve como ⇥.'],
+  shift: ['Mayúsculas', 'Para una mayúscula, aprieta Shift con el meñique de la mano contraria a la letra: la F se escribe con el Shift derecho y la J con el izquierdo. Así ninguna mano se descoloca.'],
+  tilde: ['Las tildes', 'La tilde se escribe en dos pasos: primero la tecla de la tilde ´ con el meñique derecho (se ilumina en el teclado) y después la vocal. Esa tecla no escribe nada por sí sola.'],
+  fin: ['¡Felicitaciones!', 'Llegaste al final del curso. Desde aquí, lo que hace crecer la velocidad es escribir un poco todos los días con la vista en la pantalla. Puedes volver a cualquier lección desde el menú ☰.'],
+};
+
+// ---------- Azar con semilla: el texto de una lección es el mismo cada vez que se abre ----------
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const elegir = (r, arr) => arr[Math.floor(r() * arr.length)];
+const ES_LETRA = c => /\p{L}/u.test(c);
+const ES_MAYUS = c => ES_LETRA(c) && c !== c.toLowerCase();
+const ES_DIGITO = c => c >= '0' && c <= '9';
+const cap = w => w ? w[0].toUpperCase() + w.slice(1) : w;
+
+// ---------- Estado de la sesión ----------
+let MAPA = {}, SECS = [], LECC = [], IDX = {}, HOME = {}, PALS = [], CACHE = new Map();
+let run = null, modo = 'ajedrez', listo = false, ultimoCodigo = '', guardadoEn = 0;
+
+function tildesActivas() { return ST.ajustes.idioma === 'es' && hispano(ST.ajustes.distribucion) && ST.ajustes.tildes; }
+function firma() { return ST.ajustes.idioma + '|' + ST.ajustes.distribucion + '|' + (tildesActivas() ? 't' : 'n'); }
+function normalizar(t) {
+  if (ST.ajustes.idioma !== 'es' || tildesActivas()) return t;
+  const la = hispano(ST.ajustes.distribucion);
+  return t.replace(/[¿¡]/g, '').replace(/ñ/g, '\u0001').replace(/Ñ/g, '\u0002').normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/\u0001/g, la ? 'ñ' : 'n').replace(/\u0002/g, la ? 'Ñ' : 'N').replace(/ {2,}/g, ' ').trim();
+}
+function dedoDe(c) { const p = MAPA[c]; return p ? DEDO[p[0].code] : null; }
+function letrasDe(A) { return A.filter(c => ES_LETRA(c) && !ES_MAYUS(c)); }
+// Palabras del idioma que se pueden escribir solo con las teclas aprendidas (y que contienen alguna de `req`).
+function PAL(A, req) {
+  const k = A.join('') + '|' + (req ? req.join('') : '');
+  if (CACHE.has(k)) return CACHE.get(k);
+  const S = new Set(A);
+  const out = PALS.filter(w => [...w].every(c => S.has(c)) && (!req || !req.length || req.some(c => w.includes(c))));
+  CACHE.set(k, out);
+  return out;
+}
+
+// ---------- Generadores de texto ----------
+function token(r, chars, nuevas, min, max) {
+  const n = min + Math.floor(r() * (max - min + 1));
+  let t = '';
+  for (let i = 0; i < n; i++) t += (nuevas.length && r() < 0.55) ? elegir(r, nuevas) : elegir(r, chars.length ? chars : nuevas);
+  return t;
+}
+function unir(r, gen, largo, sep = ' ') {
+  const out = [];
+  let n = 0, guard = 0;
+  while (n < largo && guard++ < 600) { const t = gen(); if (!t) continue; out.push(t); n += t.length + 1; }
+  return out.join(sep);
+}
+function numero(r, A, N) {
+  const D = [...new Set(A.filter(ES_DIGITO).concat((N || []).filter(ES_DIGITO)))];
+  return D.length ? token(r, D, (N || []).filter(ES_DIGITO), 1, 3) : '1';
+}
+// Pone un símbolo alrededor de una palabra de forma natural; si usa algo no aprendido, lo simplifica.
+function decorar(r, s, w, A) {
+  const S = new Set(A);
+  const pal = PAL(A).filter(x => x.length <= 6);
+  const w2 = pal.length ? elegir(r, pal) : w;
+  const n1 = numero(r, A), n2 = numero(r, A);
+  const opciones = {
+    ',': w + ',', '.': w + '.', ';': w + ';', ':': w + ':', '!': w + '!', '?': w + '?', '¿': '¿' + w + '?', '¡': '¡' + w + '!',
+    '(': '(' + w + ')', ')': '(' + w + ')', '[': '[' + w + ']', ']': '[' + w + ']', '{': '{' + w + '}', '}': '{' + w + '}',
+    '<': n1 + '<' + n2, '>': n1 + '>' + n2, '"': '"' + w + '"', "'": "'" + w + "'", '$': '$' + n1, '%': n1 + '%', '#': '#' + (r() < 0.5 ? n1 : w),
+    '@': w + '@' + w2, '&': w + ' & ' + w2, '*': '*' + w + '*', '^': w + '^' + n1, '~': '~' + w, '`': '`' + w + '`', '-': w + '-' + w2,
+    '_': w + '_' + w2, '=': w + '=' + n1, '+': n1 + '+' + n2, '/': w + '/' + w2, '\\': w + '\\' + w2, '|': w + '|' + w2,
+  };
+  for (const t of [opciones[s], w + s, s + s]) if (t && [...t].every(c => c === ' ' || S.has(c))) return t;
+  return s;
+}
+function gTecla(r, N) {
+  const intro = N.length <= 3 ? N.map(c => c.repeat(3)).concat(N.map(c => c.repeat(3))).join(' ') : N.join('');
+  return intro + ' ' + unir(r, () => token(r, N, N, 1, 4), 46);
+}
+function gLetras(r, tipo, N, A) {
+  const L = N.filter(ES_LETRA), P = N.filter(c => !ES_LETRA(c)), letras = letrasDe(A);
+  if (tipo === 'tecla') return gTecla(r, N);
+  const pal = PAL(A, L.length ? L : null), todas = PAL(A);
+  const gen = () => {
+    let w;
+    if (tipo === 'repaso') w = pal.length > 4 && r() < 0.35 ? elegir(r, pal) : token(r, letras, L.length ? L : letras, 2, 5);
+    else w = pal.length >= 4 ? (r() < 0.75 || !todas.length ? elegir(r, pal) : elegir(r, todas)) : token(r, letras, L, 2, 5);
+    if (P.length && r() < 0.5) w = decorar(r, elegir(r, P), w, A);
+    return w;
+  };
+  return unir(r, gen, tipo === 'practica' ? 80 : 70);
+}
+function gMayus(r, tipo, N, A) {
+  const C = N.filter(ES_MAYUS), P = N.filter(c => !ES_MAYUS(c)), letras = letrasDe(A), S = new Set(A);
+  const conInicial = PAL(A).filter(w => C.some(c => w[0] === c.toLowerCase()));
+  const otras = PAL(A).filter(w => S.has(w[0].toUpperCase()));
+  const gen = () => {
+    let w;
+    if (tipo === 'tecla' && r() < 0.55) w = elegir(r, C) + token(r, letras, [], 1, 3);
+    else if (conInicial.length && r() < 0.7) w = cap(elegir(r, conInicial));
+    else if (tipo === 'practica' && otras.length && r() < 0.4) w = r() < 0.5 ? cap(elegir(r, otras)) : elegir(r, otras);
+    else w = elegir(r, C) + token(r, letras, [], 1, 3);
+    if (P.length && r() < 0.45) w = decorar(r, elegir(r, P), w, A);
+    return w;
+  };
+  const intro = tipo === 'tecla' ? C.map(c => `${c} ${c}${c.toLowerCase()}`).join(' ') + ' ' : '';
+  return intro + unir(r, gen, 72);
+}
+function gDigitos(r, tipo, N, A) {
+  if (tipo === 'tecla') return gTecla(r, N);
+  const D = [...new Set(A.filter(ES_DIGITO))];
+  if (tipo === 'repaso') return unir(r, () => token(r, D, N, 2, 4), 70);
+  const pal = PAL(A);
+  return unir(r, () => token(r, D, N, 1, 3) + (pal.length ? ' ' + elegir(r, pal) : ''), 80);
+}
+function gSimbolos(r, tipo, N, A) {
+  if (tipo === 'tecla') return gTecla(r, N);
+  const pal = PAL(A).filter(w => w.length <= 6);
+  return unir(r, () => decorar(r, elegir(r, N), pal.length ? elegir(r, pal) : token(r, letrasDe(A), [], 2, 4), A), tipo === 'practica' ? 85 : 70);
+}
+function gPar(r, tipo, N, A) {
+  if (N.some(ES_MAYUS)) return gMayus(r, tipo, N, A);
+  if (N.every(ES_DIGITO)) return gDigitos(r, tipo, N, A);
+  if (N.some(ES_LETRA)) return gLetras(r, tipo, N, A);
+  return gSimbolos(r, tipo, N, A);
+}
+function gMano(r, A, mano) {
+  const letras = letrasDe(A).filter(c => (dedoDe(c) || '')[0] === mano.toLowerCase());
+  const pal = PAL(A).filter(w => [...w].every(c => letras.includes(c)));
+  return unir(r, () => pal.length >= 3 && r() < 0.6 ? elegir(r, pal) : token(r, letras, [], 2, 5), 75);
+}
+function gViaje(r, A, lec) {
+  let obj = lec.objetivos;
+  if (!obj) {
+    const dedos = lec.dedo === 'L' ? ['lp', 'lr', 'lm', 'li'] : lec.dedo === 'R' ? ['ri', 'rm', 'rr', 'rp'] : (lec.dedos || [lec.dedo]);
+    const casa = Object.values(HOME);
+    obj = A.filter(c => c.trim() && !ES_DIGITO(c) && (lec.mayus ? ES_MAYUS(c) : !ES_MAYUS(c)) && dedos.includes(dedoDe(c)) && !casa.includes(c));
+  }
+  if (!obj.length) obj = letrasDe(A);
+  const gen = () => {
+    const t = elegir(r, obj), h = HOME[dedoDe(t)] || 'f', f = r();
+    return f < 0.5 ? h + t + h : f < 0.75 ? t + t : h + h + t;
+  };
+  return unir(r, gen, 66);
+}
+function gJuego(r, A, lec) {
+  const pal = PAL(A), S = new Set(A);
+  const sim = lec.listaSimbolos || A.filter(c => !ES_LETRA(c) && !ES_DIGITO(c) && c.trim());
+  const gen = () => {
+    let w = pal.length >= 4 ? elegir(r, pal) : token(r, letrasDe(A), [], 2, 5);
+    if (lec.numeros && r() < 0.45) w = numero(r, A) + (r() < 0.5 ? ' ' + w : '');
+    if (lec.simbolos && sim.length && r() < 0.5) w = decorar(r, elegir(r, sim), w, A);
+    if (S.has(w[0].toUpperCase()) && w[0] !== w[0].toUpperCase() && r() < 0.12) w = cap(w);
+    return w;
+  };
+  return unir(r, gen, 420);
+}
+function gDinamica(r, A) {
+  const letras = letrasDe(A);
+  const nota = c => { const [h, m] = ST.teclas[c] || [0, 0]; return (m + 1) / (h + m + 3) + r() * 0.02; };
+  const debiles = letras.slice().sort((a, b) => nota(b) - nota(a)).slice(0, 4);
+  const pal = PAL(A, debiles);
+  return unir(r, () => pal.length >= 4 && r() < 0.75 ? elegir(r, pal) : token(r, letras, debiles, 2, 5), 90);
+}
+function gTab(r, A) {
+  const pal = PAL(A).filter(w => w.length <= 7);
+  const ws = [];
+  for (let i = 0; i < 9; i++) ws.push(pal.length ? elegir(r, pal) : token(r, letrasDe(A), [], 2, 4));
+  return ws.join('\t');
+}
+function gPatron(r, p, A) {
+  const pal = PAL(A).filter(w => w.includes(p));
+  return [p, p, p].join(' ') + ' ' + unir(r, () => pal.length ? elegir(r, pal) : p, 82);
+}
+function gPalabras(r, A, largo) {
+  const pal = PAL(A);
+  return unir(r, () => pal.length ? elegir(r, pal) : token(r, letrasDe(A), [], 2, 5), largo);
+}
+function generar(lec, aleatorio) {
+  const r = rng(aleatorio ? (Date.now() ^ Math.floor(Math.random() * 1e9)) : hash(lec.id + '|' + firma()));
+  const A = lec.A, N = lec.nuevas || [];
+  let t;
+  switch (lec.tipo) {
+    case 'pasaje': case 'dificil': t = lec.texto; break;
+    case 'info': t = lec.texto ? lec.texto : lec.tab ? gTab(r, A) : N.length ? gPar(r, 'tecla', N, A) : gPalabras(r, A, 70); break;
+    case 'espacio': t = unir(r, () => token(r, N, N, 1, 2), 60); break;
+    case 'tecla': case 'repaso': case 'practica': t = gPar(r, lec.tipo, N, A); break;
+    case 'mano': t = gMano(r, A, lec.mano); break;
+    case 'viaje': t = gViaje(r, A, lec); break;
+    case 'juego': t = gJuego(r, A, lec); break;
+    case 'dinamica': t = gDinamica(r, A); break;
+    case 'tab': t = gTab(r, A); break;
+    case 'patron': t = gPatron(r, lec.patron, A); break;
+    default: t = gPalabras(r, A, 110);
+  }
+  return t.replace(/ {2,}/g, ' ').trim() || 'fj';
+}
+
+// ---------- El curso: mismas secciones y orden que el de EdClub, con textos propios ----------
+function construir() {
+  const lang = ST.ajustes.idioma, la = hispano(ST.ajustes.distribucion), tildes = tildesActivas();
+  const C = DATA[lang] || { palabras: [], pasajes: {}, dificiles: {}, patrones: {} };
+  const sub = c => la ? ({ ';': 'ñ', ':': 'Ñ', '/': '-' }[c] || c) : c;
+  HOME = { lp: 'a', lr: 's', lm: 'd', li: 'f', ri: 'j', rm: 'k', rr: 'l', rp: sub(';') };
+  PALS = [...new Set((C.palabras || []).map(w => normalizar(String(w).toLowerCase())).filter(w => w && !w.includes(' ')))];
+  CACHE = new Map();
+  const S = new Set([' ']);
+  const secs = [];
+  let sec = null;
+  const ap = cs => [...cs].forEach(c => S.add(c));
+  const seccion = (key, titulo, meta) => { sec = { key, titulo, meta, lecciones: [] }; secs.push(sec); };
+  const L = (tipo, titulo, d = {}) => {
+    sec.lecciones.push({ id: sec.key + '-' + String(sec.lecciones.length + 1).padStart(2, '0'), tipo, titulo, meta: sec.meta, sec, A: [...S], ...d });
+  };
+  const nombre = c => c === ' ' ? 'espacio' : c;
+  const par = (a, b, tipos = ['tecla', 'repaso', 'practica']) => {
+    a = sub(a); b = sub(b); ap(a + b);
+    const tt = { tecla: `Teclas ${nombre(a)} y ${nombre(b)}`, repaso: `Repaso: ${a} y ${b}`, practica: `Práctica: ${a} y ${b}` };
+    for (const t of tipos) L(t, tt[t], { nuevas: [a, b] });
+  };
+  const mayus = (a, b) => {
+    a = sub(a); b = sub(b); ap(a + b);
+    L('tecla', `Mayúsculas: ${a} y ${b}`, { nuevas: [a, b] }); L('repaso', `Repaso: ${a} y ${b}`, { nuevas: [a, b] }); L('practica', `Práctica: ${a} y ${b}`, { nuevas: [a, b] });
+  };
+  const fuente = (k) => (C.pasajes && C.pasajes[k]) || [];
+  let iE = 0;
+  const correr = (patron, lista, desde = 0) => {
+    let i = desde;
+    for (const ch of patron) {
+      if (ch === 'P') { const p = lista[i++]; if (p) L('pasaje', p.titulo, { texto: normalizar(p.texto) }); else L('palabras', 'Práctica de palabras'); }
+      else if (ch === 'R') L('mano', 'Práctica: mano derecha', { mano: 'R' });
+      else if (ch === 'I') L('mano', 'Práctica: mano izquierda', { mano: 'L' });
+      else if (ch === 'J') L('juego', 'Juego: palabras');
+      else if (ch === 'D') L('dinamica', 'Práctica dinámica');
+    }
+    return i;
+  };
+  const dificiles = k => { for (const d of (C.dificiles && C.dificiles[k]) || []) L('dificil', d.titulo, { texto: normalizar(d.texto) }); L('dinamica', 'Práctica dinámica'); };
+  const patrones = k => { for (const p of (C.patrones && C.patrones[k]) || []) { const q = normalizar(p).toLowerCase(); if (q) L('patron', `Patrón: ${q}`, { patron: q }); } L('dinamica', 'Práctica dinámica'); };
+  const H = ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', sub(';')];
+
+  seccion('guia', 'Fila guía', 12);
+  ap('fj'); L('info', 'Introducción', { info: INFO.intro, nuevas: ['f', 'j'] });
+  L('tecla', 'Teclas f y j', { nuevas: ['f', 'j'] }); L('espacio', 'Barra espaciadora', { nuevas: ['f', 'j'] }); L('repaso', 'Repaso: f y j', { nuevas: ['f', 'j'] });
+  par('d', 'k'); L('juego', 'Juego: f j d k');
+  par('s', 'l'); par('a', ';', ['tecla', 'repaso']);
+  L('practica', 'Las primeras 8 teclas', { nuevas: ['a', 's', 'd', 'f', 'j', 'k', 'l', sub(';')] }); L('juego', 'Juego: las primeras 8 teclas');
+  L('info', 'Hogar, dulce hogar', { info: INFO.hogar, nuevas: ['a', 's', 'd', 'f', 'j', 'k', 'l', sub(';')] });
+  L('mano', 'Fila guía: mano izquierda', { mano: 'L' }); L('mano', 'Fila guía: mano derecha', { mano: 'R' });
+  par('g', 'h'); L('repaso', 'Repaso de la fila guía', { nuevas: H }); L('juego', 'Juego: fila guía');
+
+  seccion('superior', 'Fila superior', 15);
+  par('r', 'u'); par('e', 'i');
+  L('info', 'Espalda recta', { info: INFO.postura, nuevas: ['r', 'u', 'e', 'i'] });
+  L('repaso', 'Repaso: fila guía, r u e i', { nuevas: ['r', 'u', 'e', 'i'] });
+  L('mano', 'Fila superior: mano izquierda', { mano: 'L' }); L('mano', 'Fila superior: mano derecha', { mano: 'R' }); L('juego', 'Juego: r u e i');
+  par('w', 'o'); L('juego', 'Juego: seis teclas de arriba');
+  par('q', 'y'); par('p', 't'); L('juego', 'Juego: fila superior');
+  L('info', 'Piensa en palabras, no en dedos', { info: INFO.ideas });
+  L('repaso', 'Repaso: guía y superior', { nuevas: ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'] });
+  L('mano', 'Mano izquierda: guía y superior', { mano: 'L' }); L('mano', 'Mano derecha: guía y superior', { mano: 'R' });
+  L('juego', 'Juego: fila superior 2'); L('juego', 'Juego: fila superior 3');
+
+  seccion('inferior', 'Fila inferior', 15);
+  par('v', 'm'); L('viaje', 'Viaje: índice derecho', { dedo: 'ri' }); L('viaje', 'Viaje: índice izquierdo', { dedo: 'li' });
+  par('c', ','); L('viaje', 'Viaje: medio derecho', { dedo: 'rm' }); L('viaje', 'Viaje: medio izquierdo', { dedo: 'lm' });
+  L('juego', 'Juego: v m c ,'); L('info', 'Por qué QWERTY', { info: INFO.qwerty });
+  par('x', '.'); L('viaje', 'Viaje: anular derecho', { dedo: 'rr' }); L('viaje', 'Viaje: anular izquierdo', { dedo: 'lr' });
+  par('z', '/'); L('viaje', 'Viaje: meñique derecho', { dedo: 'rp' }); L('viaje', 'Viaje: meñique izquierdo', { dedo: 'lp' });
+  L('juego', 'Juego: fila inferior');
+  par('b', 'n'); L('info', 'Pausa activa', { info: INFO.pausa });
+  L('mano', 'Fila inferior: mano izquierda', { mano: 'L' }); L('mano', 'Fila inferior: mano derecha', { mano: 'R' });
+  L('practica', 'Práctica: fila inferior', { nuevas: ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.'] });
+  L('juego', 'Juego: fila inferior 2'); L('juego', 'Juego: fila inferior 3');
+  L('viaje', 'Viaje: toda la mano derecha', { dedo: 'R' }); L('viaje', 'Viaje: toda la mano izquierda', { dedo: 'L' });
+  ap('\t'); L('info', 'La tecla Tab', { info: INFO.tab, tab: true }); L('tab', 'Práctica: Tab'); L('dinamica', 'Práctica dinámica');
+
+  seccion('basico1', 'Nivel básico 1', 20);
+  correr('PPPPRJPPPPIJPPPPRJPPPPIJPPPPRJPPPPIJPD', fuente('A'));
+  seccion('dificiles1', 'Palabras difíciles 1', 20); dificiles('1');
+
+  seccion('mayus', 'Mayúsculas', 15);
+  ap('FJ'); L('info', 'Introducción a Shift', { info: INFO.shift, nuevas: ['F', 'J'] });
+  mayus('F', 'J'); mayus('D', 'K'); L('juego', 'Juego: F J D K');
+  mayus('S', 'L'); mayus('A', ':'); L('juego', `Juego: S L A ${sub(':')}`);
+  mayus('G', 'H'); mayus('T', 'Y'); L('juego', 'Juego: G H T Y');
+  mayus('R', 'U'); mayus('E', 'I'); L('juego', 'Juego: R U E I');
+  mayus('W', 'O'); mayus('Q', 'P'); L('juego', 'Juego: W O Q P');
+  mayus('V', 'M'); L('viaje', 'Viaje: índices con mayúscula', { dedos: ['li', 'ri'], mayus: true });
+  mayus('C', '?'); L('juego', 'Juego: V M C ?');
+  mayus('Z', 'N'); mayus('X', 'B');
+  L('viaje', 'Viaje: medios con mayúscula', { dedos: ['lm', 'rm'], mayus: true });
+  L('viaje', 'Viaje: anulares con mayúscula', { dedos: ['lr', 'rr'], mayus: true });
+  L('viaje', 'Viaje: meñiques con mayúscula', { dedos: ['lp', 'rp'], mayus: true });
+  L('dinamica', 'Práctica dinámica');
+  ap('ABCDEFGHIJKLMNOPQRSTUVWXYZ'); if (la) ap('Ñ');
+  seccion('patrones1', 'Patrones comunes 1', 25); patrones('1');
+
+  if (tildes) {
+    seccion('tildes', 'Tildes y signos del español', 18);
+    ap('áé'); L('info', 'Las tildes', { info: INFO.tilde, nuevas: ['á', 'é'] });
+    L('tecla', 'Tildes: á y é', { nuevas: ['á', 'é'] }); L('repaso', 'Repaso: á y é', { nuevas: ['á', 'é'] }); L('practica', 'Práctica: á y é', { nuevas: ['á', 'é'] });
+    ap('íóú'); L('tecla', 'Tildes: í, ó y ú', { nuevas: ['í', 'ó', 'ú'] }); L('repaso', 'Repaso: í, ó y ú', { nuevas: ['í', 'ó', 'ú'] }); L('practica', 'Práctica: í, ó y ú', { nuevas: ['í', 'ó', 'ú'] });
+    ap('ÁÉÍÓÚüÜ¿'); L('tecla', 'Signos ¿ y ?', { nuevas: ['¿', '?'] }); L('practica', 'Práctica: preguntas', { nuevas: ['¿', '?'] });
+    L('practica', 'Palabras con tilde', { nuevas: ['á', 'é', 'í', 'ó', 'ú'] }); L('juego', 'Juego: tildes'); L('dinamica', 'Práctica dinámica');
+  }
+
+  seccion('basico2', 'Nivel básico 2', 25); correr('PPPPJPPPPJPPPPJPPPPJPPPPJPPPPJD', fuente('B'));
+  seccion('dificiles2', 'Palabras difíciles 2', 25); dificiles('2');
+
+  seccion('numeros', 'Números', 15);
+  for (const [a, b] of [['4', '7'], ['3', '8'], ['2', '9'], ['1', '0'], ['5', '6']]) par(a, b);
+  L('juego', 'Juego: todos los números', { numeros: true });
+  for (const [a, b] of [['4', '5'], ['3', '2'], ['1', '5'], ['6', '7'], ['8', '9'], ['0', '6']]) L('viaje', `Viaje: ${a} y ${b}`, { objetivos: [a, b] });
+  L('repaso', 'Teclas 1 a 5', { nuevas: [...'12345'] }); L('repaso', 'Teclas 6 a 0', { nuevas: [...'67890'] });
+  L('viaje', 'Viaje: números de la izquierda', { objetivos: [...'12345'] }); L('viaje', 'Viaje: números de la derecha', { objetivos: [...'67890'] });
+  L('practica', 'Números con la mano izquierda', { nuevas: [...'12345'] }); L('practica', 'Números con la mano derecha', { nuevas: [...'67890'] });
+  L('viaje', 'Viaje: todos los números', { objetivos: [...'1234567890'] }); L('juego', 'Juego: números', { numeros: true });
+  seccion('patrones2', 'Patrones comunes 2', 25); patrones('2');
+  seccion('basico3', 'Nivel básico 3', 30); correr('PPPPJPPPPJPPPPJPPPPJPPPPJPPPPJD', fuente('C'));
+
+  seccion('simbolos', 'Símbolos', 15);
+  const sim1 = ['$', '#', '@', '!', '%', '&', '*', '(', ')', '^'];
+  for (const [a, b] of [['$', '&'], ['#', '*'], ['@', '('], ['!', ')'], ['%', '^']]) { if (a === '!' && lang === 'es') ap('¡'); par(a, b); }
+  L('juego', 'Juego: todos los símbolos', { simbolos: true, listaSimbolos: sim1 });
+  for (const s of sim1) L('viaje', `Viaje: ${s}`, { objetivos: [s] });
+  L('viaje', 'Viaje: símbolos de la izquierda', { objetivos: sim1.filter(s => (dedoDe(s) || 'l')[0] === 'l') });
+  L('viaje', 'Viaje: símbolos de la derecha', { objetivos: sim1.filter(s => (dedoDe(s) || 'l')[0] === 'r') });
+  L('repaso', 'Repaso: símbolos', { nuevas: sim1 }); L('practica', 'Práctica: símbolos', { nuevas: sim1 });
+  seccion('patrones3', 'Patrones comunes 3', 25); patrones('3');
+  seccion('avanzado1', 'Nivel avanzado 1', 35); correr('PPPPJPPPPJPPPPJPPPPJPPPPJPPPPJD', fuente('D'));
+
+  seccion('mas-simbolos', 'Más símbolos', 15);
+  const sim2 = [['~', '`'], ["'", '"'], ['-', '='], ['_', '+'], ['[', ']'], ['{', '}'], ['\\', '|'], ['<', '>']];
+  for (const [a, b] of sim2) { ap(a + b); L('tecla', `Teclas ${a} y ${b}`, { nuevas: [a, b] }); L('repaso', `Repaso: ${a} y ${b}`, { nuevas: [a, b] }); L('practica', `Práctica: ${a} y ${b}`, { nuevas: [a, b] }); }
+  const todos2 = sim2.flat();
+  L('juego', 'Juego: símbolos', { simbolos: true, listaSimbolos: todos2 });
+  L('repaso', 'Repaso: símbolos sin Shift', { nuevas: todos2.filter(s => MAPA[s] && !MAPA[s][0].shift) });
+  L('repaso', 'Repaso: símbolos con Shift', { nuevas: todos2.filter(s => MAPA[s] && MAPA[s][0].shift) });
+  L('practica', 'Práctica: símbolos 1', { nuevas: todos2.slice(0, 6) }); L('practica', 'Práctica: símbolos 2', { nuevas: todos2.slice(6, 12) });
+  L('practica', 'Práctica: símbolos 3', { nuevas: todos2.slice(10) });
+  seccion('dificiles3', 'Palabras difíciles 3', 35); dificiles('3');
+
+  const E = fuente('E');
+  const niveles = [[2, 40, 'PPPPJPPPPJPPPPJPPPPJPPPPJPPPPJD'], [3, 45, 'PPPPJPPPPPPPPPPPPPPJPPPPJPPPPJD'],
+    [4, 50, 'P'.repeat(15) + 'J' + 'P'.repeat(15) + 'JD'], [5, 55, 'P'.repeat(15) + 'J' + 'P'.repeat(15) + 'JD'],
+    [6, 60, 'P'.repeat(15) + 'J' + 'P'.repeat(15) + 'JD'], [7, 65, 'P'.repeat(30) + 'D'], [8, 70, 'P'.repeat(30) + 'D'], [9, 75, 'P'.repeat(30) + 'D']];
+  for (const [n, meta, patron] of niveles) { seccion('avanzado' + n, 'Nivel avanzado ' + n, meta); iE = correr(patron, E, iE); }
+  seccion('final', 'Final', 40);
+  L('info', '¡Felicitaciones!', { info: INFO.fin, texto: normalizar(E.length ? E[E.length - 1].texto : 'fin del curso') });
+  const ult = E[E.length - 1];
+  L('pasaje', ult ? ult.titulo : 'Lección final', { texto: normalizar(ult ? ult.texto : 'fin') });
+  // la lección 684 escribe el último pasaje como despedida; la 685 lo repite como examen final
+  secs[secs.length - 1].lecciones[0].texto = gPalabras(rng(7), [...S], 90);
+
+  const lecc = [];
+  for (const s of secs) for (const l of s.lecciones) { l.n = lecc.length + 1; lecc.push(l); }
+  return { secs, lecc };
+}
+
+// ---------- Teclado y manos ----------
+function pintarTeclado() {
+  const d = DIST[ST.ajustes.distribucion], box = $('tTeclado');
+  box.innerHTML = '';
+  for (const k of filas(d.iso)) {
+    const el = document.createElement('div');
+    el.className = 'k';
+    el.dataset.code = k.code;
+    Object.assign(el.style, { left: (k.x / 15 * 100) + '%', top: (k.y / 5 * 100) + '%', width: `calc(${k.w / 15 * 100}% - 3px)`, height: 'calc(20% - 3px)' });
+    const f = DEDO[k.code] === 'th' ? 'th' : DEDO[k.code];
+    if (f) el.style.setProperty('--fc', `var(--f-${f})`);
+    const esp = k.code in ESPECIAL;
+    if (f && (!esp || k.code === 'Space')) el.dataset.f = f;
+    const b = document.createElement('span'); b.className = 'b';
+    if (esp) { el.classList.add('esp'); b.textContent = k.code === 'AltRight' ? d.altgr : ESPECIAL[k.code]; el.append(b); }
+    else {
+      const [base, shift] = d.teclas[k.code] || ['', ''];
+      if (/^[a-zñ]$/.test(base)) { el.classList.add('letra'); b.textContent = base.toUpperCase(); el.append(b); }
+      else { const s = document.createElement('span'); s.className = 's'; s.textContent = shift || ''; b.textContent = base; el.append(s, b); }
+    }
+    if (k.code === 'KeyF' || k.code === 'KeyJ') el.classList.add('guia');
+    box.append(el);
+  }
+}
+// Las manos van encima del teclado: las puntas descansan en la fila guía (A S D F / J K L Ñ), los pulgares
+// en la barra, y el dedo que toca se estira hasta su tecla. Unidades de tecla: x de 0 a 15, filas y de 0 a 5;
+// las palmas quedan bajo el teclado, hasta y = 6.45. La mano derecha es la izquierda reflejada en x = 6.75.
+const RY = 5.05 / 5;
+const MANO = {
+  p: { base: [2.45, 4.6], casa: ['KeyA', 'Semicolon'], w: 0.6 },
+  r: { base: [3.35, 4.25], casa: ['KeyS', 'KeyL'], w: 0.68 },
+  m: { base: [4.3, 4.12], casa: ['KeyD', 'KeyK'], w: 0.7 },
+  i: { base: [5.2, 4.25], casa: ['KeyF', 'KeyJ'], w: 0.7 },
+  t: { base: [5.35, 5.2], punta: [6.05, 4.5], w: 0.74 },
+};
+function puntoDe(code, desde) {
+  let mejor = null, dmin = Infinity;
+  for (const k of filas(DIST[ST.ajustes.distribucion].iso)) {
+    if (k.code !== code) continue;
+    const x = Math.min(Math.max(desde[0], k.x + 0.45), k.x + k.w - 0.45), y = k.y + 0.58;
+    const d = Math.hypot(x - desde[0], y - desde[1]);
+    if (d < dmin) { dmin = d; mejor = [x, y]; }
+  }
+  return mejor;
+}
+function pintarManos(mov = {}, activos = []) {
+  if (!ST.ajustes.distribucion) return;
+  const n = v => +v.toFixed(3);
+  const capas = { l: ['', '', ''], r: ['', '', ''] };  // dedos quietos, palma, dedos activos
+  for (const lado of ['l', 'r']) {
+    const ref = p => lado === 'l' ? p : [13.5 - p[0], p[1]];
+    for (const [f, g] of Object.entries(MANO)) {
+      const id = lado + f, base = ref(g.base);
+      const casa = g.punta ? ref(g.punta) : puntoDe(g.casa[lado === 'l' ? 0 : 1], base) || base;
+      const punta = (mov[id] && puntoDe(mov[id], casa)) || casa;
+      const act = activos.includes(id);
+      const l = (cls, w) => `<line class="${cls}" x1="${n(base[0])}" y1="${n(base[1] * RY)}" x2="${n(punta[0])}" y2="${n(punta[1] * RY)}" stroke-width="${n(w)}"/>`;
+      capas[lado][act ? 2 : 0] += `<g class="dedo${act ? ' activo' : ''}" data-dedo="${id}" style="--fc:var(--f-${f === 't' ? 'th' : id})">${l('borde', g.w + 0.09)}${l('relleno', g.w)}</g>`;
+    }
+    const x0 = lado === 'l' ? 1.95 : 13.5 - 5.8;
+    capas[lado][1] = `<rect class="palma" x="${x0}" y="${n(4.15 * RY)}" width="3.85" height="${n(2.3 * RY)}" rx="0.8"/>`;
+  }
+  $('tManos').innerHTML = ['l', 'r'].map(L => `<g class="mano">${capas[L][0]}${capas[L][1]}</g>`).join('') +
+    `<g class="activos">${capas.l[2]}${capas.r[2]}</g>`;
+}
+function marcarTecla(code, cls) { document.querySelectorAll(`#tTeclado .k[data-code="${code}"]`).forEach(k => k.classList.add(cls)); }
+function destello(code, cls) {
+  const ks = document.querySelectorAll(`#tTeclado .k[data-code="${code}"]`);
+  ks.forEach(k => k.classList.add(cls));
+  setTimeout(() => ks.forEach(k => k.classList.remove(cls)), 140);
+}
+function pista() {
+  document.querySelectorAll('#tTeclado .k.sig, #tTeclado .k.mod').forEach(k => k.classList.remove('sig', 'mod'));
+  const dedoTxt = $('tDedo');
+  if (!run || run.fin || !$('tInfo').hidden) { dedoTxt.textContent = ''; pintarManos(); return; }
+  const c = run.texto[run.pos], pasos = MAPA[c] || [];
+  const p = pasos[Math.min(run.paso, pasos.length - 1)];
+  if (!p) { dedoTxt.textContent = c ? 'Esta tecla no está en tu distribución: búscala o cambia el teclado en ☰.' : ''; pintarManos(); return; }
+  let d = DEDO[p.code] || 'li';
+  if (d === 'th') d = 'rt';
+  const activos = [d], mov = { [d]: p.code };
+  marcarTecla(p.code, 'sig');
+  let txt = cap(NOMBRE_DEDO[d] || '');
+  if (p.shift) {
+    const izq = d[0] === 'l';
+    marcarTecla(izq ? 'ShiftRight' : 'ShiftLeft', 'mod');
+    activos.push(izq ? 'rp' : 'lp'); mov[izq ? 'rp' : 'lp'] = izq ? 'ShiftRight' : 'ShiftLeft';
+    txt += ' + Shift con el ' + (izq ? 'meñique derecho' : 'meñique izquierdo');
+  }
+  if (p.altgr) { marcarTecla('AltRight', 'mod'); activos.push('rt'); mov.rt = 'AltRight'; txt += ' + AltGr con el pulgar derecho'; }
+  if (pasos.length > 1 && run.paso === 0) txt += pasos[pasos.length - 1].code === 'Space' ? ' · después la barra' : ' · primero la tilde, después la letra';
+  dedoTxt.textContent = txt;
+  pintarManos(mov, activos);
+}
+
+// ---------- Texto en pantalla ----------
+let spans = [];
+function pintarTexto() {
+  const box = $('tTexto');
+  box.textContent = '';
+  spans = [];
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < run.texto.length; i++) {
+    const ch = run.texto[i], s = document.createElement('span');
+    if (ch === '\t') { s.textContent = '⇥ '; s.classList.add('tab'); } else s.textContent = ch;
+    if (i < run.pos) s.classList.add(run.errs.has(i) ? 'cor' : 'ok');
+    else if (i === run.pos) s.classList.add('cur');
+    spans.push(s);
+    frag.append(s);
+  }
+  box.append(frag);
+  requestAnimationFrame(visible);
+}
+function visible() {
+  const s = spans[Math.min(run.pos, spans.length - 1)], box = $('tTexto');
+  if (!s) return;
+  const lh = parseFloat(getComputedStyle(box).lineHeight) || 30;
+  box.scrollTop = Math.max(0, s.offsetTop - box.offsetTop - lh * 0.95 - 8);
+}
+function fmt(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function estrellasHTML(n) { return [1, 2, 3].map(i => `<span class="${i <= n ? 'on' : ''}">★</span>`).join(''); }
+function ppmDe(r) { return r.act > 2500 && r.pos >= 5 ? Math.round((r.pos / 5) / (r.act / 60000)) : 0; }
+function precDe(r) { const n = r.pos; if (!n) return 100; let e = 0; for (const p of r.errs) if (p < n) e++; return Math.round(100 * (n - e) / n); }
+function actualizarStats() {
+  if (!run) return;
+  $('tPpm').textContent = ppmDe(run);
+  $('tPrec').textContent = precDe(run);
+  const reloj = $('tReloj');
+  if (run.lec.tipo === 'juego') { const q = Math.max(0, 45000 - run.jt); reloj.textContent = '⏱ ' + Math.ceil(q / 1000) + ' s'; reloj.classList.toggle('alerta', run.jIni && q < 10000); }
+  else { reloj.textContent = fmt(run.act); reloj.classList.remove('alerta'); }
+  $('tBarra').style.width = (100 * run.pos / run.texto.length) + '%';
+}
+function pintarCab() {
+  const l = run.lec, rec = ST.lecciones[l.id];
+  $('tNum').textContent = l.n;
+  $('tTitulo').textContent = l.titulo;
+  $('tSeccion').textContent = `${l.sec.titulo} · ${l.sec.lecciones.indexOf(l) + 1} de ${l.sec.lecciones.length}`;
+  $('tEstrellas').innerHTML = estrellasHTML(rec ? rec.s : 0);
+  $('tMeta').textContent = l.meta;
+}
+
+// ---------- Sonido ----------
+let actx = null;
+function tono(tipo) {
+  if (!ST.ajustes.sonido) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime;
+    const nota = (f, ini, dur, forma, vol) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = forma; o.frequency.setValueAtTime(f, t + ini);
+      g.gain.setValueAtTime(0.0001, t + ini); g.gain.exponentialRampToValueAtTime(vol, t + ini + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + ini + dur);
+      o.connect(g).connect(actx.destination); o.start(t + ini); o.stop(t + ini + dur + 0.03);
+    };
+    if (tipo === 'mal') nota(170, 0, 0.12, 'sawtooth', 0.035);
+    if (tipo === 'fin') [523, 659, 784].forEach((f, i) => nota(f, 0.04 + i * 0.07, 0.16, 'sine', 0.09));
+    if (tipo === 'tres') [784, 988, 1175, 1568].forEach((f, i) => nota(f, 0.3 + i * 0.06, 0.15, 'triangle', 0.07));
+  } catch (e) { /* sin audio */ }
+}
+
+// ---------- Una lección ----------
+function abrir(id, reanudar) {
+  let i = IDX[id];
+  if (i === undefined) i = 0;
+  const lec = LECC[i], ec = ST.enCurso;
+  const r0 = reanudar && ec && ec.id === lec.id && ec.firma === firma() && ec.texto && ec.pos > 0 && ec.pos < ec.texto.length ? ec : null;
+  run = {
+    lec, i, texto: r0 ? r0.texto : generar(lec, lec.tipo === 'juego' || lec.tipo === 'dinamica'),
+    pos: r0 ? r0.pos : 0, errs: new Set(r0 ? r0.errs : []), act: r0 ? r0.act : 0, fallos: r0 ? r0.fallos : 0,
+    jt: r0 ? r0.jt || 0 : 0, jIni: !!(r0 && r0.jt), ultima: 0, paso: 0, fin: false, cuenta: 0,
+  };
+  ST.actual = lec.id;
+  if (!r0) ST.enCurso = null;
+  guardar();
+  $('tFin').hidden = true;
+  pintarCab(); pintarTexto(); actualizarStats();
+  if (lec.info && run.pos === 0) { $('tInfoTit').textContent = lec.info[0]; $('tInfoTxt').textContent = lec.info[1]; $('tInfo').hidden = false; }
+  else $('tInfo').hidden = true;
+  pista(); actualizarFoco();
+}
+function guardarCurso(forzar) {
+  if (!run || run.fin || run.pos === 0) return;
+  const ahora = Date.now();
+  if (!forzar && ahora - guardadoEn < 1500) return;
+  guardadoEn = ahora;
+  ST.enCurso = { id: run.lec.id, firma: firma(), texto: run.texto, pos: run.pos, errs: [...run.errs], act: Math.round(run.act), fallos: run.fallos, jt: Math.round(run.jt) };
+  guardar();
+}
+function teclear(c) {
+  if (!run || run.fin) return;
+  const ahora = performance.now();
+  if (run.ultima) run.act += Math.min(ahora - run.ultima, 2500);
+  run.ultima = ahora;
+  if (run.lec.tipo === 'juego') run.jIni = true;
+  const esperado = run.texto[run.pos];
+  const est = ST.teclas[esperado] || (ST.teclas[esperado] = [0, 0]);
+  if (c === esperado) {
+    if (!run.errs.has(run.pos)) est[0]++;
+    spans[run.pos].className = run.errs.has(run.pos) ? 'cor' : 'ok';
+    if (esperado === '\t') spans[run.pos].classList.add('tab');
+    if (ultimoCodigo) destello(ultimoCodigo, 'pres');
+    run.pos++; run.paso = 0;
+    if (run.pos >= run.texto.length) { terminar(); return; }
+    spans[run.pos].className = 'cur' + (run.texto[run.pos] === '\t' ? ' tab' : '');
+    const top = spans[run.pos].offsetTop;
+    if (top !== spans[run.pos - 1].offsetTop) visible();
+  } else {
+    run.fallos++;
+    if (!run.errs.has(run.pos)) { run.errs.add(run.pos); est[1]++; }
+    const s = spans[run.pos];
+    s.classList.add('mal');
+    setTimeout(() => s.classList.remove('mal'), 220);
+    if (ultimoCodigo) destello(ultimoCodigo, 'pmal');
+    run.paso = 0;
+    tono('mal');
+  }
+  ultimoCodigo = '';
+  actualizarStats(); pista(); guardarCurso(false);
+}
+function terminar() {
+  run.fin = true; run.finEn = performance.now();
+  const ppm = run.pos >= 5 ? Math.round((run.pos / 5) / (Math.max(run.act, 1500) / 60000)) : 0, acc = precDe(run), meta = run.lec.meta;
+  const est = run.pos < 5 ? 0 : acc >= 97 && ppm >= meta ? 3 : acc >= 90 && ppm >= meta * 0.6 ? 2 : 1;
+  const rec = ST.lecciones[run.lec.id] || { s: 0, w: 0, a: 0, n: 0 };
+  const record = ppm > rec.w && rec.n > 0;
+  rec.n++; rec.s = Math.max(rec.s, est); rec.w = Math.max(rec.w, ppm); rec.a = Math.max(rec.a, acc);
+  ST.lecciones[run.lec.id] = rec;
+  ST.historial.push({ id: run.lec.id, ppm, acc, t: Date.now() });
+  if (ST.historial.length > 60) ST.historial = ST.historial.slice(-60);
+  const sig = LECC[run.i + 1];
+  ST.actual = est > 0 && sig ? sig.id : run.lec.id;
+  ST.enCurso = null;
+  guardar();
+  $('tFinTit').textContent = run.lec.tipo === 'juego' && run.pos < run.texto.length ? '¡Tiempo!' : '¡Lección completa!';
+  $('tFinEst').innerHTML = estrellasHTML(est);
+  $('tFinNum').innerHTML = `<b>${ppm}</b> ppm · <b>${acc}%</b> precisión · ${fmt(run.act)}`;
+  $('tFinMeta').textContent = est === 3 ? '¡Tres estrellas!' + (record ? ' Nuevo récord.' : '') : `Para tres estrellas: ${meta} ppm con 97 % de precisión.` + (rec.w ? ` Tu récord: ${rec.w} ppm.` : '');
+  $('tSiguiente').hidden = !sig;
+  $('tFin').hidden = false;
+  pintarCab(); actualizarStats(); pista();
+  tono('fin'); if (est === 3) tono('tres');
+}
+function siguiente() { const sig = LECC[run.i + 1]; abrir(sig ? sig.id : run.lec.id); }
+
+// ---------- Foco: el teclado solo escribe aquí cuando la ventana está activa ----------
+const entrada = $('tEntrada');
+// Pausada, la lección no cuenta teclas hasta el Espacio: así un golpe que iba para Claude no cuenta como error.
+let pausado = true;
+function activa() { return document.hasFocus() && !document.hidden; }
+function actualizarFoco() {
+  const capa = !$('tInfo').hidden || !!(run && run.fin);  // esas capas ya siguen con Espacio
+  $('tFoco').hidden = !(modo === 'tecleo' && listo && $('tPanel').hidden && (!activa() || (pausado && !capa)));
+  $('tFocoTit').textContent = activa() ? 'Presiona Espacio para seguir' : 'Presiona Espacio para escribir';
+  $('tFocoTxt').textContent = activa() ? 'Las teclas no cuentan hasta que sigas.'
+    : 'Si no responde, haz clic aquí: Windows solo le manda el teclado a la ventana activa.';
+}
+function enfocar() { if (modo === 'tecleo' && $('tPanel').hidden) entrada.focus({ preventScroll: true }); actualizarFoco(); }
+function seguir() { pausado = false; enfocar(); }
+function pausa() { if (run) run.ultima = 0; pausado = true; guardarCurso(true); actualizarFoco(); }
+window.addEventListener('blur', pausa);
+window.addEventListener('pagehide', () => guardarCurso(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausa(); else actualizarFoco(); });
+window.addEventListener('focus', () => setTimeout(enfocar, 0));
+entrada.addEventListener('blur', () => { if (run) run.ultima = 0; setTimeout(actualizarFoco, 0); });
+entrada.addEventListener('focus', actualizarFoco);
+$('vistaTecleo').addEventListener('mousedown', e => {
+  if (e.target.closest('button, select, input, label, .t-panel')) return;
+  e.preventDefault(); seguir();
+});
+$('tFoco').addEventListener('click', seguir);
+
+entrada.addEventListener('input', () => {
+  const v = entrada.value;
+  entrada.value = '';
+  if (modo !== 'tecleo' || !run || !$('tFoco').hidden) return;
+  if (!$('tInfo').hidden) return;  // la explicación sigue con Espacio, Enter o Tab
+  if (run.fin) return;
+  for (const c of v) teclear(c);
+});
+document.addEventListener('keydown', e => {
+  if (modo !== 'tecleo' || !listo) return;
+  if (!$('tPanel').hidden) { if (e.key === 'Escape') cerrarPanel(); return; }
+  if (e.metaKey || (e.ctrlKey && !e.altKey)) return;
+  if (e.target.closest && e.target.closest('select')) return;
+  if (document.activeElement !== entrada && e.key.length === 1) entrada.focus({ preventScroll: true });
+  if (e.key === 'Escape') { e.preventDefault(); abrirPanel(); return; }
+  if (!$('tFoco').hidden) {
+    if (e.key === ' ' || e.key === 'Enter') seguir();
+    if (e.key.length === 1 || e.key === 'Tab' || e.key === 'Enter') e.preventDefault();
+    return;
+  }
+  if (!$('tInfo').hidden) { if (e.key === 'Enter' || e.key === 'Tab' || e.key === ' ') { e.preventDefault(); cerrarInfo(); } else if (e.key.length === 1) e.preventDefault(); return; }
+  if (run && run.fin) {
+    // Espacio o Enter siguen; el Espacio espera medio segundo para que el último golpe no se salte el resultado
+    if (e.key === 'Enter' || (e.key === ' ' && performance.now() - run.finEn > 500)) { e.preventDefault(); pausado = false; siguiente(); }
+    else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); pausado = false; abrir(run.lec.id); }
+    else if (e.key.length === 1 || e.key === 'Tab') e.preventDefault();
+    return;
+  }
+  if (e.repeat && (e.key.length === 1 || e.key === 'Tab')) { e.preventDefault(); return; }
+  if (e.key === 'Tab') { e.preventDefault(); ultimoCodigo = 'Tab'; teclear('\t'); return; }
+  if (e.key === 'Enter' || e.key === 'Backspace') { e.preventDefault(); return; }
+  if (e.key === 'Dead' && run && !run.fin) {
+    const pasos = MAPA[run.texto[run.pos]] || [];
+    if (pasos.length > 1 && pasos[run.paso] && pasos[run.paso].code === e.code) { run.paso++; pista(); }
+    destello(e.code, 'pres');
+    return;
+  }
+  ultimoCodigo = e.code;
+});
+function cerrarInfo() { pausado = false; $('tInfo').hidden = true; pista(); actualizarFoco(); }
+$('tInfoBtn').addEventListener('click', () => { cerrarInfo(); seguir(); });
+$('tRepetir').addEventListener('click', () => { abrir(run.lec.id); seguir(); });
+$('tSiguiente').addEventListener('click', () => { siguiente(); seguir(); });
+
+// El juego dura 45 segundos de ventana activa.
+let tAnterior = performance.now();
+setInterval(() => {
+  const ahora = performance.now(), dt = ahora - tAnterior;
+  tAnterior = ahora;
+  if (!run || run.fin || modo !== 'tecleo' || run.lec.tipo !== 'juego' || !run.jIni || !enfocado()) return;
+  run.jt += dt;
+  if (run.jt >= 45000) terminar(); else actualizarStats();
+}, 200);
+
+// ---------- Menú: lecciones y ajustes ----------
+function pintarLista() {
+  const box = $('tLista');
+  box.textContent = '';
+  const hechas = LECC.filter(l => (ST.lecciones[l.id] || {}).s > 0).length;
+  $('tResumen').textContent = `Lección ${run ? run.lec.n : 1} de ${LECC.length} · ${hechas} completadas`;
+  for (const s of SECS) {
+    const div = document.createElement('div'); div.className = 't-sec';
+    const tit = document.createElement('div'); tit.className = 't-sec-tit';
+    const h = s.lecciones.filter(l => (ST.lecciones[l.id] || {}).s > 0).length;
+    const sm = document.createElement('small'); sm.textContent = `meta ${s.meta} ppm · ${h} de ${s.lecciones.length}`;
+    tit.append(s.titulo, sm); div.append(tit);
+    for (const l of s.lecciones) {
+      const rec = ST.lecciones[l.id];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 't-fila' + (run && run.lec.id === l.id ? ' actual' : ''); b.dataset.id = l.id;
+      const n = document.createElement('span'); n.className = 'n'; n.textContent = l.n;
+      const tt = document.createElement('span'); tt.textContent = l.titulo + (rec && rec.w ? ` · ${rec.w} ppm` : '');
+      const st = document.createElement('span'); st.className = 'st'; st.innerHTML = estrellasHTML(rec ? rec.s : 0);
+      b.append(n, tt, st); div.append(b);
+    }
+    box.append(div);
+  }
+  const act = box.querySelector('.t-fila.actual');
+  if (act) act.scrollIntoView({ block: 'center' });
+}
+function pintarAjustes() {
+  const a = ST.ajustes;
+  $('tDist').value = a.distribucion; $('tIdioma').value = a.idioma;
+  $('tTildes').checked = tildesActivas(); $('tTildes').disabled = !(a.idioma === 'es' && hispano(a.distribucion));
+  $('tManosChk').checked = a.manos; $('tSonido').checked = a.sonido;
+  $('tNota').textContent = a.idioma === 'es' && a.distribucion === 'us' ? 'Con el teclado US los textos en español van sin tildes ni ñ.' :
+    'Esc abre este menú. Haz clic en una lección para ir a ella; el avance se guarda solo.';
+}
+function abrirPanel() { if (run) guardarCurso(true); pintarAjustes(); $('tPanel').hidden = false; pintarLista(); actualizarFoco(); }
+function cerrarPanel() { $('tPanel').hidden = true; seguir(); }
+$('tMenuBtn').addEventListener('click', abrirPanel);
+$('tCerrar').addEventListener('click', cerrarPanel);
+$('tLista').addEventListener('click', e => { const b = e.target.closest('.t-fila'); if (!b) return; $('tPanel').hidden = true; abrir(b.dataset.id); seguir(); });
+function cambiarAjuste(fn) {
+  const antes = firma(), idx = run ? run.i : 0;
+  fn(); guardar();
+  if (firma() !== antes) {
+    rearmar();
+    const id = IDX[ST.actual] !== undefined ? ST.actual : LECC[Math.min(idx, LECC.length - 1)].id;
+    abrir(id, true);
+    pintarLista();
+  }
+  $('vistaTecleo').classList.toggle('sin-manos', !ST.ajustes.manos);
+  pintarAjustes();
+}
+$('tDist').addEventListener('change', e => cambiarAjuste(() => (ST.ajustes.distribucion = e.target.value)));
+$('tIdioma').addEventListener('change', e => cambiarAjuste(() => (ST.ajustes.idioma = e.target.value)));
+$('tTildes').addEventListener('change', e => cambiarAjuste(() => (ST.ajustes.tildes = e.target.checked)));
+$('tManosChk').addEventListener('change', e => cambiarAjuste(() => (ST.ajustes.manos = e.target.checked)));
+$('tSonido').addEventListener('change', e => cambiarAjuste(() => (ST.ajustes.sonido = e.target.checked)));
+
+// ---------- Arranque y cambio de modo ----------
+function rearmar() {
+  MAPA = mapa(DIST[ST.ajustes.distribucion]);
+  const c = construir();
+  SECS = c.secs; LECC = c.lecc; IDX = {};
+  LECC.forEach((l, i) => (IDX[l.id] = i));
+  pintarTeclado();
+  $('vistaTecleo').classList.toggle('sin-manos', !ST.ajustes.manos);
+}
+// ---------- Primera vez: preguntar idioma y teclado ----------
+// La tecla a la izquierda del 1 distingue las tres distribuciones: | en la latinoamericana, º en la de España
+// y ` en la estadounidense. La página la lee sola con getLayoutMap si el navegador lo permite, y además la
+// persona puede presionarla para comprobarlo.
+async function detectarDist() {
+  try {
+    if (navigator.keyboard && navigator.keyboard.getLayoutMap) {
+      const m = await navigator.keyboard.getLayoutMap(), b = m.get('Backquote');
+      if (b === 'º') return 'es';
+      if (b === '|' || m.get('Semicolon') === 'ñ') return 'la';
+      if (b === '`') return 'us';
+    }
+  } catch (e) { /* sin detección */ }
+  return null;
+}
+const DIST_DE_TECLA = { '|': 'la', '°': 'la', '¬': 'la', 'º': 'es', 'ª': 'es', '\\': 'es', '`': 'us', '~': 'us' };
+let cfg = null;
+function pedirConfig() {
+  return new Promise(async listo => {
+    const det = await detectarDist(), len = (navigator.language || '').toLowerCase();
+    cfg = { det, probada: null, fin: listo,
+      dist: det || (len === 'es-es' ? 'es' : len.startsWith('es') ? 'la' : 'us'),
+      idioma: len.startsWith('es') || (det && hispano(det)) ? 'es' : 'en' };
+    pintarConfig();
+    $('tConfig').hidden = false;
+  });
+}
+function pintarConfig() {
+  for (const b of $('tCfgIdioma').children) b.classList.toggle('sel', b.dataset.v === cfg.idioma);
+  for (const b of $('tCfgDist').children) b.classList.toggle('sel', b.dataset.v === cfg.dist);
+  $('tCfgNota').textContent = cfg.probada ? `Comprobado: tu teclado es ${NOMBRE_DIST[cfg.probada]}.`
+    : (cfg.det ? `Parece que tu teclado es ${NOMBRE_DIST[cfg.det]}. ` : '') +
+      'Para comprobarlo, presiona la tecla que está a la izquierda del 1, debajo de Esc. · To check, press the key left of 1.';
+}
+function confirmarConfig() {
+  ST.ajustes.idioma = cfg.idioma; ST.ajustes.distribucion = cfg.dist; guardar();
+  $('tConfig').hidden = true;
+  const fin = cfg.fin; cfg = null; pausado = false; fin();
+}
+$('tCfgIdioma').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && cfg) { cfg.idioma = b.dataset.v; pintarConfig(); } });
+$('tCfgDist').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && cfg) { cfg.dist = b.dataset.v; cfg.probada = null; pintarConfig(); } });
+$('tCfgOk').addEventListener('click', () => cfg && confirmarConfig());
+document.addEventListener('keydown', e => {
+  if (!cfg || modo !== 'tecleo') return;
+  if (e.code === 'Backquote' && DIST_DE_TECLA[e.key]) { cfg.dist = cfg.probada = DIST_DE_TECLA[e.key]; pintarConfig(); }
+  if (e.key === ' ' || e.key === 'Enter') confirmarConfig();
+  if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Dead') e.preventDefault();
+});
+
+async function iniciarTecleo() {
+  if (listo || cfg) return;
+  if (!ST.ajustes.distribucion || !ST.ajustes.idioma) await pedirConfig();
+  guardar();
+  rearmar(); pintarManos();
+  listo = true;
+  abrir(ST.actual && IDX[ST.actual] !== undefined ? ST.actual : LECC[0].id, true);
+  enfocar();
+}
+function ponerModo(m) {
+  if (modo === 'tecleo' && m !== 'tecleo') { guardarCurso(true); entrada.blur(); }
+  modo = m;
+  try { localStorage.setItem(KEY_MODO, m); } catch (e) { /* sin almacenamiento */ }
+  $('vistaAjedrez').hidden = m !== 'ajedrez';
+  $('vistaTecleo').hidden = m !== 'tecleo';
+  $('tabAjedrez').setAttribute('aria-selected', String(m === 'ajedrez'));
+  $('tabTecleo').setAttribute('aria-selected', String(m === 'tecleo'));
+  if (m === 'tecleo') { if (!listo) iniciarTecleo(); else { requestAnimationFrame(visible); enfocar(); } }
+  actualizarFoco();
+}
+$('tabAjedrez').addEventListener('click', () => ponerModo('ajedrez'));
+$('tabTecleo').addEventListener('click', () => ponerModo('tecleo'));
+let inicial = 'ajedrez';
+try { inicial = localStorage.getItem(KEY_MODO) || 'ajedrez'; } catch (e) { /* sin almacenamiento */ }
+ponerModo(inicial === 'tecleo' ? 'tecleo' : 'ajedrez');
+})();
+</script>
